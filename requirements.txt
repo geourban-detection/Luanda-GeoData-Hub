@@ -1,0 +1,11 @@
+-e .
+gdal>=3.10,<4
+geopandas>=1.0,<2
+numpy>=2.2,<3
+rasterio>=1.4,<2
+shapely>=2.0,<3
+pyproj>=3.7,<4
+psycopg[binary]>=3.2,<4
+sqlalchemy>=2.0,<3
+geoalchemy2>=0.17,<1
+
