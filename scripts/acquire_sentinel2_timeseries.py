@@ -11,7 +11,7 @@ import planetary_computer
 import rasterio
 import requests
 from rasterio.mask import mask
-from rasterio.warp import transform_geom
+from rasterio.warp import Resampling, reproject, transform_geom
 from shapely.geometry import Polygon, shape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ CATALOG_URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 COLLECTION = "sentinel-2-l2a"
 YEARS = range(2015, 2027)
 MAX_SCENE_CLOUD = 40
-MIN_AOI_CLEAR_FRACTION = 0.80
+MIN_AOI_CLEAR_FRACTION = 0.75
 AOI = Polygon(
     [
         (13.20, -8.95),
@@ -30,7 +30,7 @@ AOI = Polygon(
     ]
 )
 BANDS = ("B02", "B03", "B04", "B08")
-SCL_CLEAR_CLASSES = (2, 4, 5, 6, 7)
+SCL_CLEAR_CLASSES = (4, 5, 6)
 SESSION = requests.Session()
 
 
@@ -196,12 +196,48 @@ def acquire_year(year: int) -> dict:
 
     spectral_path = raw_directory / f"{base}-B02-B03-B04-B08.tif"
     scl_path = raw_directory / f"{base}-SCL.tif"
+    processed_path = (
+        ROOT
+        / "data"
+        / "processed"
+        / "satellite"
+        / "sentinel-2"
+        / str(year)
+        / f"{base}-cloud-masked.tif"
+    )
     spectral_record = write_raster(
         spectral_path,
         np.ma.stack(band_data),
         band_profile,
     )
     scl_record = write_raster(scl_path, selected_scl, selected_scl_profile)
+    scl_10m = np.zeros(
+        (band_profile["height"], band_profile["width"]),
+        dtype=selected_scl.dtype,
+    )
+    reproject(
+        source=np.ma.filled(selected_scl[0], 0),
+        destination=scl_10m,
+        src_transform=selected_scl_profile["transform"],
+        src_crs=selected_scl_profile["crs"],
+        src_nodata=0,
+        dst_transform=band_profile["transform"],
+        dst_crs=band_profile["crs"],
+        dst_nodata=0,
+        resampling=Resampling.nearest,
+    )
+    clear_mask = np.isin(scl_10m, SCL_CLEAR_CLASSES)
+    raw_spectral = np.ma.stack(band_data)
+    spectral_mask = np.ma.getmaskarray(raw_spectral)
+    cloud_masked_spectral = np.ma.array(
+        raw_spectral.data,
+        mask=spectral_mask | ~clear_mask[np.newaxis, :, :],
+    )
+    processed_record = write_raster(
+        processed_path,
+        cloud_masked_spectral,
+        band_profile.copy(),
+    )
 
     record = {
         "year": year,
@@ -216,6 +252,7 @@ def acquire_year(year: int) -> dict:
         "aoi_wgs84": AOI.__geo_interface__,
         "bands": list(BANDS),
         "spectral": spectral_record,
+        "cloud_masked_spectral": processed_record,
         "scene_classification": {
             **scl_record,
             "source_asset": "SCL",
@@ -247,8 +284,8 @@ def main() -> None:
         "selection": {
             "season": "May through September",
             "maximum_catalog_scene_cloud_percent": MAX_SCENE_CLOUD,
-            "minimum_local_clear_pixel_fraction": MIN_AOI_CLEAR_FRACTION,
             "clear_scl_classes": list(SCL_CLEAR_CLASSES),
+            "minimum_local_clear_pixel_fraction": MIN_AOI_CLEAR_FRACTION,
             "spectral_bands": list(BANDS),
         },
         "results": results,
@@ -269,6 +306,7 @@ def main() -> None:
         "aoi_coverage_fraction",
         "aoi_clear_pixel_fraction",
         "spectral_path",
+        "cloud_masked_path",
         "scl_path",
     ]
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
@@ -279,6 +317,9 @@ def main() -> None:
                 {
                     **{field: result.get(field, "") for field in fields},
                     "spectral_path": result.get("spectral", {}).get("path", ""),
+                    "cloud_masked_path": result.get(
+                        "cloud_masked_spectral", {}
+                    ).get("path", ""),
                     "scl_path": result.get("scene_classification", {}).get("path", ""),
                 }
             )
