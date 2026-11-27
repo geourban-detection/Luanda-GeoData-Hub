@@ -71,3 +71,9 @@ def get_composite(composite_id: str) -> dict:
     if record is None:
         raise HTTPException(status_code=404, detail="Composite not found")
     return record
+
+
+@router.get("/scenes")
+def list_imagery_scenes(limit: int = 100) -> dict:
+    scenes = repository.list_scenes(limit)
+    return {"count": len(scenes), "scenes": scenes}

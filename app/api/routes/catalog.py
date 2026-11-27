@@ -60,7 +60,8 @@ def catalog_search(
 
 @router.get("/catalog/datasets")
 def list_datasets(limit: int = Query(100, ge=1, le=500)) -> dict:
-    return {"count": 0, "datasets": []}
+    scenes = repository.list_scenes(limit)
+    return {"count": len(scenes), "datasets": scenes}
 
 
 @router.get("/catalog/datasets/{dataset_id}")

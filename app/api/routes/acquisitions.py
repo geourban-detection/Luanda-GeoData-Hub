@@ -3,7 +3,9 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from datetime import date
+
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from app.acquisition.downloader import download_scene_assets
@@ -16,6 +18,24 @@ settings = get_settings()
 
 class DownloadRequest(BaseModel):
     scene_id: str = Field(min_length=1)
+
+
+@router.post("/search")
+def search_acquisitions(
+    start: date = Query(...),
+    end: date = Query(...),
+    cloud_max: float = Query(60, ge=0, le=100),
+    limit: int = Query(100, ge=1, le=200),
+) -> dict:
+    from app.api.routes.catalog import catalog_search
+
+    return catalog_search(
+        start=start,
+        end=end,
+        cloud_max=cloud_max,
+        limit=limit,
+        bbox=None,
+    )
 
 
 def run_acquisition(acquisition_id: str, scene_id: str) -> None:
