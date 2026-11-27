@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     earth_search_url: str = "https://earth-search.aws.element84.com/v1"
     copernicus_stac_url: str = "https://stac.dataspace.copernicus.eu/v1"
     oam_api_url: str = "https://api.openaerialmap.org"
+    postgres_db: str = "geodata"
+    postgres_user: str = "geodata"
+    postgres_password: str = ""
     log_level: str = "INFO"
     database_url: str = "postgresql+psycopg://geodata:geodata@localhost:5432/geodata"
 
