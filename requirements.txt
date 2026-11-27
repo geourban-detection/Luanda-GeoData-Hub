@@ -5,7 +5,8 @@ numpy>=2.2,<3
 rasterio>=1.4,<2
 shapely>=2.0,<3
 pyproj>=3.7,<4
+planetary-computer>=1,<2
+requests>=2.32,<3
 psycopg[binary]>=3.2,<4
 sqlalchemy>=2.0,<3
 geoalchemy2>=0.17,<1
-

@@ -48,6 +48,29 @@ uvicorn app.main:app --reload
 
 Documentação: <http://localhost:8000/docs>
 
+## Série temporal Sentinel-2
+
+Uma série de referência L2A para a área de amostra central de Luanda
+(2015–2026) foi descarregada, recortada e validada. A lista de cenas,
+datas, cobertura e qualidade está em
+[`metadata/sentinel2_timeseries.csv`](./metadata/sentinel2_timeseries.csv).
+
+Para repetir a aquisição e a validação:
+
+```powershell
+python scripts/acquire_sentinel2_timeseries.py
+```
+
+Os GeoTIFF multibanda com máscara de nuvens ficam em
+`data/processed/satellite/sentinel-2/<ano>/`. A ordem das bandas é
+B02 (azul), B03 (verde), B04 (vermelho), B08 (infravermelho próximo).
+No QGIS, para visualização RGB natural, seleccione as bandas 3, 2 e 1
+como vermelho, verde e azul.
+
+Esta série cobre uma área de amostra central, não toda a província.
+Ver [relatório de aquisição](./docs/acquisition_report.md) para datas,
+percentagem de pixels claros e limitações.
+
 ## Docker
 
 ```powershell

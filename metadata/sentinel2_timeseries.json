@@ -1,0 +1,1190 @@
+{
+  "generated_at": "2026-11-27T17:19:54.310298+00:00",
+  "collection": "sentinel-2-l2a",
+  "study_area": {
+    "name": "Central Luanda sample area",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            13.2,
+            -8.95
+          ],
+          [
+            13.45,
+            -8.95
+          ],
+          [
+            13.45,
+            -8.7
+          ],
+          [
+            13.2,
+            -8.7
+          ],
+          [
+            13.2,
+            -8.95
+          ]
+        ]
+      ]
+    },
+    "note": "This first time series covers a 0.25 by 0.25 degree sample within Sentinel tile T33LUL, not the entire province."
+  },
+  "selection": {
+    "season": "May through September",
+    "maximum_catalog_scene_cloud_percent": 40,
+    "clear_scl_classes": [
+      4,
+      5,
+      6
+    ],
+    "minimum_local_clear_pixel_fraction": 0.75,
+    "spectral_bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B08"
+    ]
+  },
+  "results": [
+    {
+      "year": 2015,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2A_MSIL2A_20150805T091006_R050_T33LUL_20210411T181959",
+      "acquisition_datetime": "2015-08-05T09:10:06.027000Z",
+      "catalog_cloud_cover_percent": 3.302116,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.7962983613145251,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.20370163868547486,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2015/luanda-central-sentinel2-l2a-2015-2015-08-05-B02-B03-B04-B08.tif",
+        "size_bytes": 40300306,
+        "sha256": "37d32322197884c26096b82c2d0bb5d229ad6d0ace0c437f544184fe714cad82",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2015/luanda-central-sentinel2-l2a-2015-2015-08-05-cloud-masked.tif",
+        "size_bytes": 32475405,
+        "sha256": "2d774eb9e3f8fb34d2047d41311f2e8d2fc7534f893a8bf0c189b652c58592f5",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2015/luanda-central-sentinel2-l2a-2015-2015-08-05-SCL.tif",
+        "size_bytes": 116149,
+        "sha256": "6b276d8b4d299d2dd86c39fa706db05dbc77b3b7d9946ed9238f8726a0191290",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2015/08/05/S2A_MSIL2A_20150805T091006_N0212_R050_T33LUL_20210411T181959.SAFE/GRANULE/L2A_T33LUL_A000619_20150805T093133/IMG_DATA/R10m/T33LUL_20150805T091006_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2015/08/05/S2A_MSIL2A_20150805T091006_N0212_R050_T33LUL_20210411T181959.SAFE/GRANULE/L2A_T33LUL_A000619_20150805T093133/IMG_DATA/R10m/T33LUL_20150805T091006_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2015/08/05/S2A_MSIL2A_20150805T091006_N0212_R050_T33LUL_20210411T181959.SAFE/GRANULE/L2A_T33LUL_A000619_20150805T093133/IMG_DATA/R10m/T33LUL_20150805T091006_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2015/08/05/S2A_MSIL2A_20150805T091006_N0212_R050_T33LUL_20210411T181959.SAFE/GRANULE/L2A_T33LUL_A000619_20150805T093133/IMG_DATA/R10m/T33LUL_20150805T091006_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2015/08/05/S2A_MSIL2A_20150805T091006_N0212_R050_T33LUL_20210411T181959.SAFE/GRANULE/L2A_T33LUL_A000619_20150805T093133/IMG_DATA/R20m/T33LUL_20150805T091006_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2016,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2A_MSIL2A_20160809T090602_R050_T33LUL_20210212T123628",
+      "acquisition_datetime": "2016-08-09T09:06:02.026000Z",
+      "catalog_cloud_cover_percent": 0.041081,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9604793499540806,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.039520650045919425,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2016/luanda-central-sentinel2-l2a-2016-2016-08-09-B02-B03-B04-B08.tif",
+        "size_bytes": 36203295,
+        "sha256": "bc81b3ef2d48e8c25af754618c158ce6f5a7e7aa30366bab2829db719c9ca283",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2016/luanda-central-sentinel2-l2a-2016-2016-08-09-cloud-masked.tif",
+        "size_bytes": 34948749,
+        "sha256": "87a0fb3f49358c240a04a4e597ba065d62ffd7841479af8dc5c35e1fdede626a",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2016/luanda-central-sentinel2-l2a-2016-2016-08-09-SCL.tif",
+        "size_bytes": 42550,
+        "sha256": "7e63eb5dcb97b39b1345770f2612f18576bae5020abb8cd89cf2ed9f1fac1928",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2016/08/09/S2A_MSIL2A_20160809T090602_N0212_R050_T33LUL_20210212T123628.SAFE/GRANULE/L2A_T33LUL_A005910_20160809T092236/IMG_DATA/R10m/T33LUL_20160809T090602_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2016/08/09/S2A_MSIL2A_20160809T090602_N0212_R050_T33LUL_20210212T123628.SAFE/GRANULE/L2A_T33LUL_A005910_20160809T092236/IMG_DATA/R10m/T33LUL_20160809T090602_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2016/08/09/S2A_MSIL2A_20160809T090602_N0212_R050_T33LUL_20210212T123628.SAFE/GRANULE/L2A_T33LUL_A005910_20160809T092236/IMG_DATA/R10m/T33LUL_20160809T090602_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2016/08/09/S2A_MSIL2A_20160809T090602_N0212_R050_T33LUL_20210212T123628.SAFE/GRANULE/L2A_T33LUL_A005910_20160809T092236/IMG_DATA/R10m/T33LUL_20160809T090602_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2016/08/09/S2A_MSIL2A_20160809T090602_N0212_R050_T33LUL_20210212T123628.SAFE/GRANULE/L2A_T33LUL_A005910_20160809T092236/IMG_DATA/R20m/T33LUL_20160809T090602_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2017,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20170819T091019_R050_T33LUL_20201019T225602",
+      "acquisition_datetime": "2017-08-19T09:10:19.027000Z",
+      "catalog_cloud_cover_percent": 3.886424,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9639104167039246,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.03608958329607537,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2017/luanda-central-sentinel2-l2a-2017-2017-08-19-B02-B03-B04-B08.tif",
+        "size_bytes": 35605466,
+        "sha256": "7bca8d3bc6b5a5317ec6cb868e7598d4d9847cc89d9ba1ef0ca318da50ed2c15",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2017/luanda-central-sentinel2-l2a-2017-2017-08-19-cloud-masked.tif",
+        "size_bytes": 34523479,
+        "sha256": "7746f1c0d41b032a12871dde88f9cf7b2d0899675129016b555dfef0afc6bb3c",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2017/luanda-central-sentinel2-l2a-2017-2017-08-19-SCL.tif",
+        "size_bytes": 39467,
+        "sha256": "7fedc42bf11b0b9f64222d6d2c6990f1c465c5a88d7e9087c57cf2f160fd3fe9",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2017/08/19/S2B_MSIL2A_20170819T091019_N0212_R050_T33LUL_20201019T225602.SAFE/GRANULE/L2A_T33LUL_A002364_20170819T093134/IMG_DATA/R10m/T33LUL_20170819T091019_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2017/08/19/S2B_MSIL2A_20170819T091019_N0212_R050_T33LUL_20201019T225602.SAFE/GRANULE/L2A_T33LUL_A002364_20170819T093134/IMG_DATA/R10m/T33LUL_20170819T091019_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2017/08/19/S2B_MSIL2A_20170819T091019_N0212_R050_T33LUL_20201019T225602.SAFE/GRANULE/L2A_T33LUL_A002364_20170819T093134/IMG_DATA/R10m/T33LUL_20170819T091019_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2017/08/19/S2B_MSIL2A_20170819T091019_N0212_R050_T33LUL_20201019T225602.SAFE/GRANULE/L2A_T33LUL_A002364_20170819T093134/IMG_DATA/R10m/T33LUL_20170819T091019_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2017/08/19/S2B_MSIL2A_20170819T091019_N0212_R050_T33LUL_20201019T225602.SAFE/GRANULE/L2A_T33LUL_A002364_20170819T093134/IMG_DATA/R20m/T33LUL_20170819T091019_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2018,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20180605T090549_R050_T33LUL_20201026T163902",
+      "acquisition_datetime": "2018-06-05T09:05:49.024000Z",
+      "catalog_cloud_cover_percent": 0.065351,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9887663203163546,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.011233679683645414,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2018/luanda-central-sentinel2-l2a-2018-2018-06-05-B02-B03-B04-B08.tif",
+        "size_bytes": 40606984,
+        "sha256": "aabd0d08d32cb39d0faf555428abc43101e5b51a4040634e9285c64b2ae69df7",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2018/luanda-central-sentinel2-l2a-2018-2018-06-05-cloud-masked.tif",
+        "size_bytes": 40192878,
+        "sha256": "ae6ac2cd53108079439a396ac539358bf3ee1394a92bc15bdf9c5455dad7c139",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2018/luanda-central-sentinel2-l2a-2018-2018-06-05-SCL.tif",
+        "size_bytes": 91700,
+        "sha256": "45a0ca6de407a3cc26636e6c92c6200d52e5584bab71418c38f3ea74c5179ab1",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2018/06/05/S2B_MSIL2A_20180605T090549_N0212_R050_T33LUL_20201026T163902.SAFE/GRANULE/L2A_T33LUL_A006511_20180605T093208/IMG_DATA/R10m/T33LUL_20180605T090549_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2018/06/05/S2B_MSIL2A_20180605T090549_N0212_R050_T33LUL_20201026T163902.SAFE/GRANULE/L2A_T33LUL_A006511_20180605T093208/IMG_DATA/R10m/T33LUL_20180605T090549_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2018/06/05/S2B_MSIL2A_20180605T090549_N0212_R050_T33LUL_20201026T163902.SAFE/GRANULE/L2A_T33LUL_A006511_20180605T093208/IMG_DATA/R10m/T33LUL_20180605T090549_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2018/06/05/S2B_MSIL2A_20180605T090549_N0212_R050_T33LUL_20201026T163902.SAFE/GRANULE/L2A_T33LUL_A006511_20180605T093208/IMG_DATA/R10m/T33LUL_20180605T090549_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2018/06/05/S2B_MSIL2A_20180605T090549_N0212_R050_T33LUL_20201026T163902.SAFE/GRANULE/L2A_T33LUL_A006511_20180605T093208/IMG_DATA/R20m/T33LUL_20180605T090549_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2019,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2A_MSIL2A_20190725T090601_R050_T33LUL_20201005T191927",
+      "acquisition_datetime": "2019-07-25T09:06:01.024000Z",
+      "catalog_cloud_cover_percent": 0.018806,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9728034177064715,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.027196582293528504,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2019/luanda-central-sentinel2-l2a-2019-2019-07-25-B02-B03-B04-B08.tif",
+        "size_bytes": 39985084,
+        "sha256": "fef3a649f226ec773d0e753e5f1f78c3f900b89ab4110c8f62e40f09a54611a7",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2019/luanda-central-sentinel2-l2a-2019-2019-07-25-cloud-masked.tif",
+        "size_bytes": 38992550,
+        "sha256": "43a11c95f2a3024ac5b247236bbc24941f14a5210d40b11129ab4379412cf571",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2019/luanda-central-sentinel2-l2a-2019-2019-07-25-SCL.tif",
+        "size_bytes": 41200,
+        "sha256": "586d76490e06945d10c1c3f18220144cf8d5622e0481f0935d491aadc2dae442",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2019/07/25/S2A_MSIL2A_20190725T090601_N0212_R050_T33LUL_20201005T191927.SAFE/GRANULE/L2A_T33LUL_A021354_20190725T093248/IMG_DATA/R10m/T33LUL_20190725T090601_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2019/07/25/S2A_MSIL2A_20190725T090601_N0212_R050_T33LUL_20201005T191927.SAFE/GRANULE/L2A_T33LUL_A021354_20190725T093248/IMG_DATA/R10m/T33LUL_20190725T090601_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2019/07/25/S2A_MSIL2A_20190725T090601_N0212_R050_T33LUL_20201005T191927.SAFE/GRANULE/L2A_T33LUL_A021354_20190725T093248/IMG_DATA/R10m/T33LUL_20190725T090601_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2019/07/25/S2A_MSIL2A_20190725T090601_N0212_R050_T33LUL_20201005T191927.SAFE/GRANULE/L2A_T33LUL_A021354_20190725T093248/IMG_DATA/R10m/T33LUL_20190725T090601_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2019/07/25/S2A_MSIL2A_20190725T090601_N0212_R050_T33LUL_20201005T191927.SAFE/GRANULE/L2A_T33LUL_A021354_20190725T093248/IMG_DATA/R20m/T33LUL_20190725T090601_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2020,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2A_MSIL2A_20200719T090601_R050_T33LUL_20200816T170838",
+      "acquisition_datetime": "2020-07-19T09:06:01.024000Z",
+      "catalog_cloud_cover_percent": 0.017176,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9764185827795481,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.023581417220451928,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2020/luanda-central-sentinel2-l2a-2020-2020-07-19-B02-B03-B04-B08.tif",
+        "size_bytes": 40354539,
+        "sha256": "cb3303d0f6e07cd8ca969fb95ac1c3718b8381e8109fdff01bd0c4edc0b27f9a",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2020/luanda-central-sentinel2-l2a-2020-2020-07-19-cloud-masked.tif",
+        "size_bytes": 39521433,
+        "sha256": "3c5c2a29fbb0676ec0acfb5294ba2e2efbf910f9dcb5ecd09d19635f7643d94e",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2020/luanda-central-sentinel2-l2a-2020-2020-07-19-SCL.tif",
+        "size_bytes": 45424,
+        "sha256": "639d3a55c33b6fb3f3ecc92f5e75fc256780f92ece95068e5d113df349893e42",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2020/07/19/S2A_MSIL2A_20200719T090601_N0212_R050_T33LUL_20200816T170838.SAFE/GRANULE/L2A_T33LUL_A026502_20200719T092922/IMG_DATA/R10m/T33LUL_20200719T090601_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2020/07/19/S2A_MSIL2A_20200719T090601_N0212_R050_T33LUL_20200816T170838.SAFE/GRANULE/L2A_T33LUL_A026502_20200719T092922/IMG_DATA/R10m/T33LUL_20200719T090601_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2020/07/19/S2A_MSIL2A_20200719T090601_N0212_R050_T33LUL_20200816T170838.SAFE/GRANULE/L2A_T33LUL_A026502_20200719T092922/IMG_DATA/R10m/T33LUL_20200719T090601_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2020/07/19/S2A_MSIL2A_20200719T090601_N0212_R050_T33LUL_20200816T170838.SAFE/GRANULE/L2A_T33LUL_A026502_20200719T092922/IMG_DATA/R10m/T33LUL_20200719T090601_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2020/07/19/S2A_MSIL2A_20200719T090601_N0212_R050_T33LUL_20200816T170838.SAFE/GRANULE/L2A_T33LUL_A026502_20200719T092922/IMG_DATA/R20m/T33LUL_20200719T090601_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2021,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2A_MSIL2A_20210525T090601_R050_T33LUL_20210605T183117",
+      "acquisition_datetime": "2021-05-25T09:06:01.024000Z",
+      "catalog_cloud_cover_percent": 1.97365,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.96548945432205,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.03451054567794998,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2021/luanda-central-sentinel2-l2a-2021-2021-05-25-B02-B03-B04-B08.tif",
+        "size_bytes": 41892895,
+        "sha256": "cb4990f944c2483eca161497593de5901768da55976e89e69be1e9d6c886c5e1",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2021/luanda-central-sentinel2-l2a-2021-2021-05-25-cloud-masked.tif",
+        "size_bytes": 40652576,
+        "sha256": "1cc688f74fd6cd8776668e38e48d2b039bc08a4f2f956e7697d109e1f2bf9e19",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2021/luanda-central-sentinel2-l2a-2021-2021-05-25-SCL.tif",
+        "size_bytes": 159826,
+        "sha256": "fadd35f58107c07cf9da8eb123e287ea71cb9390a3522bbae219f3f0daee2d9f",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2021/05/25/S2A_MSIL2A_20210525T090601_N0300_R050_T33LUL_20210605T183117.SAFE/GRANULE/L2A_T33LUL_A030935_20210525T092806/IMG_DATA/R10m/T33LUL_20210525T090601_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2021/05/25/S2A_MSIL2A_20210525T090601_N0300_R050_T33LUL_20210605T183117.SAFE/GRANULE/L2A_T33LUL_A030935_20210525T092806/IMG_DATA/R10m/T33LUL_20210525T090601_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2021/05/25/S2A_MSIL2A_20210525T090601_N0300_R050_T33LUL_20210605T183117.SAFE/GRANULE/L2A_T33LUL_A030935_20210525T092806/IMG_DATA/R10m/T33LUL_20210525T090601_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2021/05/25/S2A_MSIL2A_20210525T090601_N0300_R050_T33LUL_20210605T183117.SAFE/GRANULE/L2A_T33LUL_A030935_20210525T092806/IMG_DATA/R10m/T33LUL_20210525T090601_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2021/05/25/S2A_MSIL2A_20210525T090601_N0300_R050_T33LUL_20210605T183117.SAFE/GRANULE/L2A_T33LUL_A030935_20210525T092806/IMG_DATA/R20m/T33LUL_20210525T090601_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2022,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20220604T090559_R050_T33LUL_20220605T004429",
+      "acquisition_datetime": "2022-06-04T09:05:59.024000Z",
+      "catalog_cloud_cover_percent": 0.525015,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9962507061485684,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.0037492938514316343,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2022/luanda-central-sentinel2-l2a-2022-2022-06-04-B02-B03-B04-B08.tif",
+        "size_bytes": 39810996,
+        "sha256": "bbd332a25ba3fd4b142dc67f84cb98a2ba6b1761740480bf45739ba99e3b302f",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2022/luanda-central-sentinel2-l2a-2022-2022-06-04-cloud-masked.tif",
+        "size_bytes": 39674843,
+        "sha256": "9bc2ede3f1a113d02ccf6d258986434d5be5f3eac9c903d652412205cd7401e2",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2022/luanda-central-sentinel2-l2a-2022-2022-06-04-SCL.tif",
+        "size_bytes": 60367,
+        "sha256": "063fb49d3c2a1b39b0986616d1ebd6d7fe47a5f555fc3d60feb0eba1caad012a",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/04/S2B_MSIL2A_20220604T090559_N0400_R050_T33LUL_20220605T004429.SAFE/GRANULE/L2A_T33LUL_A027389_20220604T092335/IMG_DATA/R10m/T33LUL_20220604T090559_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/04/S2B_MSIL2A_20220604T090559_N0400_R050_T33LUL_20220605T004429.SAFE/GRANULE/L2A_T33LUL_A027389_20220604T092335/IMG_DATA/R10m/T33LUL_20220604T090559_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/04/S2B_MSIL2A_20220604T090559_N0400_R050_T33LUL_20220605T004429.SAFE/GRANULE/L2A_T33LUL_A027389_20220604T092335/IMG_DATA/R10m/T33LUL_20220604T090559_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/04/S2B_MSIL2A_20220604T090559_N0400_R050_T33LUL_20220605T004429.SAFE/GRANULE/L2A_T33LUL_A027389_20220604T092335/IMG_DATA/R10m/T33LUL_20220604T090559_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/04/S2B_MSIL2A_20220604T090559_N0400_R050_T33LUL_20220605T004429.SAFE/GRANULE/L2A_T33LUL_A027389_20220604T092335/IMG_DATA/R20m/T33LUL_20220604T090559_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2023,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "acquisition_datetime": "2023-09-07T09:05:59.024000Z",
+      "catalog_cloud_cover_percent": 39.398304,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9289280533232903,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.07107194667670969,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2023/luanda-central-sentinel2-l2a-2023-2023-09-07-B02-B03-B04-B08.tif",
+        "size_bytes": 44244841,
+        "sha256": "4f7aa40fca493a971b6c846bdca4b53becf49ea5f5166b585799782c85fe6fff",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2023/luanda-central-sentinel2-l2a-2023-2023-09-07-cloud-masked.tif",
+        "size_bytes": 41245675,
+        "sha256": "44c1fae1c715a23ea0a98021c5ab3578fe1ba41aa3fafd2f399548aee10f7903",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2023/luanda-central-sentinel2-l2a-2023-2023-09-07-SCL.tif",
+        "size_bytes": 79702,
+        "sha256": "9503431577452e9e46c7676176e8227fd3cb6099ed23746a1d32790cdce525eb",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R10m/T33LUL_20230907T090559_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R10m/T33LUL_20230907T090559_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R10m/T33LUL_20230907T090559_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R10m/T33LUL_20230907T090559_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R20m/T33LUL_20230907T090559_SCL_20m.tif"
+      },
+      "rejected_candidates": [
+        {
+          "item_id": "S2B_MSIL2A_20230808T090559_R050_T33LUL_20230808T151333",
+          "reason": "AOI clear-pixel fraction 0.7317 below threshold"
+        },
+        {
+          "item_id": "S2B_MSIL2A_20230808T090559_R050_T33LUL_20241021T160532",
+          "reason": "AOI clear-pixel fraction 0.7309 below threshold"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "acquisition_datetime": "2024-08-02T09:05:59.024000Z",
+      "catalog_cloud_cover_percent": 0.006022,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9921037599189546,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.007896240081045391,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2024/luanda-central-sentinel2-l2a-2024-2024-08-02-B02-B03-B04-B08.tif",
+        "size_bytes": 37006175,
+        "sha256": "bce9d875b6c0f2739afa62ba88d40fbcdf6f27a112b26b74647296fcf5488d02",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2024/luanda-central-sentinel2-l2a-2024-2024-08-02-cloud-masked.tif",
+        "size_bytes": 36763840,
+        "sha256": "9304592bc5b246e5fe7aebb152b79ca25a862fd14ec8f18fb2e09e117f06122e",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2024/luanda-central-sentinel2-l2a-2024-2024-08-02-SCL.tif",
+        "size_bytes": 23721,
+        "sha256": "f7802983a0e135300c1af5bc0e82c8fe0d859243d67dc5288ca3ff1a236a9c42",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2024/08/02/S2B_MSIL2A_20240802T090559_N0511_R050_T33LUL_20240802T121248.SAFE/GRANULE/L2A_T33LUL_A038686_20240802T092157/IMG_DATA/R10m/T33LUL_20240802T090559_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2024/08/02/S2B_MSIL2A_20240802T090559_N0511_R050_T33LUL_20240802T121248.SAFE/GRANULE/L2A_T33LUL_A038686_20240802T092157/IMG_DATA/R10m/T33LUL_20240802T090559_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2024/08/02/S2B_MSIL2A_20240802T090559_N0511_R050_T33LUL_20240802T121248.SAFE/GRANULE/L2A_T33LUL_A038686_20240802T092157/IMG_DATA/R10m/T33LUL_20240802T090559_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2024/08/02/S2B_MSIL2A_20240802T090559_N0511_R050_T33LUL_20240802T121248.SAFE/GRANULE/L2A_T33LUL_A038686_20240802T092157/IMG_DATA/R10m/T33LUL_20240802T090559_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2024/08/02/S2B_MSIL2A_20240802T090559_N0511_R050_T33LUL_20240802T121248.SAFE/GRANULE/L2A_T33LUL_A038686_20240802T092157/IMG_DATA/R20m/T33LUL_20240802T090559_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2025,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20250529T090559_R050_T33LUL_20250529T114058",
+      "acquisition_datetime": "2025-05-29T09:05:59.024000Z",
+      "catalog_cloud_cover_percent": 5.974668,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.9926439569988397,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.007356043001160328,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2025/luanda-central-sentinel2-l2a-2025-2025-05-29-B02-B03-B04-B08.tif",
+        "size_bytes": 41475704,
+        "sha256": "ff0e0f55e9be001b2be40e0be6a800b4be5db845b451920a11c2efe226a9cffd",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2025/luanda-central-sentinel2-l2a-2025-2025-05-29-cloud-masked.tif",
+        "size_bytes": 41216583,
+        "sha256": "fc3a784f52c0546adde8d92fde52b607bda745fd42bdca30d7d9fdb09267b656",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2025/luanda-central-sentinel2-l2a-2025-2025-05-29-SCL.tif",
+        "size_bytes": 88810,
+        "sha256": "5d0488b6137ff74b6508038fed76bd3ccc6bacce00e51a3ea447e83480464eb4",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2025/05/29/S2B_MSIL2A_20250529T090559_N0511_R050_T33LUL_20250529T114058.SAFE/GRANULE/L2A_T33LUL_A042976_20250529T092331/IMG_DATA/R10m/T33LUL_20250529T090559_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2025/05/29/S2B_MSIL2A_20250529T090559_N0511_R050_T33LUL_20250529T114058.SAFE/GRANULE/L2A_T33LUL_A042976_20250529T092331/IMG_DATA/R10m/T33LUL_20250529T090559_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2025/05/29/S2B_MSIL2A_20250529T090559_N0511_R050_T33LUL_20250529T114058.SAFE/GRANULE/L2A_T33LUL_A042976_20250529T092331/IMG_DATA/R10m/T33LUL_20250529T090559_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2025/05/29/S2B_MSIL2A_20250529T090559_N0511_R050_T33LUL_20250529T114058.SAFE/GRANULE/L2A_T33LUL_A042976_20250529T092331/IMG_DATA/R10m/T33LUL_20250529T090559_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2025/05/29/S2B_MSIL2A_20250529T090559_N0511_R050_T33LUL_20250529T114058.SAFE/GRANULE/L2A_T33LUL_A042976_20250529T092331/IMG_DATA/R20m/T33LUL_20250529T090559_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    },
+    {
+      "year": 2026,
+      "status": "downloaded-and-validated",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20260822T090549_R050_T33LUL_20260822T130938",
+      "acquisition_datetime": "2026-08-22T09:05:49.024000Z",
+      "catalog_cloud_cover_percent": 0.078915,
+      "aoi_coverage_fraction": 1.0,
+      "aoi_clear_pixel_fraction": 0.996198632622854,
+      "aoi_cloud_or_invalid_pixel_fraction": 0.003801367377145981,
+      "aoi_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      },
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "spectral": {
+        "path": "data/raw/satellite/sentinel-2/2026/luanda-central-sentinel2-l2a-2026-2026-08-22-B02-B03-B04-B08.tif",
+        "size_bytes": 41628694,
+        "sha256": "deb727a9da6663fb32e90f7d4c30c4cfcf144ded9e821a8da9569a4906efba91",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "cloud_masked_spectral": {
+        "path": "data/processed/satellite/sentinel-2/2026/luanda-central-sentinel2-l2a-2026-2026-08-22-cloud-masked.tif",
+        "size_bytes": 41471979,
+        "sha256": "72125a733e0389b6010bdc56fbb9a2c9951b421be7eec79fb6fb4857e204873b",
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "resolution": [
+          10.0,
+          10.0
+        ]
+      },
+      "scene_classification": {
+        "path": "data/raw/satellite/sentinel-2/2026/luanda-central-sentinel2-l2a-2026-2026-08-22-SCL.tif",
+        "size_bytes": 23542,
+        "sha256": "10f21c5fbba27a2b2c8116c269733f7a20e91851a238761987647b039da9c88f",
+        "crs": "EPSG:32733",
+        "width": 1382,
+        "height": 1390,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "source_asset": "SCL",
+        "clear_classes": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_asset_urls": {
+        "B02": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2026/08/22/S2B_MSIL2A_20260822T090549_N0512_R050_T33LUL_20260822T130938.SAFE/GRANULE/L2A_T33LUL_A049411_20260822T092511/IMG_DATA/R10m/T33LUL_20260822T090549_B02_10m.tif",
+        "B03": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2026/08/22/S2B_MSIL2A_20260822T090549_N0512_R050_T33LUL_20260822T130938.SAFE/GRANULE/L2A_T33LUL_A049411_20260822T092511/IMG_DATA/R10m/T33LUL_20260822T090549_B03_10m.tif",
+        "B04": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2026/08/22/S2B_MSIL2A_20260822T090549_N0512_R050_T33LUL_20260822T130938.SAFE/GRANULE/L2A_T33LUL_A049411_20260822T092511/IMG_DATA/R10m/T33LUL_20260822T090549_B04_10m.tif",
+        "B08": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2026/08/22/S2B_MSIL2A_20260822T090549_N0512_R050_T33LUL_20260822T130938.SAFE/GRANULE/L2A_T33LUL_A049411_20260822T092511/IMG_DATA/R10m/T33LUL_20260822T090549_B08_10m.tif",
+        "SCL": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2026/08/22/S2B_MSIL2A_20260822T090549_N0512_R050_T33LUL_20260822T130938.SAFE/GRANULE/L2A_T33LUL_A049411_20260822T092511/IMG_DATA/R20m/T33LUL_20260822T090549_SCL_20m.tif"
+      },
+      "rejected_candidates": []
+    }
+  ]
+}

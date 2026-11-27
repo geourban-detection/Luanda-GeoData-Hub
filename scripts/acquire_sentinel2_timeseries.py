@@ -131,7 +131,10 @@ def write_raster(
         "crs": str(profile["crs"]),
         "width": profile["width"],
         "height": profile["height"],
-        "resolution": [abs(value) for value in profile["transform"][:2]],
+        "resolution": [
+            abs(profile["transform"].a),
+            abs(profile["transform"].e),
+        ],
     }
 
 
@@ -266,6 +269,70 @@ def acquire_year(year: int) -> dict:
     return record
 
 
+def update_dataset_inventory(results: list[dict]) -> None:
+    csv_path = ROOT / "metadata" / "datasets.csv"
+    json_path = ROOT / "metadata" / "datasets.json"
+    existing = {}
+    if csv_path.exists():
+        with csv_path.open("r", encoding="utf-8", newline="") as stream:
+            existing = {row["id"]: row for row in csv.DictReader(stream)}
+
+    for result in results:
+        if result["status"] != "downloaded-and-validated":
+            continue
+        acquisition_date = result["acquisition_datetime"][:10]
+        existing[f"sentinel2-l2a-{result['year']}"] = {
+            "id": f"sentinel2-l2a-{result['year']}",
+            "name": f"Sentinel-2 L2A {acquisition_date}",
+            "category": "satellite",
+            "institution": "Copernicus / Microsoft Planetary Computer",
+            "source_url": (
+                f"https://planetarycomputer.microsoft.com/api/stac/v1/collections/"
+                f"{COLLECTION}/items/{result['item_id']}"
+            ),
+            "license": "Copernicus Sentinel Data Legal Notice",
+            "format": "GeoTIFF",
+            "resolution": "10 m multispectral; 20 m SCL",
+            "crs": "EPSG:32733",
+            "temporal_start": acquisition_date,
+            "temporal_end": acquisition_date,
+            "reference_date": acquisition_date,
+            "download_date": datetime.now(UTC).isoformat(),
+            "size_bytes": (
+                result["spectral"]["size_bytes"]
+                + result["scene_classification"]["size_bytes"]
+                + result["cloud_masked_spectral"]["size_bytes"]
+            ),
+            "sha256": result["spectral"]["sha256"],
+            "coverage": "Central Luanda sample area",
+            "local_path": result["spectral"]["path"],
+            "validation_status": "passed-coverage-and-scl-quality",
+            "processing_status": "cloud-masked",
+            "observations": (
+                f"AOI coverage {result['aoi_coverage_fraction']:.1%}; "
+                f"clear SCL pixels {result['aoi_clear_pixel_fraction']:.2%}; "
+                f"cloud-masked output: "
+                f"{result['cloud_masked_spectral']['path']}"
+            ),
+        }
+
+    fields = [
+        "id", "name", "category", "institution", "source_url", "license",
+        "format", "resolution", "crs", "temporal_start", "temporal_end",
+        "reference_date", "download_date", "size_bytes", "sha256",
+        "coverage", "local_path", "validation_status", "processing_status",
+        "observations",
+    ]
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(existing.values())
+    json_path.write_text(
+        json.dumps(list(existing.values()), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     results = [acquire_year(year) for year in YEARS]
     metadata_directory = ROOT / "metadata"
@@ -295,6 +362,7 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    update_dataset_inventory(results)
 
     csv_path = metadata_directory / "sentinel2_timeseries.csv"
     fields = [

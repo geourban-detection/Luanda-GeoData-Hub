@@ -22,3 +22,27 @@
 - OSM amenities: 542 features, 192512 bytes
 - Copernicus DEM: 3628 x 4521, 5916757 bytes
 - ESA WorldCover: 19651 x 20356, 10173394 bytes
+
+## Sentinel-2 L2A time series
+
+Each acquisition includes B02/B03/B04/B08 at 10 m, the SCL quality layer at
+20 m, and a cloud-masked four-band GeoTIFF. All cover the same central Luanda
+sample AOI completely.
+
+| Year | Acquisition date | AOI pixels clear |
+|---|---|---:|
+| 2015 | 2015-08-05 | 79.63% |
+| 2016 | 2016-08-09 | 96.05% |
+| 2017 | 2017-08-19 | 96.39% |
+| 2018 | 2018-06-05 | 98.88% |
+| 2019 | 2019-07-25 | 97.28% |
+| 2020 | 2020-07-19 | 97.64% |
+| 2021 | 2021-05-25 | 96.55% |
+| 2022 | 2022-06-04 | 99.63% |
+| 2023 | 2023-09-07 | 92.89% |
+| 2024 | 2024-08-02 | 99.21% |
+| 2025 | 2025-05-29 | 99.26% |
+| 2026 | 2026-08-22 | 99.62% |
+
+Detailed STAC IDs, source links, pixel quality, dimensions and checksums are in
+`metadata/sentinel2_timeseries.json` and `metadata/sentinel2_timeseries.csv`.
