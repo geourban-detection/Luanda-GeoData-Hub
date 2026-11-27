@@ -34,7 +34,8 @@ def run_composite(composite_id: str, scene_ids: list[str]) -> None:
             }
             if not all(Path(asset).is_file() for asset in assets.values()):
                 raise ValueError(
-                    f"Scene {scene_id} has not been downloaded. Call POST /api/acquisitions/download first."
+                    f"Scene {scene_id} has not been downloaded. "
+                    "Call POST /api/acquisitions/download first."
                 )
             records.append(assets)
             provenance[scene_id] = scene["acquired_at"]

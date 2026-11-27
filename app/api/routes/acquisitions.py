@@ -29,7 +29,11 @@ def run_acquisition(acquisition_id: str, scene_id: str) -> None:
         / "sentinel-2"
         / scene["acquired_date"]
     )
-    repository.update_acquisition(acquisition_id, status="running", raw_directory=str(scene_directory))
+    repository.update_acquisition(
+        acquisition_id,
+        status="running",
+        raw_directory=str(scene_directory),
+    )
     try:
         downloads, checksums = download_scene_assets(scene, scene_directory)
         combined = hashlib.sha256()

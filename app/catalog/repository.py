@@ -109,7 +109,11 @@ class CatalogRepository:
         }
         with _LOCK, self._connect() as connection:
             connection.execute(
-                "INSERT INTO acquisitions (id, scene_id, payload_json, status, updated_at) VALUES (?, ?, ?, ?, ?)",
+                """
+                INSERT INTO acquisitions
+                (id, scene_id, payload_json, status, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
                 (record["id"], scene_id, json.dumps(record), record["status"], now),
             )
         return record
@@ -139,7 +143,12 @@ class CatalogRepository:
             ).fetchone()
         return json.loads(row["payload_json"]) if row else None
 
-    def create_composite(self, scene_ids: list[str], start: str | None, end: str | None) -> dict[str, Any]:
+    def create_composite(
+        self,
+        scene_ids: list[str],
+        start: str | None,
+        end: str | None,
+    ) -> dict[str, Any]:
         now = self._now()
         record = {
             "id": str(uuid4()),

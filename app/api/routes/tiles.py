@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
+from PIL import Image
 
 from app.api.routes.catalog import repository
 from app.core.config import get_settings
@@ -46,21 +48,21 @@ def get_tile(image_id: str, z: int, x: int, y: int) -> Response:
                 tile, mask = cog.tile(x, y, z)
             except TileOutsideBounds as exc:
                 raise HTTPException(status_code=404, detail="Tile outside raster bounds") from exc
-            from PIL import Image
-
             bands = tile.transpose(1, 2, 0)
             if bands.shape[2] >= 3:
                 rgb = bands[:, :, :3]
             else:
                 rgb = bands[:, :, 0:1]
-            if rgb.dtype != __import__("numpy").uint8:
-                rgb = __import__("numpy").clip(rgb / 4, 0, 255).astype("uint8")
+            if rgb.dtype != np.uint8:
+                rgb = np.clip(rgb / 4, 0, 255).astype("uint8")
             if mask is not None:
                 alpha = mask
-                image = Image.fromarray(rgb if rgb.shape[2] == 3 else __import__("numpy").repeat(rgb, 3, axis=2), "RGB").convert("RGBA")
+                rgb = rgb if rgb.shape[2] == 3 else np.repeat(rgb, 3, axis=2)
+                image = Image.fromarray(rgb, "RGB").convert("RGBA")
                 image.putalpha(Image.fromarray(alpha))
             else:
-                image = Image.fromarray(rgb if rgb.shape[2] == 3 else __import__("numpy").repeat(rgb, 3, axis=2), "RGB")
+                rgb = rgb if rgb.shape[2] == 3 else np.repeat(rgb, 3, axis=2)
+                image = Image.fromarray(rgb, "RGB")
             from io import BytesIO
 
             output = BytesIO()
