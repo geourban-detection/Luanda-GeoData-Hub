@@ -4,7 +4,6 @@ from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 
-from app.api.routes.acquisitions import run_acquisition
 from app.api.routes.catalog import repository
 from app.catalog.models import CompositeRequest
 from app.core.config import get_settings

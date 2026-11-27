@@ -38,8 +38,8 @@ def get_tile(image_id: str, z: int, x: int, y: int) -> Response:
         return Response(content=cache_path.read_bytes(), media_type="image/png")
 
     try:
-        from rio_tiler.io import COGReader
         from rio_tiler.errors import TileOutsideBounds
+        from rio_tiler.io import COGReader
 
         with COGReader(str(raster_path)) as cog:
             try:
