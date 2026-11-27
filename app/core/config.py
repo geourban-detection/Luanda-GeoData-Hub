@@ -15,6 +15,13 @@ class Settings(BaseSettings):
     raw_data_dir: Path = Path("./data/raw")
     processed_data_dir: Path = Path("./data/processed")
     catalog_data_dir: Path = Path("./data/catalog")
+    composites_data_dir: Path = Path("./data/composites")
+    derived_data_dir: Path = Path("./data/derived")
+    cache_data_dir: Path = Path("./data/cache")
+    temporary_data_dir: Path = Path("./data/temporary")
+    earth_search_url: str = "https://earth-search.aws.element84.com/v1"
+    copernicus_stac_url: str = "https://stac.dataspace.copernicus.eu/v1"
+    oam_api_url: str = "https://api.openaerialmap.org"
     log_level: str = "INFO"
     database_url: str = "postgresql+psycopg://geodata:geodata@localhost:5432/geodata"
 
@@ -22,4 +29,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-

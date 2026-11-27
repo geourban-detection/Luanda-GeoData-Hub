@@ -85,3 +85,33 @@ A API fica disponível em <http://localhost:8000> e o PostGIS em `localhost:5432
 pytest
 ruff check .
 ```
+
+## API central de integração
+
+O backend central já expõe interfaces iniciais para pesquisa e preparação de dados:
+
+- `GET /api/providers`
+- `GET /api/catalog/search`
+- `GET /api/catalog/datasets`
+- `GET /api/catalog/datasets/{dataset_id}`
+- `POST /api/acquisitions/download`
+- `GET /api/acquisitions/{acquisition_id}`
+- `POST /api/imagery/composites`
+- `GET /api/imagery/composites/{composite_id}`
+- `GET /api/tiles/{image_id}/{z}/{x}/{y}.png`
+
+### Pesquisa de cenas
+
+```powershell
+Invoke-RestMethod "http://localhost:8000/api/catalog/search?start=2026-07-01&end=2026-08-31&cloud_max=40&limit=20"
+```
+
+As cenas são normalizadas e persistidas no catálogo local
+`data/catalog/hub_catalog.sqlite3`. Os produtos originais são descarregados em
+`data/raw/satellite/sentinel-2/<data>/`, e as composições são escritas em
+`data/composites/`. Os tiles gerados são guardados em `data/cache/tiles/`.
+
+O catálogo SQLite atual permite uso local e testes sem um servidor de base de
+dados. A configuração PostgreSQL/PostGIS continua preparada para centralização
+do catálogo em implantação Docker; migrações e política de escrita devem ser
+aplicadas antes de substituir a persistência local.
