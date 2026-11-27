@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-11-27T00:27:43.127919+00:00",
+  "dem": {
+    "path": "data/processed/terrain/copernicus-dem/luanda-copernicus-dem-glo30.tif",
+    "size_bytes": 5916757,
+    "sha256": "a72d09e805b3c13c256627c641aaece7b818ba8ab8d460cc8dbb69146e0ac01c",
+    "width": 3628,
+    "height": 4521,
+    "crs": "EPSG:4326"
+  },
+  "worldcover": {
+    "path": "data/processed/satellite/esa-worldcover-2021.tif",
+    "size_bytes": 10173394,
+    "sha256": "a4006517aed5bf3661d0e7ca91ca67d8d57c415c443a3780c7ffc07d7853ecdf",
+    "width": 19651,
+    "height": 20356,
+    "crs": "EPSG:4326"
+  }
+}

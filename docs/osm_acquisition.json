@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-27T00:20:26.976826+00:00",
+  "source": "data/raw/buildings/osm/angola-latest.osm.pbf",
+  "license": "ODbL",
+  "attribution": "OpenStreetMap contributors",
+  "aoi": "data/processed/administrative/luanda-province-adm1-2021.geojson",
+  "categories": [
+    {
+      "name": "buildings/osm",
+      "path": "data/processed/buildings/osm/luanda-buildings.gpkg",
+      "feature_count": 89220,
+      "crs": "EPSG:4326",
+      "sha256": "5e8120f8770e88cfc9fc101e250cd6b033a2e6827cbbb009a383e711b3eb4ab0",
+      "size_bytes": 27623424
+    },
+    {
+      "name": "hydrography/osm",
+      "path": "data/processed/hydrography/osm/luanda-waterways.gpkg",
+      "feature_count": 1454,
+      "crs": "EPSG:4326",
+      "sha256": "cd315abd9a77176c03cf79710ae0396f2593261db0728517ff608b9401bf54f3",
+      "size_bytes": 950272
+    },
+    {
+      "name": "administrative/infrastructure",
+      "path": "data/processed/administrative/infrastructure/luanda-roads.gpkg",
+      "feature_count": 108012,
+      "crs": "EPSG:4326",
+      "sha256": "d62dc9ce21da008010df41aa7d319ed6997b7d10af49f6477f1c3670d27265c1",
+      "size_bytes": 35688448
+    },
+    {
+      "name": "administrative/infrastructure",
+      "path": "data/processed/administrative/infrastructure/luanda-amenities.gpkg",
+      "feature_count": 542,
+      "crs": "EPSG:4326",
+      "sha256": "367200a9b1ecdc5d3bab9927021b2a11f64afa17ef0c6d8779c54dd040a286ca",
+      "size_bytes": 192512
+    }
+  ]
+}

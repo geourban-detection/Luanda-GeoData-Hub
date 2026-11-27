@@ -1,0 +1,3 @@
+source,license,license_url,attribution,limitations
+geoBoundaries,Public Domain,https://www.geoboundaries.org/,Boundary source attribution required,ADM1 2021 and ADM2 2006 do not represent the 2024 legal division exactly
+Geofabrik / OpenStreetMap,ODbL,https://opendatacommons.org/licenses/odbl/1-0/,Credit OpenStreetMap contributors,Data completeness varies and drainage details require local validation
