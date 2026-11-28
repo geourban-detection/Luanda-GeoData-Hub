@@ -11,6 +11,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 PC_SEARCH = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+EARTH_SEARCH = "https://earth-search.aws.element84.com/v1/search"
 SELECTED_IDS = {
     "2020": (
         "S2A_MSIL2A_20200719T090601_R050_T33LUL_20200816T170838",
@@ -59,6 +60,26 @@ def search_selected() -> dict[str, list[dict[str, Any]]]:
             if feature:
                 found[year].append(feature)
     return found
+
+
+def search_earth_search_fallback(year: str) -> dict[str, dict[str, Any]]:
+    if year != "2025":
+        return {}
+    response = SESSION.post(
+        EARTH_SEARCH,
+        json={
+            "collections": ["sentinel-2-c1-l2a"],
+            "bbox": [13.20, -8.95, 13.45, -8.70],
+            "datetime": "2025-05-10T00:00:00Z/2025-06-20T23:59:59Z",
+            "limit": 200,
+        },
+        timeout=(10, 90),
+    )
+    response.raise_for_status()
+    return {
+        feature["id"]: feature
+        for feature in response.json().get("features", [])
+    }
 
 
 def existing_asset_paths(year: str, scene_id: str) -> dict[str, Path] | None:
@@ -114,6 +135,53 @@ def download_asset(feature: dict[str, Any], asset_name: str, destination: Path) 
     }
 
 
+def download_earth_asset(feature: dict[str, Any], asset_name: str, destination: Path) -> dict:
+    aliases = {
+        "B02": ("blue", "B02"),
+        "B03": ("green", "B03"),
+        "B04": ("red", "B04"),
+        "B08": ("nir", "B08"),
+        "SCL": ("scl", "SCL"),
+    }[asset_name]
+    href = None
+    assets = feature.get("assets") or {}
+    for alias in aliases:
+        asset = assets.get(alias)
+        if isinstance(asset, dict) and asset.get("href"):
+            href = asset["href"]
+            break
+    if not href:
+        raise ValueError(f"{feature['id']} does not provide {asset_name}")
+    if destination.is_file() and destination.stat().st_size > 0:
+        return {
+            "path": str(destination.relative_to(ROOT)).replace("\\", "/"),
+            "bytes": destination.stat().st_size,
+            "sha256": sha256(destination),
+            "method": "resumed",
+        }
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = SESSION.get(href, timeout=(10, 300), stream=True)
+            response.raise_for_status()
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            digest = hashlib.sha256()
+            with destination.open("wb") as stream:
+                for block in response.iter_content(chunk_size=1024 * 1024):
+                    if block:
+                        digest.update(block)
+                        stream.write(block)
+            return {
+                "path": str(destination.relative_to(ROOT)).replace("\\", "/"),
+                "bytes": destination.stat().st_size,
+                "sha256": sha256(destination),
+                "method": "downloaded-earth-search",
+            }
+        except Exception as exc:
+            last_error = exc
+    raise RuntimeError(str(last_error))
+
+
 def main() -> None:
     features = search_selected()
     report: dict[str, Any] = {
@@ -122,6 +190,11 @@ def main() -> None:
         "years": {},
     }
     for year, scenes in features.items():
+        earth_fallback = (
+            search_earth_search_fallback(year)
+            if year == "2025"
+            else {}
+        )
         year_report = {
             "requested_ids": list(SELECTED_IDS[year]),
             "found_ids": [scene["id"] for scene in scenes],
@@ -156,11 +229,38 @@ def main() -> None:
             else:
                 for asset_name in ASSETS:
                     try:
-                        assets_record[asset_name] = download_asset(
-                            feature,
-                            asset_name,
-                            raw_directory / f"{asset_name}.tif",
-                        )
+                        fallback_feature = None
+                        if year == "2025":
+                            acquisition_date = (feature.get("properties") or {}).get(
+                                "datetime",
+                                "",
+                            )[:10]
+                            fallback_feature = next(
+                                (
+                                    candidate
+                                    for candidate in earth_fallback.values()
+                                    if (
+                                        (candidate.get("properties") or {}).get(
+                                            "datetime",
+                                            "",
+                                        )[:10]
+                                        == acquisition_date
+                                    )
+                                ),
+                                None,
+                            )
+                        if fallback_feature:
+                            assets_record[asset_name] = download_earth_asset(
+                                fallback_feature,
+                                asset_name,
+                                raw_directory / f"{asset_name}.tif",
+                            )
+                        else:
+                            assets_record[asset_name] = download_asset(
+                                feature,
+                                asset_name,
+                                raw_directory / f"{asset_name}.tif",
+                            )
                     except Exception as exc:
                         assets_record[asset_name] = {
                             "status": "failed",

@@ -103,7 +103,6 @@ def search(provider: str, start: str, end: str) -> list[dict[str, Any]]:
             "limit": 200,
             "query": {"eo:cloud_cover": {"lt": 40.001}},
         }
-        collection = "sentinel-2-c1-l2a"
     else:
         url = f"{PC_CATALOG}/search"
         payload = {
@@ -113,7 +112,6 @@ def search(provider: str, start: str, end: str) -> list[dict[str, Any]]:
             "limit": 200,
             "query": {"eo:cloud_cover": {"lt": 40.001}},
         }
-        collection = "sentinel-2-l2a"
     response = SESSION.post(url, json=payload, timeout=(10, 90))
     response.raise_for_status()
     features = response.json().get("features", [])
