@@ -41,3 +41,20 @@ def test_download_estimate_is_not_zero() -> None:
 
     assert estimate["scene_count"] == 21
     assert estimate["estimated_gib"] > 0
+
+
+def test_phase211_reconciliation_totals_195() -> None:
+    manifest = ROOT / "data" / "geourban" / "qualified_sentinel2_2020_2025.json"
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    reconciliation = data["audit"]["reconciliation"]
+
+    assert reconciliation["catalog_entries_original"] == 195
+    assert reconciliation["unique_entries"] == 195
+    assert reconciliation["duplicates_removed"] == 0
+    assert reconciliation["sum_final_states"] == 195
+    assert reconciliation["reconciled"]
+    assert reconciliation["final_counts"]["selected"] == 21
+    assert reconciliation["final_counts"]["reserve"] == 18
+    assert reconciliation["final_counts"]["rejected"] == 156
+    assert reconciliation["final_counts"].get("duplicate", 0) == 0
+    assert reconciliation["final_counts"].get("unverified", 0) == 0

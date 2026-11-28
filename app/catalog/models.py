@@ -59,6 +59,18 @@ class AcquisitionRecord(BaseModel):
     sha256: str | None = None
 
 
+class BandRecord(BaseModel):
+    band: str
+    remote_available: bool
+    local_available: bool
+    local_path: str | None = None
+    remote_href: str | None = None
+    resolution_m: float | None = None
+    crs: str | None = None
+    sha256: str | None = None
+    validated: bool = False
+
+
 class CompositeRequest(BaseModel):
     scene_ids: list[str] = Field(min_length=1, max_length=12)
     start: date | None = None

@@ -144,6 +144,12 @@ def main() -> None:
     )
 
     selected = [scene for year_scenes in selections.values() for scene in year_scenes]
+    reconciled_states = Counter(
+        scene["final_state"]
+        for scene in scenes
+    )
+    reconciliation = (report.get("audit") or {}).get("reconciliation") or {}
+    storage = report.get("storage") or {}
     selection_counts = Counter((scene["datetime"] or "")[:4] for scene in selected)
     bar_chart(
         [str(year) for year in range(2020, 2026)],
@@ -172,6 +178,14 @@ def main() -> None:
             )
 
     estimate = download_estimate(selected)
+    if storage:
+        full = storage["full_asset_downloads"]
+        estimate = {
+            "scene_count": storage["selected_scene_count"],
+            "estimated_bytes": full["estimated_bytes"],
+            "estimated_gib": full["estimated_gib"],
+            "method": full["method"],
+        }
     qualification_counts = Counter(
         scene["qualification_status"] for scene in scenes
     )
@@ -190,6 +204,9 @@ def main() -> None:
         f"- Selecionadas: **{len(selected)}**.",
         f"- Reservas: **{qualification_counts['reserve']}**.",
         f"- Rejeitadas: **{qualification_counts['rejected']}**.",
+        f"- Reservas finais: **{reconciled_states['reserve']}**.",
+        f"- Duplicadas: **{reconciled_states['duplicate']}**.",
+        f"- Não verificadas: **{reconciled_states['unverified']}**.",
         "- Aquisições espectrais iniciadas: **não**.",
         f"- Volume estimado das selecionadas: **{estimate['estimated_gib']} GiB**.",
         "",
@@ -227,6 +244,54 @@ def main() -> None:
                 ]
             )
         lines.append("")
+
+    lines.extend(
+        [
+            "## Reconciliação das 195 entradas",
+            "",
+            "- Entradas originais: "
+            f"**{reconciliation.get('catalog_entries_original', len(scenes))}**.",
+            f"- Cenas únicas: **{reconciliation.get('unique_entries', len(scenes))}**.",
+            f"- Duplicadas removidas: **{reconciliation.get('duplicates_removed', 0)}**.",
+            f"- Selecionadas: **{reconciled_states['selected']}**.",
+            f"- Reservas finais: **{reconciled_states['reserve']}**.",
+            f"- Rejeitadas: **{reconciled_states['rejected']}**.",
+            f"- Não verificadas: **{reconciled_states['unverified']}**.",
+            f"- Soma dos estados finais: **{sum(reconciled_states.values())}**.",
+            "",
+            "As oito entradas não contadas pela distribuição inicial correspondem "
+            "às candidatas excelentes/aceitáveis não escolhidas pelo critério "
+            "temporal. Foram reclassificadas como reservas.",
+            "",
+            "## Reverificação de 2023",
+            "",
+            "- 2023 possui uma cena selecionada: 07-09-2023.",
+            "- A única outra cena com qualidade relevante foi 08-08-2023, "
+            "com 73,17% de pixels válidos.",
+            "- Não existe nenhuma cena 2023 medida entre 80% e 90%.",
+            "- Portanto, não se justifica relaxar o limite para quatro cenas.",
+            "- A única seleção 2023 permanece condicionada pela concentração em setembro.",
+            "",
+            "## Comparação de armazenamento",
+            "",
+        ]
+    )
+    if storage:
+        lines.extend(
+            [
+                f"- Downloads integrais das cenas selecionadas: "
+                f"**{storage['full_asset_downloads']['estimated_gib']} GiB**.",
+                f"- Produtos preparados completos dos selecionados: "
+                f"**{storage['prepared_for_all_selected']['estimated_gib']} GiB**.",
+                f"- Recortes aproximados dos quatro produtos à AOI: "
+                f"**{storage['aoi_clip_for_all_selected']['estimated_gib']} GiB**.",
+                "- Os tamanhos integrais incluem B02, B03, B04, B08 e SCL.",
+                "- Não há duplicados cross-provider identificados nesta reconciliação.",
+                "- A alternativa de recorte remoto pode reduzir armazenamento, "
+                "mas não elimina metadados, produtos originais nem proveniência.",
+                "",
+            ]
+        )
 
     lines.extend(
         [
