@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import json
 from io import BytesIO
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
-from fastapi import APIRouter, HTTPException
+import rasterio
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 from PIL import Image
+from rasterio.enums import Resampling
 
 from app.api.routes.catalog import repository
 from app.core.config import get_settings
@@ -15,6 +19,286 @@ router = APIRouter(prefix="/api/tiles", tags=["tiles"])
 settings = get_settings()
 TILE_CACHE_DIR = settings.cache_data_dir / "tiles"
 TILE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+REFLECTANCE_LOW_PERCENTILE = 2
+REFLECTANCE_HIGH_PERCENTILE = 98
+STRETCH_SAMPLE_SIZE = 512
+VISUALIZATION_SCENE_IDS = (
+    "S2A_T33LUL_20200719T092922_L2A",
+    "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+)
+REFLECTANCE_BANDS = ("B02", "B03", "B04", "B08")
+RGB_BANDS = ("B04", "B03", "B02")
+_REFLECTANCE_STRETCH_LOCK = Lock()
+_REFLECTANCE_STRETCH_CACHE: (
+    tuple[tuple[float, float], dict[str, tuple[float, float]]] | None
+) = None
+VERIFIED_SCENE_CALIBRATIONS = {
+    "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636": (
+        1 / 10000,
+        -1000 / 10000,
+    ),
+}
+SCL_PALETTE = np.zeros((12, 4), dtype=np.uint8)
+SCL_PALETTE[1:12] = [
+    (230, 35, 35, 255),
+    (74, 74, 74, 255),
+    (150, 94, 62, 255),
+    (48, 158, 70, 255),
+    (200, 176, 130, 255),
+    (50, 110, 220, 255),
+    (165, 115, 190, 255),
+    (228, 213, 122, 255),
+    (245, 245, 245, 255),
+    (185, 125, 210, 255),
+    (225, 235, 245, 255),
+]
+
+
+def _scene_band_calibration(scene: dict, band: str) -> tuple[float, float]:
+    directory = scene.get("local_directory")
+    metadata_path = Path(directory) / "metadata.json" if directory else None
+    metadata = {}
+    if metadata_path and metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    band_metadata = (metadata.get("bands") or {}).get(band) or {}
+    scale = band_metadata.get("quantification_value")
+    offset = band_metadata.get("boa_add_offset")
+    if scale is not None and offset is not None:
+        return float(scale), float(offset)
+
+    # PC omits raster:bands; the product XML declares Q=10000 and BOA offset=-1000.
+    verified = VERIFIED_SCENE_CALIBRATIONS.get(scene.get("id"))
+    if verified is not None and band in REFLECTANCE_BANDS:
+        return verified
+
+    raise HTTPException(
+        status_code=503,
+        detail=f"Radiometric display metadata is not available for {band}",
+    )
+
+
+def _reflectance_to_display(
+    values: np.ndarray,
+    scale: float,
+    offset: float,
+    display_range: tuple[float, float],
+    contrast: int = 100,
+    brightness: int = 0,
+    gamma: int = 100,
+) -> np.ndarray:
+    reflectance = values.astype(np.float64) * scale + offset
+    low, high = display_range
+    if not np.isfinite(low) or not np.isfinite(high) or high <= low:
+        raise ValueError("Reflectance display range must be finite and increasing")
+    normalized = (reflectance - low) / (high - low)
+    normalized = np.clip(
+        (normalized - 0.5) * (contrast / 100) + 0.5 + brightness / 100,
+        0,
+        1,
+    )
+    normalized = np.power(normalized, 100 / gamma)
+    rounding_epsilon = np.finfo(np.float64).eps * 255
+    return np.floor(normalized * 255 + 0.5 + rounding_epsilon).astype(np.uint8)
+
+
+def _sampled_reflectance_values(
+    scene: dict,
+    band: str,
+) -> np.ndarray:
+    raster_path = Path((scene.get("assets") or {}).get(band, ""))
+    if not raster_path.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail=f"Local {band} raster is not available for display statistics",
+        )
+
+    scale, offset = _scene_band_calibration(scene, band)
+    with rasterio.open(raster_path) as dataset:
+        height = min(dataset.height, STRETCH_SAMPLE_SIZE)
+        width = min(dataset.width, STRETCH_SAMPLE_SIZE)
+        values = dataset.read(
+            1,
+            out_shape=(height, width),
+            resampling=Resampling.nearest,
+        )
+        valid = values != dataset.nodata if dataset.nodata is not None else np.isfinite(values)
+        reflectance = values[valid].astype(np.float32) * scale + offset
+    if not reflectance.size:
+        raise HTTPException(
+            status_code=503,
+            detail=f"No valid {band} pixels are available for display statistics",
+        )
+    return reflectance
+
+
+def _compute_shared_reflectance_stretches(
+) -> tuple[tuple[float, float], dict[str, tuple[float, float]]]:
+    samples_by_band: dict[str, list[np.ndarray]] = {
+        band: [] for band in REFLECTANCE_BANDS
+    }
+    for scene_id in VISUALIZATION_SCENE_IDS:
+        scene = repository.get_scene(scene_id)
+        if scene is None:
+            raise HTTPException(
+                status_code=503,
+                detail=f"Authorized scene {scene_id} is not available for display statistics",
+            )
+        for band in REFLECTANCE_BANDS:
+            samples_by_band[band].append(_sampled_reflectance_values(scene, band))
+
+    # Pool both scenes so temporal comparisons use a consistent display scale.
+    band_ranges = {
+        band: tuple(
+            float(value)
+            for value in np.percentile(
+                np.concatenate(samples),
+                [REFLECTANCE_LOW_PERCENTILE, REFLECTANCE_HIGH_PERCENTILE],
+            )
+        )
+        for band, samples in samples_by_band.items()
+    }
+    rgb_samples = np.concatenate(
+        [sample for band in RGB_BANDS for sample in samples_by_band[band]]
+    )
+    rgb_range = tuple(
+        float(value)
+        for value in np.percentile(
+            rgb_samples,
+            [REFLECTANCE_LOW_PERCENTILE, REFLECTANCE_HIGH_PERCENTILE],
+        )
+    )
+    return rgb_range, band_ranges
+
+
+def _shared_reflectance_stretches(
+) -> tuple[tuple[float, float], dict[str, tuple[float, float]]]:
+    global _REFLECTANCE_STRETCH_CACHE
+    if _REFLECTANCE_STRETCH_CACHE is None:
+        with _REFLECTANCE_STRETCH_LOCK:
+            if _REFLECTANCE_STRETCH_CACHE is None:
+                _REFLECTANCE_STRETCH_CACHE = _compute_shared_reflectance_stretches()
+    return _REFLECTANCE_STRETCH_CACHE
+
+
+def _compose_rgb_tile(
+    band_values: dict[str, np.ndarray],
+    calibrations: dict[str, tuple[float, float]],
+    display_range: tuple[float, float],
+    contrast: int = 100,
+    brightness: int = 0,
+    gamma: int = 100,
+) -> np.ndarray:
+    return np.stack(
+        [
+            _reflectance_to_display(
+                band_values[band],
+                *calibrations[band],
+                display_range,
+                contrast,
+                brightness,
+                gamma,
+            )
+            for band in RGB_BANDS
+        ],
+        axis=2,
+    )
+
+
+def _apply_alpha(image: np.ndarray, mask: np.ndarray | None) -> np.ndarray:
+    if mask is not None:
+        image[:, :, 3] = (
+            image[:, :, 3].astype(np.uint16) * mask.astype(np.uint16) // 255
+        ).astype(np.uint8)
+    return image
+
+
+def _render_scl(values: np.ndarray, mask: np.ndarray | None) -> Image.Image:
+    classes = values.astype(np.uint8)
+    rgba = np.zeros((*classes.shape, 4), dtype=np.uint8)
+    valid = classes < len(SCL_PALETTE)
+    rgba[valid] = SCL_PALETTE[classes[valid]]
+    return Image.fromarray(_apply_alpha(rgba, mask), "RGBA")
+
+
+def _transparent_tile_response() -> Response:
+    output = BytesIO()
+    Image.new("RGBA", (256, 256), (0, 0, 0, 0)).save(output, format="PNG")
+    return Response(content=output.getvalue(), media_type="image/png")
+
+
+@router.get("/{scene_id}/rgb/{z}/{x}/{y}.png")
+def get_scene_rgb_tile(
+    scene_id: str,
+    z: int,
+    x: int,
+    y: int,
+    contrast: int = Query(100, ge=50, le=200),
+    brightness: int = Query(0, ge=-25, le=25),
+    gamma: int = Query(100, ge=50, le=200),
+) -> Response:
+    scene = repository.get_scene(scene_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Scene not found")
+    assets = scene.get("assets") or {}
+    bands = RGB_BANDS
+    raster_paths = {band: Path(assets.get(band, "")) for band in bands}
+    if not all(path.is_file() for path in raster_paths.values()):
+        raise HTTPException(status_code=404, detail="Local RGB bands not available")
+
+    cache_path = TILE_CACHE_DIR / (
+        f"{scene_id}-rgb-display-v2-c{contrast}-b{brightness}-g{gamma}-"
+        f"{z}-{x}-{y}.png"
+    )
+    if cache_path.is_file():
+        return Response(content=cache_path.read_bytes(), media_type="image/png")
+
+    try:
+        from rio_tiler.errors import TileOutsideBounds
+        from rio_tiler.io import COGReader
+
+        band_values: dict[str, np.ndarray] = {}
+        calibrations: dict[str, tuple[float, float]] = {}
+        masks = []
+        for band in bands:
+            with COGReader(str(raster_paths[band])) as cog:
+                try:
+                    tile, mask = cog.tile(
+                        x, y, z, resampling_method="bilinear"
+                    )
+                except TileOutsideBounds:
+                    return _transparent_tile_response()
+            band_values[band] = tile[0]
+            calibrations[band] = _scene_band_calibration(scene, band)
+            if mask is not None:
+                masks.append(mask)
+
+        rgb_range, _ = _shared_reflectance_stretches()
+        rgb = _compose_rgb_tile(
+            band_values,
+            calibrations,
+            rgb_range,
+            contrast,
+            brightness,
+            gamma,
+        )
+        alpha = np.minimum.reduce(masks) if masks else np.full(rgb.shape[:2], 255)
+        rgba = np.dstack((rgb, alpha))
+        output = BytesIO()
+        Image.fromarray(rgba, "RGBA").save(output, format="PNG")
+        cache_path.write_bytes(output.getvalue())
+        return Response(content=output.getvalue(), media_type="image/png")
+    except HTTPException:
+        raise
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="rio-tiler is not installed",
+        ) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to render RGB tile: {exc}",
+        ) from exc
 
 
 @router.get("/{scene_id}/{band}/{z}/{x}/{y}.png")
@@ -24,18 +308,25 @@ def get_scene_band_tile(
     z: int,
     x: int,
     y: int,
+    contrast: int = Query(100, ge=50, le=200),
+    brightness: int = Query(0, ge=-25, le=25),
+    gamma: int = Query(100, ge=50, le=200),
 ) -> Response:
     scene = repository.get_scene(scene_id)
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
     band = band.upper()
+    if band not in {*REFLECTANCE_BANDS, "SCL"}:
+        raise HTTPException(status_code=404, detail="Band not available for display")
     raster_path = Path((scene.get("assets") or {}).get(band, ""))
     if not raster_path.is_file():
         raise HTTPException(status_code=404, detail="Local band not available")
-    cache_path = (
-        TILE_CACHE_DIR
-        / f"{scene_id}-{band}-{z}-{x}-{y}.png"
+    cache_suffix = (
+        "categorical"
+        if band == "SCL"
+        else f"reflectance-v3-c{contrast}-b{brightness}-g{gamma}"
     )
+    cache_path = TILE_CACHE_DIR / f"{scene_id}-{band}-{cache_suffix}-{z}-{x}-{y}.png"
     if cache_path.is_file():
         return Response(
             content=cache_path.read_bytes(),
@@ -47,22 +338,34 @@ def get_scene_band_tile(
 
         with COGReader(str(raster_path)) as cog:
             try:
-                tile, mask = cog.tile(x, y, z)
-            except TileOutsideBounds as exc:
-                raise HTTPException(
-                    status_code=404,
-                    detail="Tile outside raster bounds",
-                ) from exc
-            data = tile.transpose(1, 2, 0)
-            if data.shape[2] >= 3:
-                gray = data[:, :, 0]
+                tile, mask = cog.tile(
+                    x,
+                    y,
+                    z,
+                    resampling_method=(
+                        "nearest" if band == "SCL" else "bilinear"
+                    ),
+                )
+            except TileOutsideBounds:
+                return _transparent_tile_response()
+            values = tile[0]
+            if band == "SCL":
+                image = _render_scl(values, mask)
             else:
-                gray = data[:, :, 0]
-            if gray.dtype != np.uint8:
-                gray = np.clip(gray / 4, 0, 255).astype("uint8")
-            image = Image.fromarray(gray, "L").convert("RGBA")
-            if mask is not None:
-                image.putalpha(Image.fromarray(mask))
+                scale, offset = _scene_band_calibration(scene, band)
+                _, band_ranges = _shared_reflectance_stretches()
+                gray = _reflectance_to_display(
+                    values,
+                    scale,
+                    offset,
+                    band_ranges[band],
+                    contrast,
+                    brightness,
+                    gamma,
+                )
+                rgba = np.repeat(gray[:, :, None], 4, axis=2)
+                rgba[:, :, 3] = 255
+                image = Image.fromarray(_apply_alpha(rgba, mask), "RGBA")
             output = BytesIO()
             image.save(output, format="PNG")
             cache_path.write_bytes(output.getvalue())

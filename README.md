@@ -1,117 +1,611 @@
 # Luanda GeoData Hub
 
-Uma plataforma de aquisição, organização, processamento e disponibilização de dados geoespaciais de Luanda, provenientes de fontes abertas e oficiais.
+Plataforma técnica em Python para aquisição, organização, processamento e disponibilização de dados geoespaciais de Luanda e da província homónima, recorrendo a fontes abertas e a dados oficiais ou públicos quando disponíveis.
 
-## Stack inicial
+## Índice
 
-- Python 3.14 local ou Python 3.11+ no Docker
-- FastAPI e Uvicorn
-- Pydantic
-- GeoPandas, Rasterio, GDAL, Shapely e PyProj
-- PostgreSQL/PostGIS
-- Docker Compose
+- [1. Apresentação](#1-apresentação)
+- [2. Funcionalidades implementadas](#2-funcionalidades-implementadas)
+- [3. Tecnologias utilizadas](#3-tecnologias-utilizadas)
+- [4. Arquitetura](#4-arquitetura)
+- [5. Requisitos do sistema](#5-requisitos-do-sistema)
+- [6. Instalação no Windows](#6-instalação-no-windows)
+- [7. Instalação no Linux](#7-instalação-no-linux)
+- [8. Configuração do ambiente](#8-configuração-do-ambiente)
+- [9. Docker e infraestrutura](#9-docker-e-infraestrutura)
+- [10. Desenvolvimento e manutenção](#10-desenvolvimento-e-manutenção)
+- [11. Dados e armazenamento](#11-dados-e-armazenamento)
+- [12. Segurança](#12-segurança)
+- [13. Problemas comuns](#13-problemas-comuns)
+- [14. Contribuição e licença](#14-contribuição-e-licença)
+- [15. Validação deste README](#15-validação-deste-readme)
 
-## Estrutura
+## 1. Apresentação
+
+**Nome:** Luanda GeoData Hub  
+**Versão da aplicação:** `0.1.0`
+
+O projeto pretende reunir metadados e dados geoespaciais do território de Luanda para consulta, aquisição controlada, processamento e integração por APIs. Resolve a dispersão de fontes e formatos através de uma estrutura local normalizada, scripts de preparação e uma API FastAPI.
+
+**Público-alvo:** investigadores, entidades públicas, administradores de sistemas, estudantes e programadores que trabalhem com dados urbanos, ambientais ou geoespaciais.
+
+**Objetivos principais:**
+
+- descobrir e catalogar cenas Sentinel-2;
+- descarregar ativos raster autorizados;
+- processar limites administrativos, edifícios, vias, hidrografia, terreno e cobertura do solo;
+- preservar metadados, proveniência e hashes SHA-256;
+- disponibilizar dados e visualizações por uma API HTTP;
+- oferecer suporte local com SQLite e suporte preparado com PostGIS.
+
+## 2. Funcionalidades implementadas
+
+### Catálogo e pesquisa
+
+- pesquisa STAC no Element84 Earth Search;
+- filtros por intervalo de datas, cobertura de nuvens e área de interesse;
+- normalização de cenas;
+- persistência das cenas em `data/catalog/hub_catalog.sqlite3`;
+- listagem e consulta de metadados por ID.
+
+### Aquisição
+
+- seleção restrita a duas cenas piloto no endpoint de download;
+- download em segundo plano das bandas B02, B03, B04, B08 e SCL;
+- criação de `manifest.json` e hashes por ativo;
+- consulta do estado de uma aquisição.
+
+### Processamento
+
+- recorte de limites administrativos;
+- extração de edifícios, vias, cursos de água e amenidades de OSM;
+- geração de mosaicos e recortes de DEM e cobertura do solo;
+- composição RGB multitemporal com alinhamento raster e máscara SCL;
+- calibração radiométrica aplicada exclusivamente à representação visual dos tiles.
+
+### Visualização e API
+
+- estado da API;
+- metadados e provedores;
+- pesquisa e consulta de catálogo;
+- consulta de cenas, ativos, metadados, bandas e pré-visualizações;
+- criação e consulta de composições;
+- tiles RGB, por banda e SCL;
+- documentação OpenAPI em `/docs`.
+
+Os limites administrativos de referência são históricos e não substituem a divisão oficial atual de Angola. Os dados OSM são comunitários e não constituem um inventário oficial.
+
+## 3. Tecnologias utilizadas
+
+| Categoria | Tecnologia |
+|---|---|
+| Linguagem | Python `>=3.11,<3.15` |
+| Versão local configurada | Python 3.14 (`.python-version`) |
+| Backend/API | FastAPI `>=0.115,<1`, Uvicorn `>=0.34,<1` |
+| Configuração/modelos | Pydantic Settings `>=2.7,<3` |
+| HTTP/STAC | requests `>=2.32,<3`, httpx `>=0.28,<1`, pystac-client `>=0.9,<1` |
+| Dados geoespaciais | GDAL `>=3.10,<4`, GeoPandas `>=1.0,<2`, Rasterio `>=1.4,<2`, Shapely `>=2.0,<3`, PyProj `>=3.7,<4` |
+| Processamento | NumPy `>=2.2,<3`, rio-cogeo `>=5,<6`, rio-tiler `>=7.0,<8`, Pillow `>=10.4,<13` |
+| Catálogo local | SQLite 3 |
+| Base central preparada | PostgreSQL/PostGIS, imagem `postgis/postgis:17-3.5` |
+| Infraestrutura | Docker e Docker Compose |
+| Testes/lint | pytest `>=8.3,<9`, pytest-cov `>=6,<7`, Ruff `>=0.9,<1` |
+| Empacotamento | setuptools `>=75` |
+
+O PostgreSQL/PostGIS está configurado no Docker Compose, mas o catálogo ativo usa SQLite. Não existe atualmente migração nem substituição automática do SQLite por PostgreSQL.
+
+## 4. Arquitetura
 
 ```text
-app/
-  api/routes/       API HTTP
-  catalog/          modelos de metadados e catálogo
-  core/             configuração partilhada
-  ingestion/        integrações com fontes externas
-  processing/       processamento raster e vectorial
-data/
-  raw/              dados originais
-  processed/        resultados preparados
-  catalog/          metadados e itens STAC
-scripts/            tarefas operacionais
-tests/              testes automatizados
+Luanda-GeoData-Hub/
+├── app/
+│   ├── api/routes/       endpoints FastAPI
+│   ├── catalog/          modelos e repositório SQLite
+│   ├── core/             configuração Pydantic
+│   ├── acquisition/      gestão e download de ativos
+│   ├── processing/       composições raster
+│   ├── providers/        Earth Search e Planetary Computer
+│   ├── ingestion/        integração preparada
+│   └── main.py           aplicação e registo dos routers
+├── scripts/              aquisição e processamento operacional
+├── tests/                testes pytest
+├── data/
+│   ├── raw/              arquivos de origem
+│   ├── processed/        dados preparados
+│   ├── catalog/          hub_catalog.sqlite3
+│   ├── geourban/         produtos piloto e validação
+│   ├── phase2/           preparados, COG e pré-visualizações
+│   ├── pilot/            produtos piloto
+│   ├── cache/            cache de tiles
+│   └── temporary/        dados temporários
+├── metadata/             inventários JSON/CSV
+├── catalog/              metadados STAC estáticos
+├── docs/                 inventários e relatórios
+└── docker-compose.yml
 ```
 
-## Configuração local
+Fluxo principal:
 
-No Windows PowerShell:
+1. o cliente consulta Earth Search;
+2. o módulo de catálogo normaliza e guarda cenas em SQLite;
+3. o módulo de aquisição descarrega ativos autorizados para `data/raw/`;
+4. o processamento cria composições ou outros produtos;
+5. o módulo de tiles lê os rasters locais e devolve PNG;
+6. os scripts adicionais geram dados administrativos, OSM e rasters processados.
+
+### Endpoints principais
+
+| Método | Caminho | Função |
+|---|---|---|
+| `GET` | `/health` | Estado da API |
+| `GET` | `/api/providers` | Provedores disponíveis |
+| `GET` | `/api/catalog/search` | Pesquisa STAC |
+| `GET` | `/api/catalog/datasets` | Lista cenas SQLite |
+| `GET` | `/api/catalog/datasets/{dataset_id}` | Consulta uma cena |
+| `POST` | `/api/acquisitions/preview` | Verifica uma aquisição piloto |
+| `POST` | `/api/acquisitions/search` | Pesquisa por conveniência |
+| `POST` | `/api/acquisitions/download` | Inicia download piloto |
+| `GET` | `/api/acquisitions/{acquisition_id}` | Estado da aquisição |
+| `POST` | `/api/imagery/composites` | Inicia composição |
+| `GET` | `/api/imagery/composites/{composite_id}` | Estado da composição |
+| `GET` | `/api/imagery/scenes` | Lista cenas |
+| `GET` | `/api/imagery/scenes/{scene_id}/assets` | Lista ativos locais/remotos |
+| `GET` | `/api/imagery/scenes/{scene_id}/bands/{band}` | Obtém GeoTIFF local |
+| `GET` | `/api/imagery/scenes/{scene_id}/preview` | Obtém pré-visualização |
+| `GET` | `/api/tiles/{scene_id}/rgb/{z}/{x}/{y}.png` | Tile RGB |
+| `GET` | `/api/tiles/{scene_id}/{band}/{z}/{x}/{y}.png` | Tile de banda ou SCL |
+| `GET` | `/api/tiles/{image_id}/{z}/{x}/{y}.png` | Tile de raster preparado |
+
+## 5. Requisitos do sistema
+
+### Obrigatórios
+
+- Python `>=3.11,<3.15`;
+- `pip`;
+- ligação à Internet para Earth Search e downloads;
+- GDAL compatível em instalações locais;
+- armazenamento suficiente para dados raster;
+- Windows 10/11 ou Linux.
+
+### Opcionais
+
+- Docker Desktop no Windows ou Docker Engine no Linux;
+- Docker Compose;
+- PostgreSQL/PostGIS;
+- Git;
+- QGIS;
+- Planetary Computer.
+
+Não existe requisito mínimo de RAM ou disco definido no projeto. Em desenvolvimento, considere pelo menos 8 GB de RAM. O conjunto atual pode ocupar mais de 1 GB em `data/`; o espaço necessário depende das aquisições e processamentos.
+
+## 6. Instalação no Windows
+
+Execute os comandos no PowerShell a partir da pasta onde pretende guardar o projeto.
+
+### 6.1. Instalar requisitos
+
+Instale Python 3.14 ou outra versão dentro de `>=3.11,<3.15`, Git e, opcionalmente, Docker Desktop.
+
+```powershell
+python --version
+git --version
+python -m pip --version
+docker --version
+docker compose version
+```
+
+### 6.2. Obter o código
+
+```powershell
+git clone https://github.com/system-detection/Luanda-GeoData-Hub.git
+Set-Location .\Luanda-GeoData-Hub
+```
+
+### 6.3. Criar o ambiente
 
 ```powershell
 py -3.14 -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+python -m pip install --upgrade pip setuptools
 python -m pip install -e ".[geospatial,database,dev]"
+```
+
+Se Python 3.14 não estiver disponível, utilize o Python 3.11, 3.12 ou 3.13 disponível.
+
+### 6.4. Configurar o ambiente
+
+```powershell
 Copy-Item .env.example .env
+notepad .env
 ```
 
-Inicia a API:
+Substitua valores de exemplo e mantenha o ficheiro fora do controlo de versões.
+
+### 6.5. Executar sem Docker
 
 ```powershell
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Documentação: <http://localhost:8000/docs>
+Sem Docker, o catálogo usa SQLite. PostgreSQL/PostGIS é opcional.
 
-## Série temporal Sentinel-2
-
-Uma série de referência L2A para a área de amostra central de Luanda
-(2015–2026) foi descarregada, recortada e validada. A lista de cenas,
-datas, cobertura e qualidade está em
-[`metadata/sentinel2_timeseries.csv`](./metadata/sentinel2_timeseries.csv).
-
-Para repetir a aquisição e a validação:
-
-```powershell
-python scripts/acquire_sentinel2_timeseries.py
-```
-
-Os GeoTIFF multibanda com máscara de nuvens ficam em
-`data/processed/satellite/sentinel-2/<ano>/`. A ordem das bandas é
-B02 (azul), B03 (verde), B04 (vermelho), B08 (infravermelho próximo).
-No QGIS, para visualização RGB natural, seleccione as bandas 3, 2 e 1
-como vermelho, verde e azul.
-
-Esta série cobre uma área de amostra central, não toda a província.
-Ver [relatório de aquisição](./docs/acquisition_report.md) para datas,
-percentagem de pixels claros e limitações.
-
-## Docker
+### 6.6. Executar com Docker
 
 ```powershell
 docker compose up --build
 ```
 
-A API fica disponível em <http://localhost:8000> e o PostGIS em `localhost:5432`.
-
-## Testes
+Numa segunda sessão:
 
 ```powershell
-pytest
+Invoke-RestMethod http://localhost:8000/health
+Start-Process http://localhost:8000/docs
+```
+
+Parar:
+
+```powershell
+docker compose down
+```
+
+## 7. Instalação no Linux
+
+Os exemplos usam Debian/Ubuntu. Em Fedora/RHEL, substitua `apt` por `dnf` e confirme os nomes dos pacotes.
+
+### 7.1. Instalar requisitos
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git
+python3 --version
+git --version
+```
+
+Para Docker, instale Docker Engine e o plugin Compose da forma recomendada pela distribuição.
+
+### 7.2. Obter e preparar o projeto
+
+```bash
+git clone https://github.com/system-detection/Luanda-GeoData-Hub.git
+cd Luanda-GeoData-Hub
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools
+python -m pip install -e ".[geospatial,database,dev]"
+cp .env.example .env
+nano .env
+```
+
+### 7.3. Executar sem Docker
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 7.4. Executar com Docker
+
+```bash
+docker compose up --build
+curl -fsS http://localhost:8000/health
+xdg-open http://localhost:8000/docs 2>/dev/null || true
+```
+
+Para adicionar o utilizador ao grupo Docker:
+
+```bash
+sudo usermod -aG docker "$USER"
+newgrp docker
+```
+
+Em SELinux, um bind mount pode exigir configuração específica do contexto; isto depende da distribuição.
+
+## 8. Configuração do ambiente
+
+Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
+
+| Variável | Finalidade | Obrigatoriedade | Exemplo seguro |
+|---|---|---|---|
+| `APP_NAME` | Nome apresentado pela aplicação | Opcional | `Luanda GeoData Hub` |
+| `APP_ENV` | Ambiente lógico | Opcional | `development` |
+| `APP_HOST` | Interface de ligação da API | Opcional | `0.0.0.0` |
+| `APP_PORT` | Porta da API | Opcional | `8000` |
+| `DATA_DIR` | Diretório raiz dos dados | Opcional | `./data` |
+| `RAW_DATA_DIR` | Dados não processados | Opcional | `./data/raw` |
+| `PROCESSED_DATA_DIR` | Dados processados | Opcional | `./data/processed` |
+| `CATALOG_DATA_DIR` | Diretório do catálogo SQLite | Opcional | `./data/catalog` |
+| `COMPOSITES_DATA_DIR` | Composições raster | Opcional | `./data/composites` |
+| `DERIVED_DATA_DIR` | Produtos derivados | Opcional | `./data/derived` |
+| `CACHE_DATA_DIR` | Cache de tiles | Opcional | `./data/cache` |
+| `TEMPORARY_DATA_DIR` | Ficheiros temporários | Opcional | `./data/temporary` |
+| `LOG_LEVEL` | Nível de logs | Opcional | `INFO` |
+| `EARTH_SEARCH_URL` | URL STAC Element84 | Opcional | `https://earth-search.aws.element84.com/v1` |
+| `COPERNICUS_STAC_URL` | URL STAC Copernicus | Opcional | `https://stac.dataspace.copernicus.eu/v1` |
+| `OAM_API_URL` | URL OpenAerialMap | Opcional | `https://api.openaerialmap.org` |
+| `POSTGRES_DB` | Base PostGIS | Necessária no Compose | `geodata` |
+| `POSTGRES_USER` | Utilizador PostGIS | Necessária no Compose | `geodata` |
+| `POSTGRES_PASSWORD` | Palavra-passe PostGIS | Necessária no Compose | `substitua-por-um-segredo-longo` |
+| `DATABASE_URL` | URL SQLAlchemy preparada | Opcional no uso SQLite atual | `postgresql+psycopg://geodata:segredo@localhost:5432/geodata` |
+
+No Docker Compose, `DATABASE_URL` é construída internamente com o nome de serviço `postgis`. Dentro do contentor não utilize `localhost` para atingir o PostGIS.
+
+## 9. Docker e infraestrutura
+
+### Serviços
+
+- `api`: construída pelo `Dockerfile`, expõe `8000`;
+- `postgis`: PostGIS `17-3.5`, expõe `5432`;
+- volume `postgis_data`: dados persistentes do PostgreSQL;
+- bind mount `./data:/app/data`: dados locais persistentes.
+
+### Comandos
+
+```powershell
+# Windows
+docker compose up --build
+docker compose ps
+docker compose logs -f api
+docker compose logs -f postgis
+docker compose restart api
+docker compose down
+```
+
+```bash
+# Linux
+docker compose up --build
+docker compose ps
+docker compose logs -f api
+docker compose logs -f postgis
+docker compose restart api
+docker compose down
+```
+
+Verificar PostgreSQL:
+
+```powershell
+docker compose exec postgis pg_isready -U geodata -d geodata
+```
+
+Para remover também o volume do PostGIS:
+
+```powershell
+docker compose down -v
+```
+
+Esta última operação apaga os dados PostgreSQL persistidos; não apaga o diretório `data/`.
+
+## 10. Desenvolvimento e manutenção
+
+### Desenvolvimento
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Swagger: <http://localhost:8000/docs>  
+ReDoc: <http://localhost:8000/redoc>
+
+### Testes
+
+```powershell
+python -m pytest -q
+python -m pytest --cov=app --cov-report=term-missing
+```
+
+### Lint
+
+```powershell
 ruff check .
+ruff format --check .
 ```
 
-## API central de integração
+### Build Python
 
-O backend central já expõe interfaces iniciais para pesquisa e preparação de dados:
-
-- `GET /api/providers`
-- `GET /api/catalog/search`
-- `GET /api/catalog/datasets`
-- `GET /api/catalog/datasets/{dataset_id}`
-- `POST /api/acquisitions/download`
-- `GET /api/acquisitions/{acquisition_id}`
-- `POST /api/imagery/composites`
-- `GET /api/imagery/composites/{composite_id}`
-- `GET /api/tiles/{image_id}/{z}/{x}/{y}.png`
-
-### Pesquisa de cenas
+Não existe script de empacotamento dedicado. A instalação em modo editável usa a configuração setuptools:
 
 ```powershell
-Invoke-RestMethod "http://localhost:8000/api/catalog/search?start=2026-07-01&end=2026-08-31&cloud_max=40&limit=20"
+python -m pip install -e ".[geospatial,database,dev]"
 ```
 
-As cenas são normalizadas e persistidas no catálogo local
-`data/catalog/hub_catalog.sqlite3`. Os produtos originais são descarregados em
-`data/raw/satellite/sentinel-2/<data>/`, e as composições são escritas em
-`data/composites/`. Os tiles gerados são guardados em `data/cache/tiles/`.
+### Scripts de dados
 
-O catálogo SQLite atual permite uso local e testes sem um servidor de base de
-dados. A configuração PostgreSQL/PostGIS continua preparada para centralização
-do catálogo em implantação Docker; migrações e política de escrita devem ser
-aplicadas antes de substituir a persistência local.
+Exemplos confirmados no repositório:
+
+```powershell
+python scripts/process_boundaries.py
+python scripts/process_osm.py
+python scripts/download_sources.py
+python scripts/download_rasters.py
+python scripts/acquire_sentinel2_timeseries.py
+```
+
+Use `--help` nos scripts com argparse para consultar opções.
+
+### Migrações
+
+Não existem migrações Alembic ou equivalentes. SQLite cria e inicializa as tabelas em `CatalogRepository` na primeira utilização. PostgreSQL/PostGIS não é escrito pelo repositório atual.
+
+### Logs
+
+Uvicorn escreve no terminal por defeito. Docker:
+
+```powershell
+docker compose logs -f api
+```
+
+Não existe um ficheiro de logging configurado no código atual.
+
+### Atualizar dependências
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -e ".[geospatial,database,dev]"
+```
+
+## 11. Dados e armazenamento
+
+### Tipos e formatos
+
+- GeoJSON: limites administrativos e AOI;
+- GeoPackage: edifícios, hidrografia, vias e amenidades OSM;
+- PBF: extrato nacional OSM;
+- GeoTIFF/COG: Sentinel-2, DEM, cobertura do solo e composições;
+- PNG: pré-visualizações e tiles;
+- SQLite: catálogo ativo;
+- JSON/CSV: metadados e inventários.
+
+### Persistência
+
+- origem bruta em `data/raw/`;
+- resultados preparados em `data/processed/`;
+- cenas em `data/catalog/hub_catalog.sqlite3`;
+- composições em `data/composites/`;
+- cache de tiles em `data/cache/tiles/`;
+- produtos piloto em `data/geourban/`, `data/pilot/` e `data/phase2/`.
+
+Os dados em `data/` são ignorados pelo Git, exceto JSON, GeoJSON e CSV permitidos pelas regras `.gitignore`.
+
+### Metadados
+
+Os metadados incluem ID da cena, fornecedor, ativo, data, cobertura de nuvens, CRS, bbox, licenciamento e localização local. Inventários principais:
+
+- `metadata/sentinel2_timeseries.json`;
+- `metadata/sentinel2_timeseries.csv`;
+- `metadata/datasets.json`;
+- `metadata/raster_downloads.json`;
+- `metadata/sources.md`.
+
+### Importação e exportação
+
+O projeto oferece scripts de download/importação e endpoints de consulta/download. A exportação está limitada a GeoTIFF, PNG e composições disponíveis no sistema de ficheiros ou pelos endpoints. Não existe um endpoint genérico de exportação de catálogo.
+
+### Limitações comprovadas
+
+- Sentinel-2 representa uma área central de Luanda, não toda a província;
+- ADM1 é de 2021 e ADM2 é de 2006;
+- OSM é comunitário;
+- a composição mistura datas e não representa uma observação única;
+- PostgreSQL está preparado, mas não substitui o SQLite no código atual;
+- serviços externos podem estar indisponíveis ou aplicar limites.
+
+## 12. Segurança
+
+- nunca confirme `.env`, tokens ou palavras-passe;
+- altere `POSTGRES_PASSWORD` antes de publicar o Compose;
+- use permissões restritas no ficheiro `.env`;
+- não publique URLs assinadas ou credenciais no catálogo ou nos rasters;
+- valide parâmetros de data, bbox, nuvens e IDs;
+- mantenha `data/` separado do código-fonte e faça cópias de segurança;
+- execute serviços apenas na rede necessária;
+- atualize Python, pip e dependências regularmente;
+- respeite licenças e atribuições dos dados;
+- não exponha a porta `5432` publicamente em produção.
+
+Os endpoints atuais não implementam autenticação ou autorização por utilizador. A restrição de download é uma lista de IDs piloto em código, não controlo de acesso. Deve existir autenticação antes de exposição pública.
+
+## 13. Problemas comuns
+
+### Dependências em falta
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[geospatial,database,dev]"
+```
+
+No Linux:
+
+```bash
+source .venv/bin/activate
+python -m pip install -e ".[geospatial,database,dev]"
+```
+
+### `.env.example` ou `.env` não encontrado
+
+Execute os comandos na raiz do repositório, onde existem `pyproject.toml`, `Dockerfile` e `.env.example`.
+
+### Porta 8000 ou 5432 ocupada
+
+Windows:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000,5432 -ErrorAction SilentlyContinue
+```
+
+Linux:
+
+```bash
+ss -ltnp | grep -E ':8000|:5432'
+```
+
+Pare o processo conflitante ou altere a publicação da porta no Compose.
+
+### Earth Search indisponível
+
+Verifique Internet/DNS:
+
+```powershell
+Invoke-RestMethod https://earth-search.aws.element84.com/v1
+```
+
+O endpoint `/api/catalog/search` devolve HTTP 502 quando o fornecedor falha.
+
+### Base PostgreSQL não fica saudável
+
+```powershell
+docker compose config
+docker compose logs postgis
+docker compose ps
+```
+
+Para reconstrução limpa:
+
+```powershell
+docker compose down -v
+docker compose up --build
+```
+
+### Ficheiros raster não encontrados
+
+Execute primeiro a aquisição ou o script correspondente. O endpoint de tile devolve HTTP 503 quando metadados radiométricos ou bandas locais não estão disponíveis.
+
+### Permissões no Linux
+
+```bash
+sudo chown -R "$USER":"$USER" ./data
+chmod -R u+rwX ./data
+```
+
+Evite executar a aplicação como root.
+
+### Caminhos no Windows
+
+Utilize barras invertidas no PowerShell e execute os scripts a partir da raiz. Não grave caminhos absolutos no `.env`.
+
+## 14. Contribuição e licença
+
+O repositório não contém ainda um guia formal de contribuição ou `CODE_OF_CONDUCT.md`. Sugestões técnicas devem:
+
+- preservar a compatibilidade Python declarada;
+- incluir testes para novas APIs ou processamento;
+- executar `ruff check .` e `python -m pytest -q`;
+- não incluir dados confidenciais;
+- documentar proveniência e licença de dados externos.
+
+O projeto está licenciado nos termos da **MIT License** definida em [LICENSE](./LICENSE).
+
+O ficheiro de licença identifica `Copyright (c) 2026 Detection System`.
+
+## 15. Validação deste README
+
+Validações realizadas no ambiente disponível:
+
+- Python: `3.14.7`;
+- Docker: `29.9.1`;
+- Docker Compose: `v5.6.0`;
+- `docker compose config`: válido;
+- ambiente `.venv`: 34 testes aprovados;
+- Ruff: todas as verificações aprovadas;
+- `.env.example`: não contém credenciais reais;
+- `.env`: permanece ignorado pelo Git.
+
+Não foram validados neste ambiente: uma instalação limpa em Linux, uma instalação limpa em Windows, a aquisição ao vivo de novas cenas e a publicação externa do PostGIS. O Docker Compose foi analisado, mas não foi iniciado para concluir esta documentação.
