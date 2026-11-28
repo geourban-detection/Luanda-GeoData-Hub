@@ -1,0 +1,43 @@
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_qualification_outputs_are_complete() -> None:
+    manifest = ROOT / "data" / "geourban" / "qualified_sentinel2_2020_2025.json"
+    csv_path = ROOT / "data" / "geourban" / "qualified_sentinel2_2020_2025.csv"
+    report = ROOT / "data" / "geourban" / "QUALIFICACAO_CENAS_2020_2025.md"
+
+    assert manifest.is_file()
+    assert csv_path.is_file()
+    assert report.is_file()
+
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    assert data["audit"]["catalog_entries"] == 195
+    assert data["audit"]["unique_entries"] == 195
+    assert data["audit"]["acquisitions_started"] is False
+    assert len(data["scenes"]) == 195
+    assert all(
+        (scene["local_quality"] or {}).get("status") == "measured"
+        for scene in data["scenes"]
+    )
+
+    with csv_path.open("r", encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 195
+
+
+def test_download_estimate_is_not_zero() -> None:
+    estimate = json.loads(
+        (
+            ROOT
+            / "data"
+            / "geourban"
+            / "download_estimate_2020_2025.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    assert estimate["scene_count"] == 21
+    assert estimate["estimated_gib"] > 0
