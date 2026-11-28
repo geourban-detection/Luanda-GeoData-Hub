@@ -68,6 +68,23 @@ def main() -> None:
             + "\n",
             encoding="utf-8",
         )
+    for raw in (
+        ROOT
+        / "data"
+        / "geourban"
+        / "imagery"
+        / "sentinel2"
+    ).rglob("raw/*.tif"):
+        import rasterio
+
+        with rasterio.open(raw, "r+") as dataset:
+            source_href = dataset.tags().get("source_href")
+            if source_href:
+                parts = urlsplit(source_href)
+                unsig = urlunsplit(
+                    (parts.scheme, parts.netloc, parts.path, "", "")
+                )
+                dataset.update_tags(source_href=unsig)
 
 
 if __name__ == "__main__":

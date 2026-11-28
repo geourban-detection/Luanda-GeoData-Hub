@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 from fastapi import APIRouter, HTTPException
