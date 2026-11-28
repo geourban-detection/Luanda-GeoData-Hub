@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi.responses import FileResponse
 
 from app.api.routes.catalog import repository
 from app.catalog.models import CompositeRequest
@@ -77,3 +79,73 @@ def get_composite(composite_id: str) -> dict:
 def list_imagery_scenes(limit: int = 100) -> dict:
     scenes = repository.list_scenes(limit)
     return {"count": len(scenes), "scenes": scenes}
+
+
+@router.get("/scenes/{scene_id}")
+def get_imagery_scene(scene_id: str) -> dict:
+    scene = repository.get_scene(scene_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Scene not found")
+    return scene
+
+
+@router.get("/scenes/{scene_id}/assets")
+def get_imagery_assets(scene_id: str) -> dict:
+    scene = repository.get_scene(scene_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Scene not found")
+    assets = {}
+    for band, path in (scene.get("assets") or {}).items():
+        local_path = Path(path)
+        assets[band] = {
+            "band": band,
+            "remote_available": bool(path),
+            "local_available": local_path.is_file(),
+            "local_path": str(local_path) if local_path.is_file() else None,
+        }
+    return {"scene_id": scene_id, "assets": assets}
+
+
+@router.get("/scenes/{scene_id}/metadata")
+def get_imagery_metadata(scene_id: str) -> dict:
+    scene = repository.get_scene(scene_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Scene not found")
+    directory = scene.get("local_directory")
+    metadata_path = (
+        Path(directory) / "metadata.json"
+        if directory
+        else None
+    )
+    if metadata_path and metadata_path.is_file():
+        return json.loads(metadata_path.read_text(encoding="utf-8"))
+    return scene
+
+
+@router.get("/scenes/{scene_id}/bands/{band}")
+def get_imagery_band(scene_id: str, band: str) -> FileResponse:
+    scene = repository.get_scene(scene_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Scene not found")
+    band = band.upper()
+    path = Path((scene.get("assets") or {}).get(band, ""))
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Local band not available")
+    return FileResponse(path, media_type="image/tiff")
+
+
+@router.get("/scenes/{scene_id}/preview")
+def get_imagery_preview(scene_id: str) -> FileResponse:
+    scene = repository.get_scene(scene_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Scene not found")
+    directory = scene.get("local_directory")
+    if not directory:
+        raise HTTPException(status_code=404, detail="Local preview not available")
+    preview = (
+        Path(directory)
+        / "preview.png"
+    )
+    if not preview.is_file():
+        raise HTTPException(status_code=404, detail="Local preview not available")
+    return FileResponse(preview, media_type="image/png")

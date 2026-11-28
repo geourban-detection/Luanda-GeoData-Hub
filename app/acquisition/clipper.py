@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 import rasterio
 from rasterio.mask import mask
@@ -23,6 +24,7 @@ def read_clipped_asset(
     destination: Path,
     scene_metadata: dict[str, Any],
 ) -> dict[str, Any]:
+    unsig_href = urlunsplit((*urlsplit(scene_metadata["source_href"])[:3], "", ""))
     destination.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.Env(
         GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
@@ -56,7 +58,7 @@ def read_clipped_asset(
             scene_id=scene_metadata["scene_id"],
             source_provider=scene_metadata["provider"],
             source_asset=scene_metadata["asset_name"],
-            source_href=scene_metadata["source_href"],
+            source_href=unsig_href,
             aoi_id=scene_metadata["aoi_id"],
             processing_baseline=str(
                 scene_metadata.get("processing_baseline") or ""
@@ -88,7 +90,7 @@ def read_clipped_asset(
         "nodata": profile.get("nodata"),
         "count": profile["count"],
         "source_asset": scene_metadata["asset_name"],
-        "source_href": scene_metadata["source_href"],
+        "source_href": unsig_href,
         "radiometric_transform": "none",
         "processing_baseline": scene_metadata.get("processing_baseline"),
         "quantification_value": quantification,

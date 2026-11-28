@@ -19,6 +19,43 @@ class DownloadRequest(BaseModel):
     scene_id: str = Field(min_length=1)
 
 
+AUTHORIZED_PILOT_SCENE_IDS = {
+    "S2A_T33LUL_20200719T092922_L2A",
+    "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+}
+
+
+@router.post("/preview")
+def preview_acquisition(request: DownloadRequest) -> dict:
+    if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
+        raise HTTPException(
+            status_code=403,
+            detail="Only the two authorized pilot scenes can be acquired",
+        )
+    scene = repository.get_scene(request.scene_id)
+    if scene is None:
+        return {
+            "scene_id": request.scene_id,
+            "status": "not-in-catalog",
+            "download_required": True,
+        }
+    assets = {
+        band: {
+            "local_available": Path(path).is_file(),
+            "local_path": path,
+        }
+        for band, path in (scene.get("assets") or {}).items()
+    }
+    return {
+        "scene_id": request.scene_id,
+        "status": "preview",
+        "download_required": not all(
+            item["local_available"] for item in assets.values()
+        ),
+        "assets": assets,
+    }
+
+
 @router.post("/search")
 def search_acquisitions(
     start: date = Query(...),
@@ -71,10 +108,27 @@ def run_acquisition(acquisition_id: str, scene_id: str) -> None:
 
 @router.post("/download")
 def start_download(request: DownloadRequest, background_tasks: BackgroundTasks) -> dict:
+    if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
+        raise HTTPException(
+            status_code=403,
+            detail="Only the two authorized pilot scenes can be acquired",
+        )
     scene = repository.get_scene(request.scene_id)
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
     acquisition = repository.create_acquisition(request.scene_id, scene["source"])
+    existing_assets = {
+        band: Path(path).is_file()
+        for band, path in (scene.get("assets") or {}).items()
+    }
+    if existing_assets and all(existing_assets.values()):
+        return repository.update_acquisition(
+            acquisition["id"],
+            status="completed",
+            raw_directory=str(scene.get("local_directory") or ""),
+            prepared_path=str(scene.get("local_directory") or ""),
+            error=None,
+        )
     background_tasks.add_task(run_acquisition, acquisition["id"], request.scene_id)
     return acquisition
 
