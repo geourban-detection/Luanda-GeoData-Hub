@@ -51,6 +51,21 @@ def main() -> None:
             "local_directory": str(
                 ROOT / scene["directory"]
             ),
+            "cogs": {
+                band: str(
+                    ROOT
+                    / scene["directory"]
+                    / "cog"
+                    / f"{band}.tif"
+                )
+                for band in ("B02", "B03", "B04", "B08", "SCL")
+                if (
+                    ROOT
+                    / scene["directory"]
+                    / "cog"
+                    / f"{band}.tif"
+                ).is_file()
+            },
         }
         scenes.append(normalized)
         acquisition = repository.create_acquisition(
