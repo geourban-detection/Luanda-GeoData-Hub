@@ -27,6 +27,7 @@ geospatial = [
   "shapely>=2.0,<3",
   "pyproj>=3.7,<4",
   "planetary-computer>=1,<2",
+  "rio-cogeo>=5,<6",
 ]
 database = [
   "psycopg[binary]>=3.2,<4",

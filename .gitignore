@@ -16,3 +16,12 @@ data/processed/*
 data/catalog/*
 !data/catalog/.gitkeep
 
+# Local acquisition, preparation, visualization and cache artifacts.
+data/pilot/raw/
+data/pilot/prepared/
+data/pilot/cog/
+data/pilot/**/*.tif
+data/pilot/**/*.tiff
+data/pilot/**/*.png
+data/pilot/previews/
+data/cache/

@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "name": "GeoUrban central Luanda pilot AOI",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "geourban-central-luanda-pilot",
+        "name": "GeoUrban Central Luanda Pilot",
+        "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+        "status": "consolidated-pilot",
+        "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+        "reference_date": "2026-11-27",
+        "epsg": 4326,
+        "bounds_west": 13.2,
+        "bounds_south": -8.95,
+        "bounds_east": 13.45,
+        "bounds_north": -8.7,
+        "area_approx_km2": 771.0,
+        "area_calculated_km2": 760.45
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.2,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.95
+            ],
+            [
+              13.45,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.7
+            ],
+            [
+              13.2,
+              -8.95
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@ planetary-computer>=1,<2
 requests>=2.32,<3
 pystac-client>=0.9,<1
 rio-tiler>=7.0,<8
+rio-cogeo>=5,<6
 Pillow>=10.4,<13
 cachetools>=5.5,<7
 psycopg[binary]>=3.2,<4

@@ -44,6 +44,16 @@ def normalize_feature(feature: dict[str, Any]) -> dict[str, Any]:
         href = asset.get("href") if isinstance(asset, dict) else None
         if href:
             usable_assets[name] = href
+    asset_aliases = {
+        "B02": usable_assets.get("blue") or usable_assets.get("B02"),
+        "B03": usable_assets.get("green") or usable_assets.get("B03"),
+        "B04": usable_assets.get("red") or usable_assets.get("B04"),
+        "B08": usable_assets.get("nir") or usable_assets.get("B08"),
+        "SCL": usable_assets.get("scl") or usable_assets.get("SCL"),
+    }
+    usable_assets.update(
+        {name: href for name, href in asset_aliases.items() if href}
+    )
     cloud = properties.get("eo:cloud_cover")
     try:
         cloud_value = float(cloud) if cloud is not None else None

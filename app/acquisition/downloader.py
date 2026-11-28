@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -45,8 +46,6 @@ def download_scene_assets(
         "sha256": checksums,
     }
     manifest_path = raw_directory / "manifest.json"
-    import json
-
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2),
         encoding="utf-8",

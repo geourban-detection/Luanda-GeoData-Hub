@@ -1,0 +1,27 @@
+{
+  "scenes": 2,
+  "acquisitions": [
+    {
+      "id": "224116c8-0d49-4876-b553-96db90ba8201",
+      "status": "completed",
+      "scene_id": "S2A_MSIL2A_20150805T091006_R050_T33LUL_20210411T181959"
+    },
+    {
+      "id": "37dc923d-dd7b-4792-8c0e-68c3a7d15b30",
+      "status": "completed",
+      "scene_id": "S2B_T33LUL_20260822T092511_L2A"
+    }
+  ],
+  "composites": [
+    {
+      "id": "099cae79-6eeb-4f95-b601-3c34cbd8ef98",
+      "status": "completed",
+      "path": "C:\\Users\\Pedro Tchandjangombe\\Repositories\\Luanda-GeoData-Hub\\data\\pilot\\cog\\2015-RGB-cog.tif"
+    },
+    {
+      "id": "8053f39c-df05-4a9f-b2cf-7e6a0b72e887",
+      "status": "completed",
+      "path": "C:\\Users\\Pedro Tchandjangombe\\Repositories\\Luanda-GeoData-Hub\\data\\pilot\\cog\\2026-RGB-cog.tif"
+    }
+  ]
+}
