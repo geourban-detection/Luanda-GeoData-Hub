@@ -1,0 +1,2232 @@
+{
+  "generated_at": "2026-11-28T09:10:55.027730+00:00",
+  "aoi_path": "data/geourban/aoi-central-luanda-pilot.geojson",
+  "windows": [
+    {
+      "year": "2020",
+      "start": "2020-05-01",
+      "end": "2020-09-30",
+      "providers": {
+        "earth-search": {
+          "status": "searched",
+          "candidate_count": 20,
+          "eligible_count": 9,
+          "candidates": [
+            {
+              "id": "S2A_T33LUL_20200719T092922_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-07-19T09:33:05.786000Z",
+              "cloud_cover": 0.009227,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LUL_20200619T093057_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-06-19T09:33:06.676000Z",
+              "cloud_cover": 0.761846,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20200704T092854_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-07-04T09:33:02.904000Z",
+              "cloud_cover": 1.291426,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20200624T092728_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-06-24T09:33:03.247000Z",
+              "cloud_cover": 10.579643,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20200614T092409_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-06-14T09:33:03.147000Z",
+              "cloud_cover": 10.960514,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LUL_20200520T092926_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-05-20T09:33:06.259000Z",
+              "cloud_cover": 19.652142,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20200803T093043_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-08-03T09:33:03.792000Z",
+              "cloud_cover": 32.904688,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20200525T092642_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-05-25T09:33:01.603000Z",
+              "cloud_cover": 32.937852,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20200902T092352_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-09-02T09:33:03.866000Z",
+              "cloud_cover": 35.459036,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20200719T092922_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-07-19T09:33:09.089000Z",
+              "cloud_cover": 0.008494,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20200525T092642_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-05-25T09:33:04.903000Z",
+              "cloud_cover": 0.10206,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20200520T092926_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-05-20T09:33:09.567000Z",
+              "cloud_cover": 3.704596,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20200609T092746_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-06-09T09:33:10.321000Z",
+              "cloud_cover": 6.297249,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20200724T092637_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-07-24T09:33:06.207000Z",
+              "cloud_cover": 13.015537,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20200530T092829_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-05-30T09:33:10.178000Z",
+              "cloud_cover": 14.404736,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20200803T093043_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-08-03T09:33:07.088000Z",
+              "cloud_cover": 15.263994,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20200515T092305_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-05-15T09:33:03.351000Z",
+              "cloud_cover": 18.899214,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20200604T092923_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-06-04T09:33:05.920000Z",
+              "cloud_cover": 26.46952,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20200704T092854_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-07-04T09:33:06.199000Z",
+              "cloud_cover": 30.300063,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20200619T093057_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2020-06-19T09:33:09.983000Z",
+              "cloud_cover": 36.903581,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            }
+          ]
+        },
+        "planetary-computer": {
+          "status": "searched",
+          "candidate_count": 19,
+          "eligible_count": 9,
+          "candidates": [
+            {
+              "id": "S2A_MSIL2A_20200719T090601_R050_T33LUL_20200816T170838",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-07-19T09:06:01.024000Z",
+              "cloud_cover": 0.017176,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200704T090559_R050_T33LUL_20200919T020121",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-07-04T09:05:59.024000Z",
+              "cloud_cover": 0.639789,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20200619T090601_R050_T33LUL_20200823T070215",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-06-19T09:06:01.024000Z",
+              "cloud_cover": 2.256947,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200614T090559_R050_T33LUL_20200909T145550",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-06-14T09:05:59.024000Z",
+              "cloud_cover": 6.730343,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200624T090559_R050_T33LUL_20201027T080401",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-06-24T09:05:59.024000Z",
+              "cloud_cover": 8.023334,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20200520T090601_R050_T33LUL_20200910T073711",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-05-20T09:06:01.024000Z",
+              "cloud_cover": 12.651856,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200525T090559_R050_T33LUL_20200910T231553",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-05-25T09:05:59.024000Z",
+              "cloud_cover": 21.542647,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200803T090559_R050_T33LUL_20200908T155338",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-08-03T09:05:59.024000Z",
+              "cloud_cover": 25.326979,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200902T090559_R050_T33LUL_20201027T065328",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-09-02T09:05:59.024000Z",
+              "cloud_cover": 28.079568,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180030254014902,
+                -9.13427602172442,
+                14.181224881124308,
+                -8.137976445178582
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20200719T090601_R050_T33LTL_20200816T170832",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-07-19T09:06:01.024000Z",
+              "cloud_cover": 0.014731,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200525T090559_R050_T33LTL_20200910T231545",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-05-25T09:05:59.024000Z",
+              "cloud_cover": 0.075401,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20200520T090601_R050_T33LTL_20200910T073653",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-05-20T09:06:01.024000Z",
+              "cloud_cover": 2.629152,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20200609T090601_R050_T33LTL_20200909T145550",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-06-09T09:06:01.024000Z",
+              "cloud_cover": 5.557828,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200724T090559_R050_T33LTL_20200817T095151",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-07-24T09:05:59.024000Z",
+              "cloud_cover": 12.278506,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200803T090559_R050_T33LTL_20200816T010143",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-08-03T09:05:59.024000Z",
+              "cloud_cover": 13.25337,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20200530T090601_R050_T33LTL_20200911T115944",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-05-30T09:06:01.024000Z",
+              "cloud_cover": 14.884456,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200515T090559_R050_T33LTL_20200918T082026",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-05-15T09:05:59.024000Z",
+              "cloud_cover": 18.233619,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200704T090559_R050_T33LTL_20200825T051939",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-07-04T09:05:59.024000Z",
+              "cloud_cover": 28.454368,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20200604T090559_R050_T33LTL_20200908T155238",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2020-06-04T09:05:59.024000Z",
+              "cloud_cover": 29.090435,
+              "geometry_coverage_fraction": 0.281567235653128,
+              "bbox": [
+                12.270455344888159,
+                -9.131078481739872,
+                13.273518318129794,
+                -8.132907840065796
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            }
+          ]
+        }
+      }
+    },
+    {
+      "year": "2025",
+      "start": "2025-05-01",
+      "end": "2025-09-30",
+      "providers": {
+        "earth-search": {
+          "status": "searched",
+          "candidate_count": 26,
+          "eligible_count": 9,
+          "candidates": [
+            {
+              "id": "S2B_T33LUL_20250529T092331_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-29T09:33:01.980000Z",
+              "cloud_cover": 5.974668,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LUL_20250613T092343_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-13T09:33:20.431000Z",
+              "cloud_cover": 6.798869,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LUL_20250514T092333_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-14T09:33:17.596000Z",
+              "cloud_cover": 10.534772,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LUL_20250901T092320_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-09-01T09:33:19.023000Z",
+              "cloud_cover": 10.91584,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LUL_20250906T092738_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-09-06T09:32:59.808000Z",
+              "cloud_cover": 11.203738,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LUL_20250524T093004_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-24T09:33:19.868000Z",
+              "cloud_cover": 18.044707,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LUL_20250615T092826_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-15T09:33:14.742000Z",
+              "cloud_cover": 18.078338,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LUL_20250814T091700_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-08-14T09:33:13.420000Z",
+              "cloud_cover": 19.178864,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LUL_20250603T092347_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-03T09:33:21.301000Z",
+              "cloud_cover": 38.865593,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.180039,
+                -9.134267,
+                14.181216,
+                -8.137986
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LTL_20250514T092333_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-14T09:33:20.905000Z",
+              "cloud_cover": 0.700814,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20250705T092318_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-07-05T09:33:22.240000Z",
+              "cloud_cover": 1.011606,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250529T092331_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-29T09:33:05.278000Z",
+              "cloud_cover": 2.774676,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LTL_20250603T092347_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-03T09:33:24.613000Z",
+              "cloud_cover": 6.221901,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250906T092738_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-09-06T09:33:03.103000Z",
+              "cloud_cover": 6.967021,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20250725T091706_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-07-25T09:33:22.934000Z",
+              "cloud_cover": 7.62087,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20250605T092538_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-05T09:33:20.615000Z",
+              "cloud_cover": 11.339773,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_T33LTL_20250526T091704_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-26T09:33:20.926000Z",
+              "cloud_cover": 13.430659,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LTL_20250901T092320_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-09-01T09:33:22.335000Z",
+              "cloud_cover": 16.249707,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LTL_20250613T092343_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-13T09:33:23.742000Z",
+              "cloud_cover": 16.600958,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250708T092558_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-07-08T09:33:07.595000Z",
+              "cloud_cover": 17.281111,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_T33LTL_20250524T093004_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-24T09:33:23.181000Z",
+              "cloud_cover": 26.537704,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250827T092332_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-08-27T09:33:05.592000Z",
+              "cloud_cover": 29.185438,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250628T092332_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-28T09:33:06.488000Z",
+              "cloud_cover": 29.343843,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250608T092329_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-06-08T09:33:03.293000Z",
+              "cloud_cover": 32.465807,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250519T092516_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-05-19T09:33:04.836000Z",
+              "cloud_cover": 33.718833,
+              "geometry_coverage_fraction": 0.28153089485131844,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_T33LTL_20250807T092331_L2A",
+              "provider": "earth-search",
+              "collection": "sentinel-2-c1-l2a",
+              "datetime": "2025-08-07T09:33:05.529000Z",
+              "cloud_cover": 35.849091,
+              "geometry_coverage_fraction": 0.2815308948513291,
+              "bbox": [
+                12.270465,
+                -9.131069,
+                13.273509,
+                -8.132917
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            }
+          ]
+        },
+        "planetary-computer": {
+          "status": "searched",
+          "candidate_count": 26,
+          "eligible_count": 9,
+          "candidates": [
+            {
+              "id": "S2B_MSIL2A_20250529T090559_R050_T33LUL_20250529T114058",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-29T09:05:59.024000Z",
+              "cloud_cover": 5.974668,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250613T090611_R050_T33LUL_20250613T130016",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-13T09:06:11.025000Z",
+              "cloud_cover": 6.798869,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250514T090611_R050_T33LUL_20250514T145716",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-14T09:06:11.025000Z",
+              "cloud_cover": 10.534772,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-09-01T09:06:11.025000Z",
+              "cloud_cover": 10.91584,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250906T090549_R050_T33LUL_20250906T115332",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-09-06T09:05:49.024000Z",
+              "cloud_cover": 11.203738,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250524T090611_R050_T33LUL_20250524T142411",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-24T09:06:11.025000Z",
+              "cloud_cover": 18.044707,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20250615T091041_R050_T33LUL_20250615T125818",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-15T09:10:41.024000Z",
+              "cloud_cover": 18.078338,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20250814T091031_R050_T33LUL_20250814T125014",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-08-14T09:10:31.024000Z",
+              "cloud_cover": 19.178864,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250603T090611_R050_T33LUL_20250603T131200",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-03T09:06:11.025000Z",
+              "cloud_cover": 38.865593,
+              "geometry_coverage_fraction": 1.0,
+              "bbox": [
+                13.1800303,
+                -9.134276,
+                14.1812249,
+                -8.1379764
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250514T090611_R050_T33LTL_20250514T145716",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-14T09:06:11.025000Z",
+              "cloud_cover": 0.700814,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20250705T091041_R050_T33LTL_20250705T130617",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-07-05T09:10:41.024000Z",
+              "cloud_cover": 1.011606,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250529T090559_R050_T33LTL_20250529T114058",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-29T09:05:59.024000Z",
+              "cloud_cover": 2.774676,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250603T090611_R050_T33LTL_20250603T131200",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-03T09:06:11.025000Z",
+              "cloud_cover": 6.221901,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250906T090549_R050_T33LTL_20250906T115332",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-09-06T09:05:49.024000Z",
+              "cloud_cover": 6.967021,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20250725T091041_R050_T33LTL_20250725T131619",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-07-25T09:10:41.024000Z",
+              "cloud_cover": 7.62087,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20250605T092541_R050_T33LTL_20250605T122613",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-05T09:25:41.024000Z",
+              "cloud_cover": 11.339773,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2A_MSIL2A_20250526T091041_R050_T33LTL_20250526T130116",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-26T09:10:41.024000Z",
+              "cloud_cover": 13.430659,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250901T090611_R050_T33LTL_20250901T150013",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-09-01T09:06:11.025000Z",
+              "cloud_cover": 16.249707,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250613T090611_R050_T33LTL_20250613T130016",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-13T09:06:11.025000Z",
+              "cloud_cover": 16.600958,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250708T090559_R050_T33LTL_20250708T115653",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-07-08T09:05:59.024000Z",
+              "cloud_cover": 17.281111,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2C_MSIL2A_20250524T090611_R050_T33LTL_20250524T142411",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-24T09:06:11.025000Z",
+              "cloud_cover": 26.537704,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250827T090559_R050_T33LTL_20250827T114501",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-08-27T09:05:59.024000Z",
+              "cloud_cover": 29.185438,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250628T090559_R050_T33LTL_20250628T114101",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-28T09:05:59.024000Z",
+              "cloud_cover": 29.343843,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250608T090549_R050_T33LTL_20250608T113750",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-06-08T09:05:49.024000Z",
+              "cloud_cover": 32.465807,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250519T090559_R050_T33LTL_20250519T120751",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-05-19T09:05:59.024000Z",
+              "cloud_cover": 33.718833,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            },
+            {
+              "id": "S2B_MSIL2A_20250807T090559_R050_T33LTL_20250807T114821",
+              "provider": "planetary-computer",
+              "collection": "sentinel-2-l2a",
+              "datetime": "2025-08-07T09:05:59.024000Z",
+              "cloud_cover": 35.849091,
+              "geometry_coverage_fraction": 0.281567155680456,
+              "bbox": [
+                12.2704553,
+                -9.1310785,
+                13.2735183,
+                -8.1329078
+              ],
+              "available_assets": [
+                "B02",
+                "B03",
+                "B04",
+                "B08",
+                "SCL"
+              ],
+              "required_assets_available": true,
+              "resolution_m": 10,
+              "crs": 32733
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
