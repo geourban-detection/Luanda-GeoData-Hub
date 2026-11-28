@@ -8,8 +8,7 @@ from typing import Any
 import rasterio
 
 from app.acquisition.clipper import read_clipped_asset, sha256
-from app.providers import earth_search
-from app.providers import planetary_computer
+from app.providers import earth_search, planetary_computer
 
 ROOT = Path(__file__).resolve().parents[2]
 AOI_PATH = ROOT / "data" / "geourban" / "aoi-central-luanda-pilot.geojson"
