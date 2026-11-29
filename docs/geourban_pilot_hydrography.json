@@ -1,12 +1,15 @@
 {
-  "generated_at": "2026-11-29T10:47:16.741176+00:00",
+  "generated_at": "2026-11-29T12:25:16.637389+00:00",
   "source": "data/processed/hydrography/osm/luanda-waterways.gpkg",
   "source_license": "ODbL",
   "attribution": "OpenStreetMap contributors",
   "aoi": "data/geourban/aoi-central-luanda-pilot.geojson",
   "dataset": "data/processed/hydrography/osm/geourban-pilot-waterways.gpkg",
-  "sha256": "c8c51c37791d767d1a89cf7023f14baf3ff927c7235be095f1515a8e006054f6",
+  "sha256": "80452d6ef20894d2f954beb54080fee9977913e5e243e3b00b872aeb3c2a94a8",
   "crs": "EPSG:4326",
+  "projected_dataset": "data/processed/hydrography/osm/geourban-pilot-waterways-utm33s.gpkg",
+  "projected_sha256": "7bc54df51cbb7614760dc659e936dc0be08b3987eef4fc076f3c1a2a3b5ed2c6",
+  "projected_crs": "EPSG:32733",
   "feature_count": 539,
   "categories": {
     "mapped_hydrography": 302,
