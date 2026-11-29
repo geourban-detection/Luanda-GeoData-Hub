@@ -9,6 +9,14 @@ class License(BaseModel):
     url: HttpUrl | None = None
 
 
+class SceneProducts(BaseModel):
+    original: dict[str, str] = Field(default_factory=dict)
+    clipped: dict[str, str] = Field(default_factory=dict)
+    masked: dict[str, str] = Field(default_factory=dict)
+    cogs: dict[str, str] = Field(default_factory=dict)
+    previews: dict[str, str] = Field(default_factory=dict)
+
+
 class DatasetMetadata(BaseModel):
     id: str = Field(min_length=1)
     title: str = Field(min_length=1)
@@ -42,6 +50,7 @@ class SceneMetadata(BaseModel):
     crs: str | None = None
     bbox: list[float] | None = None
     assets: dict[str, str] = Field(default_factory=dict)
+    products: SceneProducts = Field(default_factory=SceneProducts)
     license: str | None = None
     renderable: bool = True
 

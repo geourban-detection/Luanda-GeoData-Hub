@@ -14,6 +14,11 @@ SCENE_IDS = (
     "S2A_T33LUL_20200719T092922_L2A",
     "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
 )
+NEWLY_AUTHORIZED_SCENE_IDS = (
+    "earth-search:S2A_T33LUL_20210525T092806_L2A",
+    "earth-search:S2B_T33LUL_20230907T093116_L2A",
+    "earth-search:S2B_T33LUL_20240802T092157_L2A",
+)
 
 
 def test_authorized_pilot_products_exist() -> None:
@@ -110,6 +115,9 @@ def test_acquisition_preview_and_download_reuse_local_assets() -> None:
         )
         assert download.status_code == 200
         assert download.json()["status"] == "completed"
+        scene = client.get(f"/api/imagery/scenes/{scene_id}").json()
+        assert len(scene["products"]["original"]) >= 5
+        assert scene["products"]["clipped"] == {}
 
 
 def test_acquisition_rejects_unapproved_scene() -> None:
@@ -118,3 +126,12 @@ def test_acquisition_rejects_unapproved_scene() -> None:
         json={"scene_id": "S2A_UNAUTHORIZED_TEST_SCENE"},
     )
     assert response.status_code == 403
+
+
+def test_newly_authorized_scenes_can_be_previewed() -> None:
+    for scene_id in NEWLY_AUTHORIZED_SCENE_IDS:
+        response = client.post(
+            "/api/acquisitions/preview",
+            json={"scene_id": scene_id},
+        )
+        assert response.status_code == 200

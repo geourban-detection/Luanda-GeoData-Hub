@@ -50,10 +50,19 @@ O projeto pretende reunir metadados e dados geoespaciais do território de Luand
 
 ### Aquisição
 
-- seleção restrita a duas cenas piloto no endpoint de download;
+- seleção restrita a cinco cenas autorizadas manualmente no endpoint de download;
 - download em segundo plano das bandas B02, B03, B04, B08 e SCL;
-- criação de `manifest.json` e hashes por ativo;
+- validação da presença, legibilidade, CRS e resolução de todas as bandas obrigatórias antes de marcar a aquisição como concluída;
+- criação de `manifest.json` e hashes por ativo, sem substituir ficheiros existentes;
 - consulta do estado de uma aquisição.
+
+Os produtos são registados por cena no catálogo, separados em `original`,
+`clipped`, `masked`, `cogs` e `previews`. Para sincronizar no catálogo os
+produtos locais já existentes (série anual, piloto e aquisições), executar:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\register_local_products.py
+```
 
 ### Processamento
 
@@ -142,9 +151,9 @@ Fluxo principal:
 | `GET` | `/api/catalog/search` | Pesquisa STAC |
 | `GET` | `/api/catalog/datasets` | Lista cenas SQLite |
 | `GET` | `/api/catalog/datasets/{dataset_id}` | Consulta uma cena |
-| `POST` | `/api/acquisitions/preview` | Verifica uma aquisição piloto |
+| `POST` | `/api/acquisitions/preview` | Verifica uma cena autorizada |
 | `POST` | `/api/acquisitions/search` | Pesquisa por conveniência |
-| `POST` | `/api/acquisitions/download` | Inicia download piloto |
+| `POST` | `/api/acquisitions/download` | Inicia download de cena autorizada |
 | `GET` | `/api/acquisitions/{acquisition_id}` | Estado da aquisição |
 | `POST` | `/api/imagery/composites` | Inicia composição |
 | `GET` | `/api/imagery/composites/{composite_id}` | Estado da composição |

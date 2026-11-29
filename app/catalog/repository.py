@@ -9,6 +9,15 @@ from typing import Any
 from uuid import uuid4
 
 _LOCK = threading.RLock()
+PRODUCT_CATEGORIES = ("original", "clipped", "masked", "cogs", "previews")
+
+
+def _scene_products(scene: dict[str, Any]) -> dict[str, dict[str, str]]:
+    stored = scene.get("products") or {}
+    return {
+        category: dict(stored.get(category) or {})
+        for category in PRODUCT_CATEGORIES
+    }
 
 
 class CatalogRepository:
@@ -55,6 +64,15 @@ class CatalogRepository:
 
     def upsert_scenes(self, scenes: list[dict[str, Any]]) -> None:
         now = self._now()
+        prepared_scenes = []
+        for incoming in scenes:
+            scene = dict(incoming)
+            existing = self.get_scene(scene["id"])
+            products = _scene_products(existing or {})
+            for category, paths in _scene_products(scene).items():
+                products[category].update(paths)
+            scene["products"] = products
+            prepared_scenes.append(scene)
         with _LOCK, self._connect() as connection:
             connection.executemany(
                 """
@@ -74,7 +92,7 @@ class CatalogRepository:
                         scene.get("acquired_at"),
                         now,
                     )
-                    for scene in scenes
+                    for scene in prepared_scenes
                 ],
             )
 
@@ -84,14 +102,63 @@ class CatalogRepository:
                 "SELECT payload_json FROM scenes ORDER BY acquired_at DESC LIMIT ?",
                 (limit,),
             ).fetchall()
-        return [json.loads(row["payload_json"]) for row in rows]
+        scenes = [json.loads(row["payload_json"]) for row in rows]
+        for scene in scenes:
+            scene["products"] = _scene_products(scene)
+        return scenes
 
     def get_scene(self, scene_id: str) -> dict[str, Any] | None:
         with _LOCK, self._connect() as connection:
             row = connection.execute(
                 "SELECT payload_json FROM scenes WHERE id=?", (scene_id,)
             ).fetchone()
-        return json.loads(row["payload_json"]) if row else None
+        if row is None:
+            return None
+        scene = json.loads(row["payload_json"])
+        scene["products"] = _scene_products(scene)
+        return scene
+
+    def register_scene_products(
+        self,
+        scene_id: str,
+        category: str,
+        paths: dict[str, str],
+    ) -> dict[str, Any]:
+        if category not in PRODUCT_CATEGORIES:
+            raise ValueError(f"Unsupported product category: {category}")
+        scene = self.get_scene(scene_id)
+        if scene is None:
+            raise KeyError(f"Scene not found: {scene_id}")
+        products = _scene_products(scene)
+        products[category].update(paths)
+        scene["products"] = products
+        with _LOCK, self._connect() as connection:
+            connection.execute(
+                "UPDATE scenes SET payload_json=?, updated_at=? WHERE id=?",
+                (json.dumps(scene, ensure_ascii=False), self._now(), scene_id),
+            )
+        return scene
+
+    def set_scene_products(
+        self,
+        scene_id: str,
+        category: str,
+        paths: dict[str, str],
+    ) -> dict[str, Any]:
+        if category not in PRODUCT_CATEGORIES:
+            raise ValueError(f"Unsupported product category: {category}")
+        scene = self.get_scene(scene_id)
+        if scene is None:
+            raise KeyError(f"Scene not found: {scene_id}")
+        products = _scene_products(scene)
+        products[category] = dict(paths)
+        scene["products"] = products
+        with _LOCK, self._connect() as connection:
+            connection.execute(
+                "UPDATE scenes SET payload_json=?, updated_at=? WHERE id=?",
+                (json.dumps(scene, ensure_ascii=False), self._now(), scene_id),
+            )
+        return scene
 
     def create_acquisition(self, scene_id: str, source: str) -> dict[str, Any]:
         now = self._now()

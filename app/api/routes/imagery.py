@@ -128,7 +128,18 @@ def get_imagery_band(scene_id: str, band: str) -> FileResponse:
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
     band = band.upper()
-    path = Path((scene.get("assets") or {}).get(band, ""))
+    products = scene.get("products") or {}
+    local_products = (
+        products.get("original") or {},
+        products.get("clipped") or {},
+        products.get("masked") or {},
+        products.get("cogs") or {},
+    )
+    asset_path = next(
+        (category[band] for category in local_products if category.get(band)),
+        (scene.get("assets") or {}).get(band, ""),
+    )
+    path = Path(asset_path)
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Local band not available")
     return FileResponse(path, media_type="image/tiff")
@@ -139,13 +150,14 @@ def get_imagery_preview(scene_id: str) -> FileResponse:
     scene = repository.get_scene(scene_id)
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
+    products = scene.get("products") or {}
+    preview_path = (products.get("previews") or {}).get("rgb")
     directory = scene.get("local_directory")
-    if not directory:
-        raise HTTPException(status_code=404, detail="Local preview not available")
-    preview = (
-        Path(directory)
-        / "preview.png"
+    preview = Path(preview_path) if preview_path else (
+        Path(directory) / "preview.png" if directory else None
     )
+    if preview is None:
+        raise HTTPException(status_code=404, detail="Local preview not available")
     if not preview.is_file():
         raise HTTPException(status_code=404, detail="Local preview not available")
     return FileResponse(preview, media_type="image/png")

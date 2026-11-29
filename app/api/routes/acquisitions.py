@@ -7,7 +7,11 @@ from pathlib import Path
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from app.acquisition.downloader import download_scene_assets
+from app.acquisition.downloader import (
+    REQUIRED_ASSETS,
+    download_scene_assets,
+    validate_scene_assets,
+)
 from app.api.routes.catalog import repository
 from app.core.config import get_settings
 
@@ -22,6 +26,9 @@ class DownloadRequest(BaseModel):
 AUTHORIZED_PILOT_SCENE_IDS = {
     "S2A_T33LUL_20200719T092922_L2A",
     "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+    "earth-search:S2A_T33LUL_20210525T092806_L2A",
+    "earth-search:S2B_T33LUL_20230907T093116_L2A",
+    "earth-search:S2B_T33LUL_20240802T092157_L2A",
 }
 
 
@@ -30,7 +37,7 @@ def preview_acquisition(request: DownloadRequest) -> dict:
     if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
         raise HTTPException(
             status_code=403,
-            detail="Only the two authorized pilot scenes can be acquired",
+            detail="Only authorized pilot scenes can be acquired",
         )
     scene = repository.get_scene(request.scene_id)
     if scene is None:
@@ -92,18 +99,32 @@ def run_acquisition(acquisition_id: str, scene_id: str) -> None:
     )
     try:
         downloads, checksums = download_scene_assets(scene, scene_directory)
+        validation = validate_scene_assets(downloads)
+        repository.register_scene_products(
+            scene_id,
+            "original",
+            downloads,
+        )
         combined = hashlib.sha256()
-        for asset_path in downloads.values():
-            digest = hashlib.sha256(Path(asset_path).read_bytes()).hexdigest()
-            combined.update(digest.encode("ascii"))
+        for asset_name in REQUIRED_ASSETS:
+            combined.update(checksums[asset_name].encode("ascii"))
         repository.update_acquisition(
             acquisition_id,
             status="completed",
             raw_directory=str(scene_directory),
             sha256=combined.hexdigest(),
+            asset_paths=downloads,
+            asset_sha256=checksums,
+            validation=validation,
+            manifest_path=str(scene_directory / "manifest.json"),
         )
     except Exception as exc:
-        repository.update_acquisition(acquisition_id, status="failed", error=str(exc))
+        repository.update_acquisition(
+            acquisition_id,
+            status="failed",
+            raw_directory=str(scene_directory),
+            error=str(exc),
+        )
 
 
 @router.post("/download")
@@ -111,22 +132,31 @@ def start_download(request: DownloadRequest, background_tasks: BackgroundTasks) 
     if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
         raise HTTPException(
             status_code=403,
-            detail="Only the two authorized pilot scenes can be acquired",
+            detail="Only authorized pilot scenes can be acquired",
         )
     scene = repository.get_scene(request.scene_id)
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
     acquisition = repository.create_acquisition(request.scene_id, scene["source"])
-    existing_assets = {
-        band: Path(path).is_file()
+    local_assets = {
+        band: str(path)
         for band, path in (scene.get("assets") or {}).items()
+        if Path(str(path)).is_file()
     }
-    if existing_assets and all(existing_assets.values()):
+    if all(band in local_assets for band in REQUIRED_ASSETS):
+        validation = validate_scene_assets(local_assets)
+        repository.register_scene_products(
+            request.scene_id,
+            "original",
+            {band: local_assets[band] for band in REQUIRED_ASSETS},
+        )
         return repository.update_acquisition(
             acquisition["id"],
             status="completed",
-            raw_directory=str(scene.get("local_directory") or ""),
+            raw_directory=str(Path(local_assets["B02"]).parent),
             prepared_path=str(scene.get("local_directory") or ""),
+            asset_paths={band: local_assets[band] for band in REQUIRED_ASSETS},
+            validation=validation,
             error=None,
         )
     background_tasks.add_task(run_acquisition, acquisition["id"], request.scene_id)
