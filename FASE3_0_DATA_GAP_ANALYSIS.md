@@ -11,8 +11,8 @@ espectral principal completo em todas as observações. As versões anuais locai
 de 2021 e 2022-06-04 são PB03.00 e PB04.00, enquanto a decisão temporal passa a
 seleccionar as versões reprocessadas Collection-1 PB05.00/PB05.10; os respectivos
 rasters locais antigos não podem ser misturados com os novos produtos canónicos.
-Em 2020, no piloto de 2022-06-09, em 2023 e em 2024 já existem localmente quatro
-bandas principais e SCL da versão agora seleccionada. AOT/WVP são auxiliares,
+Já existem localmente quatro bandas principais e SCL da versão seleccionada para
+2020, para o piloto de 2022-06-09, para 2023 e para 2024. AOT/WVP são auxiliares,
 não bloqueadores da reflectância principal. Não há L1C local nem novos produtos
 de probabilidade de nuvens, sombras, máscaras de qualidade ou composições
 multitemporais.
@@ -139,7 +139,7 @@ os DN dos originais não foram transformados.
 -1000. Não alterei este JSON nesta tarefa. Antes de qualquer interpretação local,
 registar esses valores com referência ao XML original e sem transformar o raster.
 
-## DECISAO_CANONICA_COLLECTION_1
+## DECISÃO CANÓNICA — COLLECTION-1
 
 A documentação oficial define Collection-1 como o reprocessamento do arquivo
 histórico Sentinel-2 para melhorar consistência temporal, calibração geométrica e
