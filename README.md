@@ -71,6 +71,11 @@ produtos locais já existentes (série anual, piloto e aquisições), executar:
 - geração de mosaicos e recortes de DEM e cobertura do solo;
 - composição RGB multitemporal com alinhamento raster e máscara SCL;
 - calibração radiométrica aplicada exclusivamente à representação visual dos tiles.
+- conversão radiométrica L2A para reflectância Float32;
+- máscaras SCL independentes para dados válidos, nuvens, sombras, água, pixels incertos e inválidos;
+- produtos parciais `ready_partial` com bandas disponíveis e bandas em falta explícitas;
+- COGs e previews RGB gerados para os pilotos Sentinel-2 locais de 2020 e 2022;
+- normalização da hidrografia OSM limitada à AOI piloto GeoUrban.
 
 ### Visualização e API
 
