@@ -9,7 +9,6 @@ from unittest.mock import patch
 
 import numpy as np
 import rasterio
-from fastapi import HTTPException
 from PIL import Image
 from rasterio.transform import from_origin
 
@@ -31,6 +30,7 @@ from app.api.routes.tiles import (
 class TileRenderingTests(unittest.TestCase):
     def tearDown(self) -> None:
         tiles._REFLECTANCE_STRETCH_CACHE = None
+        tiles._SCENE_STRETCH_CACHE.clear()
 
     def test_reflectance_stretch_clips_and_maps_shared_limits(self) -> None:
         values = np.array([[1000, 2500, 4000]], dtype=np.uint16)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
@@ -76,6 +76,7 @@ def _scene_band_calibration(scene: dict, band: str) -> tuple[float, float]:
     if verified is not None and band in REFLECTANCE_BANDS:
         return verified
 
+    # Unknown calibration is never presented as reflectance; DN is stretched for display only.
     return 1.0, 0.0
 
 

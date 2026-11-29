@@ -7,8 +7,8 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from fastapi.responses import FileResponse
 
 from app.api.routes.catalog import repository
-from app.catalog.scene_availability import validate_scene_for_display
 from app.catalog.models import CompositeRequest
+from app.catalog.scene_availability import validate_scene_for_display
 from app.core.config import get_settings
 from app.processing.composites import make_multitemporal_rgb
 
