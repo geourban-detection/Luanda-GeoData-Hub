@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -145,11 +146,12 @@ def product_uri_of(item: dict[str, Any]) -> str:
 
 def product_uri_from_record(record: dict[str, Any]) -> str | None:
     for href in record.get("source_asset_urls", {}).values():
-        if "/products/" in href:
-            parts = urlparse(href).path.split("/products/", 1)[1].split("/")
-            if parts:
-                return parts[0]
-    return None
+        path_parts = urlparse(href).path.split("/")
+        for part in path_parts:
+            if part.endswith(".SAFE"):
+                return part
+    item_id = record.get("item_id")
+    return f"{item_id}.SAFE" if item_id else None
 
 
 def product_id_from_uri(uri: str | None) -> str | None:
@@ -456,15 +458,26 @@ def local_assets_for_scene(
             )
 
     record = timeseries_records.get(scene["date"])
+    if scene["date"] == "2025-09-01":
+        record = next(
+            (
+                entry
+                for entry in timeseries_records.values()
+                if entry.get("year") == 2025
+            ),
+            None,
+        )
     if record:
         record_uri = product_uri_from_record(record)
         record_id = product_id_from_uri(record_uri)
         target_id = product_id_from_uri(product_uri_of(item))
-        if record_id == target_id:
-            assets = record.get("local_asset_records", {})
+        same_product = record.get("item_id") == item["id"] or record_id == target_id
+        if same_product:
+            spectral = record.get("spectral", {})
+            scl = record.get("scene_classification", {})
             for band in (*LOCAL_10M_BANDS, "SCL"):
-                source = assets.get(band)
-                if source and source.get("path"):
+                source = scl if band == "SCL" else spectral
+                if source.get("path"):
                     locals_found.append(
                         local_asset(
                             scene,
@@ -472,18 +485,24 @@ def local_assets_for_scene(
                             band,
                             "auxiliary" if band == "SCL" else "spectral_band",
                             source.get("sha256"),
-                            "canonical_timeseries_record_and_hash",
+                            "canonical_item_timeseries_record_and_hash",
                         )
                     )
         elif record_uri:
+            digits = re.search(r"_N(\d{4})_", record_uri)
+            legacy_baseline = (
+                f"{digits.group(1)[:2]}.{digits.group(1)[2:]}"
+                if digits
+                else record.get("processing_baseline")
+            )
             legacy.append(
                 {
-                    "date": record.get("date"),
-                    "item_id": record.get("scene_id"),
+                    "date": record.get("acquisition_datetime", "")[:10],
+                    "item_id": record.get("item_id"),
                     "product_uri": record_uri,
-                    "processing_baseline": record.get("processing_baseline"),
+                    "processing_baseline": legacy_baseline,
                     "local_bands": sorted(record.get("bands", [])),
-                    "local_has_scl": bool(record.get("has_scl")),
+                    "local_has_scl": bool(record.get("scene_classification")),
                     "exclusion_reason": (
                         "Different product generation or acquisition; not reusable "
                         "for the selected canonical observation."
@@ -940,7 +959,9 @@ def main() -> None:
     pilot, prior_authorizations = read_pilot_authorizations()
     timeseries = read_json(SERIES_PATH)
     timeseries_records = {
-        entry["date"]: entry for entry in timeseries.get("observations", [])
+        entry["acquisition_datetime"][:10]: entry
+        for entry in timeseries.get("results", [])
+        if entry.get("acquisition_datetime")
     }
 
     observations = []
