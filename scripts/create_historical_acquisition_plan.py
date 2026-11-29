@@ -356,6 +356,7 @@ def local_asset(
     category: str,
     expected_sha256: str | None = None,
     provenance: str = "local_inventory",
+    expected_size_bytes: int | None = None,
 ) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError(f"Expected local asset is missing: {path}")
@@ -370,11 +371,26 @@ def local_asset(
         "hash_matches_metadata": (
             actual_sha256 == expected_sha256 if expected_sha256 else None
         ),
+        "remote_file_size_bytes": expected_size_bytes,
+        "size_matches_stac": (
+            path.stat().st_size == expected_size_bytes
+            if expected_size_bytes is not None
+            else None
+        ),
         "processing_baseline": None,
         "source_stac_item_id": scene["stac_item_id"],
         "provenance": provenance,
         "validation_status": (
-            "hash_matches_metadata"
+            "hash_and_size_match_stac"
+            if expected_sha256
+            and actual_sha256 == expected_sha256
+            and (
+                expected_size_bytes is None
+                or path.stat().st_size == expected_size_bytes
+            )
+            else "size_mismatch"
+            if expected_size_bytes is not None and path.stat().st_size != expected_size_bytes
+            else "hash_matches_metadata"
             if expected_sha256 and actual_sha256 == expected_sha256
             else "hash_mismatch"
             if expected_sha256
@@ -447,13 +463,24 @@ def local_assets_for_scene(
             / f"{scene_id}-B02.tif"
         )
         if path.is_file():
+            catalog_asset = item["assets"][asset_key(scene, "B02")]
+            checksum = catalog_asset.get("file:checksum", "")
+            expected_sha256 = (
+                checksum[4:]
+                if checksum.startswith("1220") and len(checksum) == 68
+                else None
+            )
+            if expected_sha256 is None:
+                raise ValueError(f"Canonical STAC B02 has no SHA-256 checksum: {scene_id}")
             locals_found.append(
                 local_asset(
                     scene,
                     path,
                     "B02",
                     "spectral_band",
-                    provenance="canonical_item_id_in_local_filename",
+                    expected_sha256=expected_sha256,
+                    provenance="canonical_stac_sha256_and_size",
+                    expected_size_bytes=catalog_asset.get("file:size"),
                 )
             )
 
@@ -1059,7 +1086,7 @@ def validate_plan(plan: dict[str, Any]) -> None:
         if local_bands & pending_bands:
             raise ValueError(f"Local canonical bands proposed again for {obs['date']}")
         for asset in obs["local_assets"]:
-            if asset["validation_status"] == "hash_mismatch":
+            if asset["validation_status"] in ("hash_mismatch", "size_mismatch"):
                 raise ValueError(f"Local checksum mismatch: {asset['path']}")
             if asset["processing_baseline"] != obs["processing_baseline"]:
                 raise ValueError(f"Legacy baseline reused in {obs['date']}")

@@ -71,4 +71,4 @@ def test_phase31_pre_acquisition_review_records_authorization_and_scientific_che
     assert "1.920.980" in report
     assert "2,1847999" in report
     assert "-8.747 N" in report
-    assert "autorizados" in report
+    assert "authorized" in report
