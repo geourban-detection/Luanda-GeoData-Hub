@@ -34,6 +34,7 @@ def sha256(path: Path) -> str:
 
 
 def make_cog(source: Path, destination: Path) -> dict:
+    destination.parent.mkdir(parents=True, exist_ok=True)
     cog_translate(
         str(source),
         str(destination),
