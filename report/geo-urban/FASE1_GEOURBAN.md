@@ -5,7 +5,7 @@
 
 ## 1. Área consolidada
 
-Foi criada uma única AOI piloto em [data/geourban/aoi-central-luanda-pilot.geojson](C:/Users/Pedro%20Tchandjangombe/Repositories/Luanda-GeoData-Hub/data/geourban/aoi-central-luanda-pilot.geojson).
+Foi criada uma única AOI piloto em [data/geourban/aoi-central-luanda-pilot.geojson](../../data/geourban/aoi-central-luanda-pilot.geojson).
 
 - CRS: EPSG:4326 / WGS 84;
 - limite oeste: 13.20;

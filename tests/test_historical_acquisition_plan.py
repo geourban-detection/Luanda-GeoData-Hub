@@ -7,7 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_PATH = ROOT / "metadata" / "acquisition_plans" / "GEODATA_SENTINEL2_HISTORICAL_SERIES_2020_2025.json"
 PILOT_PATH = ROOT / "metadata" / "acquisition_plans" / "FASE3_1_PILOT_BANDS_MANIFEST.json"
-REPORT_PATH = ROOT / "docs" / "FASE3_1_HISTORICAL_SERIES_ACQUISITION_PLAN.md"
+REPORT_PATH = (
+    ROOT / "report" / "sentinel2" / "FASE3_1_HISTORICAL_SERIES_ACQUISITION_PLAN.md"
+)
 
 
 def load_json(path: Path) -> dict:

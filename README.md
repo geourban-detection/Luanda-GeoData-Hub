@@ -19,6 +19,7 @@ Plataforma técnica em Python para aquisição, organização, processamento e d
 - [13. Problemas comuns](#13-problemas-comuns)
 - [14. Contribuição e licença](#14-contribuição-e-licença)
 - [15. Validação deste README](#15-validação-deste-readme)
+- [Relatórios do projeto](./report/README.md)
 
 ## 1. Apresentação
 
@@ -135,7 +136,8 @@ Luanda-GeoData-Hub/
 │   └── temporary/        dados temporários
 ├── metadata/             inventários JSON/CSV
 ├── catalog/              metadados STAC estáticos
-├── docs/                 inventários e relatórios
+├── docs/                 guias e documentação de utilização
+├── report/               relatórios organizados por tema
 └── docker-compose.yml
 ```
 
