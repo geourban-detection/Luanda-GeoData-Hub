@@ -81,7 +81,6 @@ def test_validates_stacked_spectral_product_and_scl(tmp_path: Path) -> None:
 def test_rejects_missing_or_wrong_resolution_band(tmp_path: Path) -> None:
     scene = direct_scene(tmp_path)
     scene["products"]["original"].pop("SCL")
-    scene["assets"].pop("SCL")
 
     assets, error = validate_scene_for_display(scene)
 

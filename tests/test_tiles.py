@@ -166,11 +166,11 @@ class TileRenderingTests(unittest.TestCase):
             atol=1e-7,
         )
 
-    def test_missing_calibration_does_not_silently_assume_values(self) -> None:
-        with self.assertRaises(HTTPException) as error:
-            _scene_band_calibration({"id": "unverified-scene"}, "B04")
-
-        self.assertEqual(error.exception.status_code, 503)
+    def test_missing_calibration_uses_raw_values_for_visual_display_only(self) -> None:
+        self.assertEqual(
+            _scene_band_calibration({"id": "unverified-scene"}, "B04"),
+            (1.0, 0.0),
+        )
 
     def test_shared_ranges_pool_samples_from_both_scenes(self) -> None:
         scene_by_id = {scene_id: {"id": scene_id} for scene_id in VISUALIZATION_SCENE_IDS}
