@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -40,3 +43,14 @@ def test_hydrography_distribution_exposes_real_pilot_layer() -> None:
     detail = client.get("/api/v1/catalog/hydrography/geourban-pilot-waterways")
     assert detail.status_code == 200
     assert detail.json()["feature_count"] > 0
+
+
+def test_phase31_manifest_has_exactly_twelve_unapproved_assets() -> None:
+    root = Path(__file__).resolve().parents[1]
+    manifest_path = root / "metadata" / "acquisition_plans" / "FASE3_1_PILOT_BANDS_MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["asset_count"] == 12
+    assert manifest["download_authorized"] is False
+    assert len(manifest["assets"]) == 12
+    assert all(item["authorization_status"] == "pending_approval" for item in manifest["assets"])
+    assert all(item["band"] in {"B05", "B06", "B07", "B8A", "B11", "B12"} for item in manifest["assets"])

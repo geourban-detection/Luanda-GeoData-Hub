@@ -90,3 +90,19 @@ Resultado dos testes: 12 aprovados.
 - Implementado e validado: testes unitários, integração e HTTP Range.
 - Bloqueado por dados: bandas B05/B06/B07/B8A/B11/B12 e s2cloudless.
 - Não adquirido: novos rasters Sentinel-2 ou SAFE completos.
+
+## Validação Fase 3.0.1
+
+Foi executada uma auditoria independente dos produtos reais. O relatório completo
+está em [FASE3_0_1_SCIENTIFIC_VALIDATION.md](FASE3_0_1_SCIENTIFIC_VALIDATION.md).
+
+- Os oito rasters de reflectância recalculados correspondem aos produtos gerados.
+- Todos os COGs refletância/máscara validados correspondem aos rasters intermédios.
+- Na grelha original de 20 m, os dois pilotos têm 98,9681% de dados válidos.
+- Na grelha alinhada de 10 m, ambos têm 99,0394%; a coincidência deriva de
+  73.760 pixels NoData numa grelha comum reamostrada por vizinho mais próximo.
+- O GeoPackage piloto tem 539 feições, 302 naturais e 237 artificiais.
+- Foi criada a versão projetada EPSG:32733.
+- Foram gerados previews RGB e falsa cor.
+- Foram resolvidos 12 ativos reais no manifesto de aquisição.
+- Nenhum ativo está aprovado ou foi descarregado.
