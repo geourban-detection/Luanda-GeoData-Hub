@@ -3,10 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from fastapi.responses import FileResponse
 
 from app.api.routes.catalog import repository
+from app.catalog.scene_availability import validate_scene_for_display
 from app.catalog.models import CompositeRequest
 from app.core.config import get_settings
 from app.processing.composites import make_multitemporal_rgb
@@ -81,6 +82,33 @@ def list_imagery_scenes(limit: int = 100) -> dict:
     return {"count": len(scenes), "scenes": scenes}
 
 
+@router.get("/scenes/available")
+def list_available_imagery_scenes(
+    limit: int = Query(500, ge=1, le=500),
+) -> dict:
+    available = []
+    unavailable = 0
+    for scene in repository.list_scenes(limit=500):
+        band_assets, _reason = validate_scene_for_display(scene)
+        if band_assets is None:
+            unavailable += 1
+            continue
+        available.append(
+            {
+                **scene,
+                "assets": {
+                    band: asset["path"] for band, asset in band_assets.items()
+                },
+                "available_bands": list(band_assets),
+            }
+        )
+    return {
+        "count": min(len(available), limit),
+        "unavailable_count": unavailable,
+        "scenes": available[:limit],
+    }
+
+
 @router.get("/scenes/{scene_id}")
 def get_imagery_scene(scene_id: str) -> dict:
     scene = repository.get_scene(scene_id)
@@ -111,6 +139,7 @@ def get_imagery_metadata(scene_id: str) -> dict:
     scene = repository.get_scene(scene_id)
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
+    band_assets, _reason = validate_scene_for_display(scene)
     directory = scene.get("local_directory")
     metadata_path = (
         Path(directory) / "metadata.json"
@@ -118,8 +147,34 @@ def get_imagery_metadata(scene_id: str) -> dict:
         else None
     )
     if metadata_path and metadata_path.is_file():
-        return json.loads(metadata_path.read_text(encoding="utf-8"))
-    return scene
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    else:
+        metadata = {}
+    metadata.setdefault("scene_id", scene["id"])
+    metadata.setdefault("provider", scene.get("source"))
+    metadata.setdefault("provider_name", scene.get("source_name"))
+    metadata.setdefault("datetime", scene.get("acquired_at"))
+    metadata.setdefault("processing_baseline", scene.get("processing_baseline"))
+    metadata.setdefault("collection", scene.get("collection"))
+    metadata.setdefault("platform", "Sentinel-2")
+    metadata.setdefault("aoi", scene.get("aoi"))
+    if not metadata.get("aoi"):
+        aoi_path = settings.data_dir / "geourban" / "aoi-central-luanda-pilot.geojson"
+        if aoi_path.is_file():
+            feature_collection = json.loads(aoi_path.read_text(encoding="utf-8"))
+            features = feature_collection.get("features") or []
+            if features:
+                metadata["aoi"] = features[0]
+    if not metadata.get("bands") and band_assets:
+        metadata["bands"] = {
+            band: {
+                "crs": scene.get("crs"),
+                "resolution": [20, 20] if band == "SCL" else [10, 10],
+                "validated": True,
+            }
+            for band in band_assets
+        }
+    return metadata
 
 
 @router.get("/scenes/{scene_id}/bands/{band}")
