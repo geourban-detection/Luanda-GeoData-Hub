@@ -90,6 +90,41 @@ def stretch_preview(
     }
 
 
+def stretch_false_color_preview(
+    reflectance_paths: dict[str, Path],
+    mask_path: Path,
+    destination: Path,
+) -> dict:
+    channels = []
+    with rasterio.open(mask_path) as mask_source:
+        valid_mask = mask_source.read(1) != 0
+    for band in ("B08", "B04", "B03"):
+        with rasterio.open(reflectance_paths[band]) as source:
+            values = source.read(1, masked=True)
+        sampled = np.asarray(values)[valid_mask]
+        sampled = sampled[np.isfinite(sampled)]
+        if sampled.size:
+            low, high = np.percentile(sampled, (2, 98))
+            if high <= low:
+                high = low + 1
+            stretched = np.ma.clip(
+                (values.astype(np.float32) - low) * 255 / (high - low),
+                0,
+                255,
+            )
+            channels.append(stretched.filled(0).astype(np.uint8))
+        else:
+            channels.append(np.zeros(values.shape, dtype=np.uint8))
+    Image.fromarray(np.dstack(channels), "RGB").save(destination)
+    return {
+        "path": str(destination),
+        "sha256": sha256(destination),
+        "bands": ["B08", "B04", "B03"],
+        "percentiles": [2, 98],
+        "valid_mask": str(mask_path),
+    }
+
+
 def process_scene(scene: dict) -> dict:
     directory = ROOT / scene["directory"]
     raw = directory / "raw"
@@ -182,6 +217,13 @@ def process_scene(scene: dict) -> dict:
             reflectance_paths,
             preview_dir / "rgb.png",
         )
+        valid_mask_path = quality_dir / "valid_data_mask.tif"
+        if valid_mask_path.is_file():
+            product["previews"]["false_color"] = stretch_false_color_preview(
+                reflectance_paths,
+                valid_mask_path,
+                preview_dir / "false_color.png",
+            )
 
     report_path = prepared / "phase3_report.json"
     report_path.write_text(

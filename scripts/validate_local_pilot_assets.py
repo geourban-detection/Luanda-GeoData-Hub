@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 import rasterio
+import geopandas as gpd
 from rasterio.enums import Resampling
 from rasterio.warp import reproject
 from rio_cogeo.cogeo import cog_validate
@@ -293,6 +294,23 @@ def validate_gpkg(path: Path) -> dict[str, Any]:
         con.close()
     except Exception as exc:
         result["defects"].append(f"{type(exc).__name__}: {exc}")
+        return result
+
+    try:
+        frame = gpd.read_file(path)
+        geometries = frame.geometry
+        result["geometry_validation"] = {
+            "feature_count": int(len(frame)),
+            "crs": str(frame.crs) if frame.crs else None,
+            "empty_geometry_count": int(geometries.is_empty.sum()),
+            "invalid_geometry_count": int((~geometries.is_valid).sum()),
+            "null_geometry_count": int(geometries.isna().sum()),
+            "bounds": [float(v) for v in geometries.total_bounds],
+        }
+        if result["geometry_validation"]["invalid_geometry_count"] or result["geometry_validation"]["empty_geometry_count"]:
+            result["defects"].append("GeoPackage contains empty or invalid geometries")
+    except Exception as exc:
+        result["defects"].append(f"geometry-read-error: {type(exc).__name__}: {exc}")
     return result
 
 
@@ -347,9 +365,10 @@ def main() -> None:
         report["pilot_prepared_scenes"].append(pilot_report)
 
     gpkg_paths = [
+        ROOT / "data/processed/hydrography/osm/geourban-pilot-waterways.gpkg",
+        ROOT / "data/processed/hydrography/osm/luanda-waterways.gpkg",
         ROOT / "data/pilot/prepared/geourban-pilot-waterways.gpkg",
         ROOT / "data/pilot/prepared/luanda-waterways.gpkg",
-        ROOT / "data/processed/hydrography/osm/luanda-waterways.gpkg",
         ROOT / "data/pilot/prepared/2015/geourban-pilot-waterways.gpkg",
         ROOT / "data/pilot/prepared/2026/geourban-pilot-waterways.gpkg",
     ]

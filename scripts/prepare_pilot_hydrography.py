@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "processed" / "hydrography" / "osm" / "luanda-waterways.gpkg"
 AOI = ROOT / "data" / "geourban" / "aoi-central-luanda-pilot.geojson"
 DESTINATION = ROOT / "data" / "processed" / "hydrography" / "osm" / "geourban-pilot-waterways.gpkg"
+PROJECTED_DESTINATION = ROOT / "data" / "processed" / "hydrography" / "osm" / "geourban-pilot-waterways-utm33s.gpkg"
 
 
 def sha256(path: Path) -> str:
@@ -56,6 +57,8 @@ def main() -> None:
 
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)
     clipped.to_file(DESTINATION, driver="GPKG")
+    projected = clipped.to_crs("EPSG:32733")
+    projected.to_file(PROJECTED_DESTINATION, driver="GPKG")
     report = {
         "generated_at": datetime.now(UTC).isoformat(),
         "source": str(SOURCE.relative_to(ROOT)).replace("\\", "/"),
@@ -65,6 +68,9 @@ def main() -> None:
         "dataset": str(DESTINATION.relative_to(ROOT)).replace("\\", "/"),
         "sha256": sha256(DESTINATION),
         "crs": "EPSG:4326",
+        "projected_dataset": str(PROJECTED_DESTINATION.relative_to(ROOT)).replace("\\", "/"),
+        "projected_sha256": sha256(PROJECTED_DESTINATION),
+        "projected_crs": "EPSG:32733",
         "feature_count": len(clipped),
         "categories": clipped["category"].value_counts(dropna=False).to_dict(),
         "geometry_types": clipped.geom_type.value_counts(dropna=False).to_dict(),
