@@ -85,6 +85,7 @@ produtos locais já existentes (série anual, piloto e aquisições), executar:
 - consulta de cenas, ativos, metadados, bandas e pré-visualizações;
 - criação e consulta de composições;
 - tiles RGB, por banda e SCL;
+- visualização de COGs de reflectância sem reaplicar calibração radiométrica, preservando a resolução nativa do SCL;
 - documentação OpenAPI em `/docs`.
 
 Os limites administrativos de referência são históricos e não substituem a divisão oficial atual de Angola. Os dados OSM são comunitários e não constituem um inventário oficial.

@@ -78,6 +78,30 @@ def test_validates_stacked_spectral_product_and_scl(tmp_path: Path) -> None:
     assert assets["SCL"]["index"] == 1
 
 
+def test_prefers_native_scl_and_uses_calibrated_reflectance_cogs(tmp_path: Path) -> None:
+    scene = direct_scene(tmp_path, "calibrated")
+    reflectance = {}
+    for band in BANDS[:-1]:
+        path = tmp_path / f"{band}_reflectance.tif"
+        write_raster(path)
+        reflectance[band] = str(path)
+
+    resampled_scl = tmp_path / "cog-SCL.tif"
+    write_raster(resampled_scl, resolution=10)
+    scene["products"] = {
+        "original": scene["products"]["original"],
+        "cogs": {**reflectance, "SCL": str(resampled_scl)},
+    }
+
+    assets, error = validate_scene_for_display(scene)
+
+    assert error is None
+    assert assets is not None
+    assert assets["SCL"]["path"] == scene["products"]["original"]["SCL"]
+    assert assets["B04"]["path"] == reflectance["B04"]
+    assert assets["B04"]["reflectance_calibrated"] is True
+
+
 def test_rejects_missing_or_wrong_resolution_band(tmp_path: Path) -> None:
     scene = direct_scene(tmp_path)
     scene["products"]["original"].pop("SCL")
