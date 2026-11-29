@@ -688,6 +688,9 @@ def update_pilot_manifest(
         ):
             if key in measured:
                 entry[key] = measured[key]
+        entry["file_size_bytes"] = measured.get("remote_size_bytes")
+        entry["supports_range"] = measured.get("supports_http_range")
+        entry["native_resolution"] = measured.get("native_resolution_m")
         entry["authorization_status"] = "authorized"
         entry["provider"] = measured["provider"]
         entry["stac_item_id"] = measured["stac_item_id"]
@@ -701,7 +704,8 @@ def update_pilot_manifest(
     updated["authorization_record"] = {
         "status": "authorized",
         "scope": "The 12 listed 20 m assets only: six for 2020 and six for the 2022-06-09 pilot.",
-        "authorization_date": generated_at[:10],
+        "authorization_date": None,
+        "reconciled_at": generated_at,
         "execution_started": False,
     }
     updated["access_resolution"] = (

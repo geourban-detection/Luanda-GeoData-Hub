@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T12:28:41.021334+00:00",
-  "manifest_status": "pending_approval",
-  "download_authorized": false,
+  "generated_at": "2026-11-29T16:09:45+00:00",
+  "manifest_status": "individually_authorized",
+  "download_authorized": true,
   "safe_download_allowed": false,
   "asset_count": 12,
   "assets": [
@@ -65,8 +65,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/53242449",
+      "supports_http_range": true,
+      "remote_size_bytes": 53242449,
+      "anonymous_head_status": null,
+      "anonymous_access_status": "not_applicable_public_source",
+      "access_status": "available_direct",
+      "stac_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_uri": "S2A_MSIL2A_20200719T090601_N0500_R050_T33LUL_20230324T111519.SAFE"
     },
     {
       "scene_id": "S2A_T33LUL_20200719T092922_L2A",
@@ -128,8 +139,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/56153092",
+      "supports_http_range": true,
+      "remote_size_bytes": 56153092,
+      "anonymous_head_status": null,
+      "anonymous_access_status": "not_applicable_public_source",
+      "access_status": "available_direct",
+      "stac_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_uri": "S2A_MSIL2A_20200719T090601_N0500_R050_T33LUL_20230324T111519.SAFE"
     },
     {
       "scene_id": "S2A_T33LUL_20200719T092922_L2A",
@@ -191,8 +213,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/57013877",
+      "supports_http_range": true,
+      "remote_size_bytes": 57013877,
+      "anonymous_head_status": null,
+      "anonymous_access_status": "not_applicable_public_source",
+      "access_status": "available_direct",
+      "stac_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_uri": "S2A_MSIL2A_20200719T090601_N0500_R050_T33LUL_20230324T111519.SAFE"
     },
     {
       "scene_id": "S2A_T33LUL_20200719T092922_L2A",
@@ -254,8 +287,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/57649044",
+      "supports_http_range": true,
+      "remote_size_bytes": 57649044,
+      "anonymous_head_status": null,
+      "anonymous_access_status": "not_applicable_public_source",
+      "access_status": "available_direct",
+      "stac_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_uri": "S2A_MSIL2A_20200719T090601_N0500_R050_T33LUL_20230324T111519.SAFE"
     },
     {
       "scene_id": "S2A_T33LUL_20200719T092922_L2A",
@@ -317,8 +361,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/55848736",
+      "supports_http_range": true,
+      "remote_size_bytes": 55848736,
+      "anonymous_head_status": null,
+      "anonymous_access_status": "not_applicable_public_source",
+      "access_status": "available_direct",
+      "stac_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_uri": "S2A_MSIL2A_20200719T090601_N0500_R050_T33LUL_20230324T111519.SAFE"
     },
     {
       "scene_id": "S2A_T33LUL_20200719T092922_L2A",
@@ -380,8 +435,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/54921950",
+      "supports_http_range": true,
+      "remote_size_bytes": 54921950,
+      "anonymous_head_status": null,
+      "anonymous_access_status": "not_applicable_public_source",
+      "access_status": "available_direct",
+      "stac_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_uri": "S2A_MSIL2A_20200719T090601_N0500_R050_T33LUL_20230324T111519.SAFE"
     },
     {
       "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -390,9 +456,9 @@
       "collection": "sentinel-2-l2a",
       "band": "B05",
       "native_resolution": 20,
-      "provider": "planetary-computer/azure",
+      "provider": "planetary-computer",
       "asset_id": "B05",
-      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B05_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B05_20m.tif",
       "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "file_size_bytes": 66382622,
       "supports_range": true,
@@ -443,8 +509,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/66382622",
+      "supports_http_range": true,
+      "remote_size_bytes": 66382622,
+      "anonymous_head_status": 409,
+      "anonymous_access_status": "blocked_http_409",
+      "access_status": "available_via_signing",
+      "stac_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_uri": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE"
     },
     {
       "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -453,9 +530,9 @@
       "collection": "sentinel-2-l2a",
       "band": "B06",
       "native_resolution": 20,
-      "provider": "planetary-computer/azure",
+      "provider": "planetary-computer",
       "asset_id": "B06",
-      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B06_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B06_20m.tif",
       "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "file_size_bytes": 68980877,
       "supports_range": true,
@@ -506,8 +583,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/68980877",
+      "supports_http_range": true,
+      "remote_size_bytes": 68980877,
+      "anonymous_head_status": 409,
+      "anonymous_access_status": "blocked_http_409",
+      "access_status": "available_via_signing",
+      "stac_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_uri": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE"
     },
     {
       "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -516,9 +604,9 @@
       "collection": "sentinel-2-l2a",
       "band": "B07",
       "native_resolution": 20,
-      "provider": "planetary-computer/azure",
+      "provider": "planetary-computer",
       "asset_id": "B07",
-      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B07_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B07_20m.tif",
       "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "file_size_bytes": 69580736,
       "supports_range": true,
@@ -569,8 +657,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/69580736",
+      "supports_http_range": true,
+      "remote_size_bytes": 69580736,
+      "anonymous_head_status": 409,
+      "anonymous_access_status": "blocked_http_409",
+      "access_status": "available_via_signing",
+      "stac_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_uri": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE"
     },
     {
       "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -579,9 +678,9 @@
       "collection": "sentinel-2-l2a",
       "band": "B8A",
       "native_resolution": 20,
-      "provider": "planetary-computer/azure",
+      "provider": "planetary-computer",
       "asset_id": "B8A",
-      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B8A_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B8A_20m.tif",
       "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "file_size_bytes": 69720805,
       "supports_range": true,
@@ -632,8 +731,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/69720805",
+      "supports_http_range": true,
+      "remote_size_bytes": 69720805,
+      "anonymous_head_status": 409,
+      "anonymous_access_status": "blocked_http_409",
+      "access_status": "available_via_signing",
+      "stac_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_uri": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE"
     },
     {
       "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -642,9 +752,9 @@
       "collection": "sentinel-2-l2a",
       "band": "B11",
       "native_resolution": 20,
-      "provider": "planetary-computer/azure",
+      "provider": "planetary-computer",
       "asset_id": "B11",
-      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B11_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B11_20m.tif",
       "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "file_size_bytes": 68471813,
       "supports_range": true,
@@ -695,8 +805,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/68471813",
+      "supports_http_range": true,
+      "remote_size_bytes": 68471813,
+      "anonymous_head_status": 409,
+      "anonymous_access_status": "blocked_http_409",
+      "access_status": "available_via_signing",
+      "stac_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_uri": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE"
     },
     {
       "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -705,9 +826,9 @@
       "collection": "sentinel-2-l2a",
       "band": "B12",
       "native_resolution": 20,
-      "provider": "planetary-computer/azure",
+      "provider": "planetary-computer",
       "asset_id": "B12",
-      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B12_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B12_20m.tif",
       "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "file_size_bytes": 67299523,
       "supports_range": true,
@@ -758,8 +879,19 @@
         }
       },
       "estimated_local_size_bytes": 3841960,
-      "authorization_status": "pending_approval",
-      "download_status": "proposed"
+      "authorization_status": "authorized",
+      "download_status": "not_started",
+      "format": "COG GeoTIFF",
+      "native_resolution_m": 20,
+      "head_status": 200,
+      "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/67299523",
+      "supports_http_range": true,
+      "remote_size_bytes": 67299523,
+      "anonymous_head_status": 409,
+      "anonymous_access_status": "blocked_http_409",
+      "access_status": "available_via_signing",
+      "stac_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_uri": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE"
     }
   ],
   "restrictions": [
@@ -767,5 +899,14 @@
     "Do not download SAFE packages.",
     "Do not reacquire B02, B03, B04 or SCL.",
     "Do not mix Processing Baselines."
-  ]
+  ],
+  "download_started": false,
+  "raster_downloads_performed": false,
+  "authorization_record": {
+    "status": "authorized",
+    "scope": "The 12 listed 20 m assets only: six for 2020 and six for the 2022-06-09 pilot.",
+    "authorization_date": "2026-11-29",
+    "execution_started": false
+  },
+  "access_resolution": "Planetary Computer assets were probed using the official planetary_computer signer. Stable unsigned STAC hrefs are retained; temporary signed URLs are not."
 }
