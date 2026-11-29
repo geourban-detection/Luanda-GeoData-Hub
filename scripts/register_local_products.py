@@ -56,6 +56,11 @@ def register_timeseries(repository: CatalogRepository) -> None:
             "resolution_m": 10,
             "crs": "EPSG:32733",
             "bbox": None,
+            "aoi": {
+                "type": "Feature",
+                "properties": {"name": report["study_area"]["name"]},
+                "geometry": result.get("aoi_wgs84"),
+            },
             "assets": dict(source_assets),
             "products": products,
             "license": "Copernicus Sentinel Data Legal Notice",
