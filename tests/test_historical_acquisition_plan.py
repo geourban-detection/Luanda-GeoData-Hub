@@ -73,6 +73,12 @@ def test_legacy_baselines_are_documented_but_not_reused() -> None:
         product["processing_baseline"] == "04.00"
         for product in annual_2022["legacy_products_excluded"]
     )
+    annual_2021_b02 = next(
+        asset for asset in annual_2021["local_assets"] if asset["band"] == "B02"
+    )
+    assert annual_2021_b02["validation_status"] == "hash_and_size_match_stac"
+    assert annual_2021_b02["size_matches_stac"] is True
+    assert annual_2021_b02["hash_matches_metadata"] is True
 
 
 def test_prior_twelve_authorizations_are_preserved_once() -> None:
