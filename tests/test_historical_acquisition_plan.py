@@ -147,6 +147,7 @@ def test_plan_does_not_mislabel_http_409_as_public_access() -> None:
                     assert asset["access_status"] != "available_direct"
                     if asset["access_status"] == "available_via_signing":
                         assert asset["head_status"] == 200
+                assert asset["range_result"] != "not_tested_xml"
 
 
 def test_new_assets_remain_pending_and_downloads_are_not_started() -> None:

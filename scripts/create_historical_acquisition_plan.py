@@ -241,7 +241,6 @@ def probe_asset(asset: dict[str, Any]) -> dict[str, Any]:
     href = asset.pop("_probe_href")
     requires_signing = asset.pop("_requires_signing")
     signing_error = asset.pop("_signing_error")
-    xml_asset = asset["category"] == "metadata_xml"
     result = asset
     if requires_signing:
         try:
@@ -293,19 +292,6 @@ def probe_asset(asset: dict[str, Any]) -> dict[str, Any]:
         result["access_status"] = "blocked_head_request_error"
         return result
 
-    if xml_asset:
-        result["range_status"] = None
-        result["range_result"] = "not_tested_xml"
-        result["supports_http_range"] = None
-        result["access_status"] = (
-            "available_via_signing"
-            if requires_signing and response.status_code == 200
-            else "available_direct"
-            if response.status_code == 200
-            else f"blocked_http_{response.status_code}"
-        )
-        return result
-
     try:
         with requests.get(
             href,
@@ -338,9 +324,12 @@ def probe_asset(asset: dict[str, Any]) -> dict[str, Any]:
         total_size = content_range.rsplit("/", 1)[-1]
         if total_size.isdigit():
             result["remote_size_bytes"] = int(total_size)
-    if response.status_code == 200 and result["supports_http_range"]:
+    if response.status_code == 200:
+        access_method = "via_signing" if requires_signing else "direct"
         result["access_status"] = (
-            "available_via_signing" if requires_signing else "available_direct"
+            f"available_{access_method}"
+            if result["supports_http_range"]
+            else f"available_{access_method}_range_unsupported"
         )
     elif response.status_code == 409:
         result["access_status"] = "blocked_http_409"
