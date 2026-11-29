@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-11-29T10:47:16.741176+00:00",
+  "source": "data/processed/hydrography/osm/luanda-waterways.gpkg",
+  "source_license": "ODbL",
+  "attribution": "OpenStreetMap contributors",
+  "aoi": "data/geourban/aoi-central-luanda-pilot.geojson",
+  "dataset": "data/processed/hydrography/osm/geourban-pilot-waterways.gpkg",
+  "sha256": "c8c51c37791d767d1a89cf7023f14baf3ff927c7235be095f1515a8e006054f6",
+  "crs": "EPSG:4326",
+  "feature_count": 539,
+  "categories": {
+    "mapped_hydrography": 302,
+    "mapped_artificial_drainage": 237
+  },
+  "geometry_types": {
+    "LineString": 531,
+    "MultiLineString": 8
+  },
+  "bounds_epsg4326": [
+    13.2,
+    -8.95,
+    13.45,
+    -8.747035008550114
+  ],
+  "limitations": [
+    "Coverage depends on OSM completeness.",
+    "No inferred drainage is included.",
+    "A missing feature does not prove absence on the ground."
+  ]
+}

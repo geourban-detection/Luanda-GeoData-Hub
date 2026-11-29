@@ -208,6 +208,10 @@ def main() -> None:
             for band, record in product["cogs"].items()
             if isinstance(record, dict)
         }
+        for mask_name, mask_record in product["quality"].items():
+            cog_record = mask_record.get("cog")
+            if isinstance(cog_record, dict):
+                cogs[mask_name] = cog_record["path"]
         previews = {
             name: record["path"]
             for name, record in product["previews"].items()
