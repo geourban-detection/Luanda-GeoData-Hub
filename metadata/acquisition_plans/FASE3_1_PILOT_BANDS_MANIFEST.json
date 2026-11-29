@@ -1,0 +1,771 @@
+{
+  "generated_at": "2026-11-29T12:28:41.021334+00:00",
+  "manifest_status": "pending_approval",
+  "download_authorized": false,
+  "safe_download_allowed": false,
+  "asset_count": 12,
+  "assets": [
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_id": "S2A_T33LUL_20200719T092922_L2A",
+      "processing_baseline": "05.00",
+      "collection": "sentinel-2-c1-l2a",
+      "band": "B05",
+      "native_resolution": 20,
+      "provider": "earth-search/aws",
+      "asset_id": "rededge1",
+      "asset_href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B05.tif",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 53242449,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_id": "S2A_T33LUL_20200719T092922_L2A",
+      "processing_baseline": "05.00",
+      "collection": "sentinel-2-c1-l2a",
+      "band": "B06",
+      "native_resolution": 20,
+      "provider": "earth-search/aws",
+      "asset_id": "rededge2",
+      "asset_href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B06.tif",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 56153092,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_id": "S2A_T33LUL_20200719T092922_L2A",
+      "processing_baseline": "05.00",
+      "collection": "sentinel-2-c1-l2a",
+      "band": "B07",
+      "native_resolution": 20,
+      "provider": "earth-search/aws",
+      "asset_id": "rededge3",
+      "asset_href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B07.tif",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 57013877,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_id": "S2A_T33LUL_20200719T092922_L2A",
+      "processing_baseline": "05.00",
+      "collection": "sentinel-2-c1-l2a",
+      "band": "B8A",
+      "native_resolution": 20,
+      "provider": "earth-search/aws",
+      "asset_id": "nir08",
+      "asset_href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B8A.tif",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 57649044,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_id": "S2A_T33LUL_20200719T092922_L2A",
+      "processing_baseline": "05.00",
+      "collection": "sentinel-2-c1-l2a",
+      "band": "B11",
+      "native_resolution": 20,
+      "provider": "earth-search/aws",
+      "asset_id": "swir16",
+      "asset_href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B11.tif",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 55848736,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "product_id": "S2A_T33LUL_20200719T092922_L2A",
+      "processing_baseline": "05.00",
+      "collection": "sentinel-2-c1-l2a",
+      "band": "B12",
+      "native_resolution": 20,
+      "provider": "earth-search/aws",
+      "asset_id": "swir22",
+      "asset_href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B12.tif",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 54921950,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_id": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636",
+      "processing_baseline": "05.10",
+      "collection": "sentinel-2-l2a",
+      "band": "B05",
+      "native_resolution": 20,
+      "provider": "planetary-computer/azure",
+      "asset_id": "B05",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B05_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 66382622,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_id": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636",
+      "processing_baseline": "05.10",
+      "collection": "sentinel-2-l2a",
+      "band": "B06",
+      "native_resolution": 20,
+      "provider": "planetary-computer/azure",
+      "asset_id": "B06",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B06_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 68980877,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_id": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636",
+      "processing_baseline": "05.10",
+      "collection": "sentinel-2-l2a",
+      "band": "B07",
+      "native_resolution": 20,
+      "provider": "planetary-computer/azure",
+      "asset_id": "B07",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B07_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 69580736,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_id": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636",
+      "processing_baseline": "05.10",
+      "collection": "sentinel-2-l2a",
+      "band": "B8A",
+      "native_resolution": 20,
+      "provider": "planetary-computer/azure",
+      "asset_id": "B8A",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B8A_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 69720805,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_id": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636",
+      "processing_baseline": "05.10",
+      "collection": "sentinel-2-l2a",
+      "band": "B11",
+      "native_resolution": 20,
+      "provider": "planetary-computer/azure",
+      "asset_id": "B11",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B11_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 68471813,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "product_id": "S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636",
+      "processing_baseline": "05.10",
+      "collection": "sentinel-2-l2a",
+      "band": "B12",
+      "native_resolution": 20,
+      "provider": "planetary-computer/azure",
+      "asset_id": "B12",
+      "asset_href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B12_20m.tif?st=2026-11-28T12%3A28%3A07Z&se=2026-11-29T13%3A13%3A07Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-29T10%3A13%3A31Z&ske=2026-12-06T10%3A13%3A31Z&sks=b&skv=2025-07-05&sig=KEIbxu2bTO8Zow8t88UtdZhWFHDiEraMaCv2GBDRqOg%3D",
+      "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "file_size_bytes": 67299523,
+      "supports_range": true,
+      "range_status": 206,
+      "aoi": {
+        "type": "Feature",
+        "properties": {
+          "id": "geourban-central-luanda-pilot",
+          "name": "GeoUrban Central Luanda Pilot",
+          "description": "Pilot area for GeoUrban multitemporal monitoring. It is a consolidation of the central Luanda 0.25 degree square previously used by the GeoData Hub, not a full province boundary.",
+          "status": "consolidated-pilot",
+          "origin": "Luanda-GeoData-Hub/scripts/acquire_sentinel2_timeseries.py; AOI polygon historically used by the 2015-2026 annual Sentinel-2 series",
+          "reference_date": "2026-11-27",
+          "epsg": 4326,
+          "bounds_west": 13.2,
+          "bounds_south": -8.95,
+          "bounds_east": 13.45,
+          "bounds_north": -8.7,
+          "area_approx_km2": 771.0,
+          "area_calculated_km2": 760.45
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                13.2,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.95
+              ],
+              [
+                13.45,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.7
+              ],
+              [
+                13.2,
+                -8.95
+              ]
+            ]
+          ]
+        }
+      },
+      "estimated_local_size_bytes": 3841960,
+      "authorization_status": "pending_approval",
+      "download_status": "proposed"
+    }
+  ],
+  "restrictions": [
+    "Do not acquire these assets until each authorization_status is changed explicitly.",
+    "Do not download SAFE packages.",
+    "Do not reacquire B02, B03, B04 or SCL.",
+    "Do not mix Processing Baselines."
+  ]
+}

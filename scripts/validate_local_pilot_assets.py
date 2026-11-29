@@ -64,10 +64,13 @@ def stats_float(values: np.ndarray) -> dict[str, Any]:
     finite = values[np.isfinite(values)]
     if finite.size == 0:
         return {"count": 0, "finite_count": 0, "nan_count": int(values.size)}
-    return {
+    result = {
         "count": int(values.size),
         "finite_count": int(finite.size),
         "nan_count": int(values.size - finite.size),
+        "nodata_fraction": float((values.size - finite.size) / values.size),
+        "negative_fraction": float((finite < 0).mean()),
+        "above_one_fraction": float((finite > 1).mean()),
         "minimum": float(finite.min()),
         "maximum": float(finite.max()),
         "mean": float(finite.mean()),
@@ -77,6 +80,7 @@ def stats_float(values: np.ndarray) -> dict[str, Any]:
                              np.percentile(finite, (0, 1, 2, 5, 25, 50, 75, 95, 98, 99, 100)))
         },
     }
+    return result
 
 
 def scl_masks(scl: np.ndarray) -> dict[str, np.ndarray]:
