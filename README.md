@@ -158,6 +158,7 @@ Fluxo principal:
 | `POST` | `/api/imagery/composites` | Inicia composição |
 | `GET` | `/api/imagery/composites/{composite_id}` | Estado da composição |
 | `GET` | `/api/imagery/scenes` | Lista cenas |
+| `GET` | `/api/imagery/scenes/available` | Lista cenas com B02/B03/B04/B08/SCL locais e validados |
 | `GET` | `/api/imagery/scenes/{scene_id}/assets` | Lista ativos locais/remotos |
 | `GET` | `/api/imagery/scenes/{scene_id}/bands/{band}` | Obtém GeoTIFF local |
 | `GET` | `/api/imagery/scenes/{scene_id}/preview` | Obtém pré-visualização |
