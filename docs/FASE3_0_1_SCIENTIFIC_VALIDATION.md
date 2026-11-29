@@ -29,14 +29,25 @@ Não foi aplicado clipping 0–1. Os valores superiores a 1 correspondem à apli
 literal da fórmula e podem representar ruído, saturação ou valores altos da
 imagem; não são automaticamente corrompidos.
 
+No piloto de 2020 existe um único pixel B02 com reflectância superior a 1:
+
+- Linha/coluna 10 m: 1831/46.
+- Quantidade: 1 em 7.678.392 pixels (aproximadamente `1,302356 × 10^-5%`).
+- Coordenada EPSG:32733: (302425, 9019655).
+- Coordenada WGS84 aproximada: 13.203404 E, -8.864462 N.
+- Valor máximo de reflectância: 2,1847999.
+- Classe SCL nativa e alinhada: 5 — Not Vegetated.
+
+Não se aplicou clipping nem se alterou o raster por este resultado isolado.
+
 ## Qualidade SCL
 
 Na grelha nativa de 20 m:
 
 | Cena | Pixels 20 m | Válidos | Nuvens | Sombras | Água | Incertos | NoData |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 2020 | 1.920.780 | 98,9681% | 0,00432% | 0% | 26,3915% | 0,37970% | 1,0319% |
-| 2022 | 1.920.780 | 98,9681% | 0,00255% | 0% | 26,2635% | 0,37044% | 1,0319% |
+| 2020 | 1.920.980 | 98,9681% | 0,00432% | 0% | 26,3915% | 0,37970% | 1,0319% |
+| 2022 | 1.920.980 | 98,9681% | 0,00255% | 0% | 26,2635% | 0,37044% | 1,0319% |
 
 Na grelha reamostrada por vizinho mais próximo para 10 m:
 
@@ -66,7 +77,7 @@ O GeoPackage original EPSG:4326 contém 539 feições válidas:
 - 302 naturais/cartografadas.
 - 237 artificiais/cartografadas.
 - 531 LineString e 8 MultiLineString.
-- Limites: 13.20–13.45 E, -8.95–-8.747 E.
+- Limites: 13.20–13.45 E, -8.95–-8.747 N.
 
 Foi criada uma versão EPSG:32733 com os mesmos 539 atributos e geometrias,
 sem feições inferidas.

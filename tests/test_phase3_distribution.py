@@ -54,3 +54,17 @@ def test_phase31_manifest_has_exactly_twelve_unapproved_assets() -> None:
     assert len(manifest["assets"]) == 12
     assert all(item["authorization_status"] == "pending_approval" for item in manifest["assets"])
     assert all(item["band"] in {"B05", "B06", "B07", "B8A", "B11", "B12"} for item in manifest["assets"])
+
+
+def test_phase31_pre_acquisition_review_exists_and_keeps_manifest_pending() -> None:
+    root = Path(__file__).resolve().parents[1]
+    report_path = root / "docs" / "FASE3_1_PRE_ACQUISITION_REVIEW.md"
+    manifest_path = root / "metadata" / "acquisition_plans" / "FASE3_1_PILOT_BANDS_MANIFEST.json"
+    assert report_path.is_file()
+    report = report_path.read_text(encoding="utf-8")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["asset_count"] == 12
+    assert manifest["download_authorized"] is False
+    assert "1.920.980" in report
+    assert "2,1847999" in report
+    assert "-8.747 N" in report
