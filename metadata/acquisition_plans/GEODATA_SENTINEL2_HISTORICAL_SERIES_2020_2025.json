@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-11-29T16:20:03+00:00",
+  "generated_at": "2026-11-29T16:33:05+00:00",
   "plan_status": "ready_for_manual_lot_decisions",
   "download_authorized": false,
   "download_started": false,
@@ -383,9 +383,11 @@
           "anonymous_access_status": "not_applicable_public_source",
           "head_status": 200,
           "remote_size_bytes": 55341,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/55341",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/55341",
           "access_status": "available_direct"
         },
         {
@@ -406,9 +408,11 @@
           "anonymous_access_status": "not_applicable_public_source",
           "head_status": 200,
           "remote_size_bytes": 547974,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/547974",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/547974",
           "access_status": "available_direct"
         }
       ],
@@ -753,9 +757,11 @@
           "anonymous_access_status": "not_applicable_public_source",
           "head_status": 200,
           "remote_size_bytes": 55347,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/55347",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/55347",
           "access_status": "available_direct"
         },
         {
@@ -776,9 +782,11 @@
           "anonymous_access_status": "not_applicable_public_source",
           "head_status": 200,
           "remote_size_bytes": 547887,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/547887",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/547887",
           "access_status": "available_direct"
         }
       ],
@@ -1117,9 +1125,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 55299,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/55299",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/55299",
           "access_status": "available_via_signing"
         },
         {
@@ -1140,9 +1150,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 547939,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/547939",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/547939",
           "access_status": "available_via_signing"
         }
       ],
@@ -1834,9 +1846,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 54206,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/54206",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/54206",
           "access_status": "available_via_signing"
         },
         {
@@ -1857,9 +1871,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 547818,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/547818",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/547818",
           "access_status": "available_via_signing"
         }
       ],
@@ -2197,9 +2213,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 55534,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/55534",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/55534",
           "access_status": "available_via_signing"
         },
         {
@@ -2220,9 +2238,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 548033,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/548033",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/548033",
           "access_status": "available_via_signing"
         }
       ],
@@ -2564,9 +2584,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 59146,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/59146",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/59146",
           "access_status": "available_via_signing"
         },
         {
@@ -2587,9 +2609,11 @@
           "anonymous_access_status": "blocked_http_409",
           "head_status": 200,
           "remote_size_bytes": 547920,
-          "range_status": null,
-          "range_result": "not_tested_xml",
-          "supports_http_range": null,
+          "range_status": 206,
+          "range_bytes_received": 16384,
+          "content_range": "bytes 0-16383/547920",
+          "supports_http_range": true,
+          "range_result": "HTTP 206; 16384 bytes; bytes 0-16383/547920",
           "access_status": "available_via_signing"
         }
       ],

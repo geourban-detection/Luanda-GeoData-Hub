@@ -86,6 +86,11 @@ def test_prior_twelve_authorizations_are_preserved_once() -> None:
     pilot_manifest = load_json(PILOT_PATH)
     assert pilot_manifest["asset_count"] == 12
     assert pilot_manifest["download_authorized"] is True
+    assert pilot_manifest["safe_download_allowed"] is False
+    assert not any(
+        "until each authorization_status is changed" in restriction
+        for restriction in pilot_manifest["restrictions"]
+    )
     assert all(
         asset["authorization_status"] == "authorized"
         for asset in pilot_manifest["assets"]

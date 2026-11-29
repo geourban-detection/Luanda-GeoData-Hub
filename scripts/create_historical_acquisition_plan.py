@@ -717,6 +717,13 @@ def update_pilot_manifest(
     updated["download_authorized"] = True
     updated["download_started"] = False
     updated["raster_downloads_performed"] = False
+    updated["restrictions"] = [
+        "Authorization applies only to the 12 listed assets; it does not extend to new lots.",
+        "Do not start raster acquisition without a separate execution instruction.",
+        "Do not download SAFE packages.",
+        "Do not reacquire B02, B03, B04 or SCL.",
+        "Do not mix Processing Baselines.",
+    ]
     updated["authorization_record"] = {
         "status": "authorized",
         "scope": "The 12 listed 20 m assets only: six for 2020 and six for the 2022-06-09 pilot.",

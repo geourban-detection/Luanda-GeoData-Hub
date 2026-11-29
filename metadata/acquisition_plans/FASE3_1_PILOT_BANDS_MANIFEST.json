@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:20:03+00:00",
+  "generated_at": "2026-11-29T16:33:05+00:00",
   "manifest_status": "individually_authorized",
   "download_authorized": true,
   "safe_download_allowed": false,
@@ -895,7 +895,8 @@
     }
   ],
   "restrictions": [
-    "Do not acquire these assets until each authorization_status is changed explicitly.",
+    "Authorization applies only to the 12 listed assets; it does not extend to new lots.",
+    "Do not start raster acquisition without a separate execution instruction.",
     "Do not download SAFE packages.",
     "Do not reacquire B02, B03, B04 or SCL.",
     "Do not mix Processing Baselines."
@@ -906,7 +907,7 @@
     "status": "authorized",
     "scope": "The 12 listed 20 m assets only: six for 2020 and six for the 2022-06-09 pilot.",
     "authorization_date": null,
-    "reconciled_at": "2026-11-29T16:20:03+00:00",
+    "reconciled_at": "2026-11-29T16:33:05+00:00",
     "execution_started": false
   },
   "access_resolution": "Planetary Computer assets were probed using the official planetary_computer signer. Stable unsigned STAC hrefs are retained; temporary signed URLs are not."
