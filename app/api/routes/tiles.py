@@ -69,6 +69,9 @@ def _scene_band_calibration(scene: dict, band: str) -> tuple[float, float]:
     scale = band_metadata.get("quantification_value")
     offset = band_metadata.get("boa_add_offset")
     if scale is not None and offset is not None:
+        if float(scale) > 1:
+            quantification = float(scale)
+            return 1.0 / quantification, float(offset) / quantification
         return float(scale), float(offset)
 
     # PC omits raster:bands; the product XML declares Q=10000 and BOA offset=-1000.
