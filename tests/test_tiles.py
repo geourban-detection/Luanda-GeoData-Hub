@@ -105,6 +105,33 @@ class TileRenderingTests(unittest.TestCase):
 
         self.assertEqual(calibration, (0.0001, -0.1))
 
+    def test_reflectance_cog_is_not_calibrated_twice(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = {
+                "bands": {
+                    "B04": {
+                        "quantification_value": 10000,
+                        "boa_add_offset": -1000,
+                    }
+                }
+            }
+            (root / "metadata.json").write_text(
+                json.dumps(metadata),
+                encoding="utf-8",
+            )
+            reflectance_path = root / "B04_reflectance.tif"
+            reflectance_path.touch()
+            scene = {
+                "id": VISUALIZATION_SCENE_IDS[0],
+                "local_directory": directory,
+                "products": {"cogs": {"B04": str(reflectance_path)}},
+            }
+
+            calibration = _scene_band_calibration(scene, "B04")
+
+        self.assertEqual(calibration, (1.0, 0.0))
+
     def test_planetary_computer_uses_verified_product_xml_calibration(self) -> None:
         calibration = _scene_band_calibration(
             {
@@ -165,6 +192,36 @@ class TileRenderingTests(unittest.TestCase):
             [0, 0.1, 0.2],
             atol=1e-7,
         )
+
+    def test_display_statistics_exclude_nan_nodata_in_reflectance_cogs(self) -> None:
+        with TemporaryDirectory() as directory:
+            raster_path = Path(directory) / "B04_reflectance.tif"
+            with rasterio.open(
+                raster_path,
+                "w",
+                driver="GTiff",
+                width=2,
+                height=2,
+                count=1,
+                dtype="float32",
+                nodata=np.nan,
+                crs="EPSG:32733",
+                transform=from_origin(0, 20, 10, 10),
+            ) as dataset:
+                dataset.write(
+                    np.array([[np.nan, 0.1], [0.2, 0.3]], dtype=np.float32),
+                    1,
+                )
+            scene = {
+                "id": VISUALIZATION_SCENE_IDS[0],
+                "products": {"cogs": {"B04": str(raster_path)}},
+            }
+
+            samples = _sampled_reflectance_values(scene, "B04")
+
+        self.assertEqual(samples.size, 3)
+        self.assertTrue(np.isfinite(samples).all())
+        np.testing.assert_allclose(np.sort(samples), [0.1, 0.2, 0.3], atol=1e-7)
 
     def test_missing_calibration_uses_raw_values_for_visual_display_only(self) -> None:
         self.assertEqual(

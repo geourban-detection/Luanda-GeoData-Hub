@@ -60,6 +60,10 @@ SCL_PALETTE[1:12] = [
 
 
 def _scene_band_calibration(scene: dict, band: str) -> tuple[float, float]:
+    asset = scene_band_assets(scene).get(band)
+    if asset and asset.get("reflectance_calibrated"):
+        return 1.0, 0.0
+
     directory = scene.get("local_directory")
     metadata_path = Path(directory) / "metadata.json" if directory else None
     metadata = {}
@@ -128,7 +132,9 @@ def _sampled_reflectance_values(
             out_shape=(height, width),
             resampling=Resampling.nearest,
         )
-        valid = values != dataset.nodata if dataset.nodata is not None else np.isfinite(values)
+        valid = np.isfinite(values)
+        if dataset.nodata is not None and not np.isnan(dataset.nodata):
+            valid &= values != dataset.nodata
         reflectance = values[valid].astype(np.float32) * scale + offset
     if not reflectance.size:
         raise HTTPException(

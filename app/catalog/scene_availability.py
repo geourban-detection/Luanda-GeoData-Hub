@@ -24,15 +24,32 @@ def scene_band_assets(scene: dict[str, Any]) -> dict[str, dict[str, Any]]:
     resolved: dict[str, dict[str, Any]] = {}
 
     for band in DISPLAY_BANDS:
-        for category in PRODUCT_ORDER:
+        category_order = (
+            ("original", "clipped", "masked", "cogs")
+            if band == "SCL"
+            else PRODUCT_ORDER
+        )
+        for category in category_order:
             path = _local_path((products.get(category) or {}).get(band))
             if path:
-                resolved[band] = {"path": str(path), "index": 1}
+                resolved[band] = {
+                    "path": str(path),
+                    "index": 1,
+                    "reflectance_calibrated": (
+                        band != "SCL"
+                        and category == "cogs"
+                        and path.stem.endswith("_reflectance")
+                    ),
+                }
                 break
         if band not in resolved:
             path = _local_path(assets.get(band))
             if path:
-                resolved[band] = {"path": str(path), "index": 1}
+                resolved[band] = {
+                    "path": str(path),
+                    "index": 1,
+                    "reflectance_calibrated": False,
+                }
 
     if "SCL" not in resolved:
         for category in PRODUCT_ORDER:
@@ -55,7 +72,11 @@ def scene_band_assets(scene: dict[str, Any]) -> dict[str, dict[str, Any]]:
             for band, index in SPECTRAL_BAND_INDEXES.items():
                 resolved.setdefault(
                     band,
-                    {"path": str(path), "index": index},
+                    {
+                        "path": str(path),
+                        "index": index,
+                        "reflectance_calibrated": False,
+                    },
                 )
             break
     return resolved
