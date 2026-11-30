@@ -9,8 +9,6 @@ class Settings(BaseSettings):
 
     app_name: str = "Luanda GeoData Hub"
     app_env: str = "development"
-    app_host: str = "0.0.0.0"
-    app_port: int = 8000
     data_dir: Path = Path("./data")
     raw_data_dir: Path = Path("./data/raw")
     processed_data_dir: Path = Path("./data/processed")
@@ -20,7 +18,7 @@ class Settings(BaseSettings):
     cache_data_dir: Path = Path("./data/cache")
     temporary_data_dir: Path = Path("./data/temporary")
     earth_search_url: str = "https://earth-search.aws.element84.com/v1"
-    copernicus_stac_url: str = "https://stac.dataspace.copernicus.eu/v1"
+    planetary_computer_stac_url: str = "https://planetarycomputer.microsoft.com/api/stac/v1"
     oam_api_url: str = "https://api.openaerialmap.org"
     postgres_db: str = "geodata"
     postgres_user: str = "geodata"

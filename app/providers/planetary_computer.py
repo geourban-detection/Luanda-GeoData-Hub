@@ -5,7 +5,9 @@ from typing import Any
 import planetary_computer
 import requests
 
-PC_ROOT = "https://planetarycomputer.microsoft.com/api/stac/v1"
+from app.core.config import get_settings
+
+PC_ROOT = get_settings().planetary_computer_stac_url.rstrip("/")
 COLLECTION = "sentinel-2-l2a"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "Luanda-GeoData-Hub/1.0"})

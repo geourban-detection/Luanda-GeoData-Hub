@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, model_validator
 
 
 class License(BaseModel):
@@ -85,6 +85,14 @@ class CompositeRequest(BaseModel):
     start: date | None = None
     end: date | None = None
     name: str | None = None
+
+    @model_validator(mode="after")
+    def validate_request(self) -> "CompositeRequest":
+        if len(set(self.scene_ids)) != len(self.scene_ids):
+            raise ValueError("scene_ids must not contain duplicates")
+        if self.start and self.end and self.start > self.end:
+            raise ValueError("start must not be after end")
+        return self
 
 
 class CompositeRecord(BaseModel):

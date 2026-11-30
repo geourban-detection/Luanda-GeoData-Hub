@@ -6,9 +6,12 @@ from app.api.routes.distribution import router as distribution_router
 from app.api.routes.health import router as health_router
 from app.api.routes.imagery import router as imagery_router
 from app.api.routes.tiles import router as tiles_router
+from app.core.config import get_settings
+
+settings = get_settings()
 
 app = FastAPI(
-    title="Luanda GeoData Hub",
+    title=settings.app_name,
     description=(
         "Aquisição, organização, processamento e disponibilização "
         "de dados geoespaciais de Luanda."

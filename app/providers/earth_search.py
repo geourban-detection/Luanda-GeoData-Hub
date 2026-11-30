@@ -1,15 +1,13 @@
 from __future__ import annotations
 
-import os
 from datetime import date
 from typing import Any
 
 import requests
 
-EARTH_SEARCH_URL = os.environ.get(
-    "EARTH_SEARCH_URL",
-    "https://earth-search.aws.element84.com/v1",
-)
+from app.core.config import get_settings
+
+EARTH_SEARCH_URL = get_settings().earth_search_url.rstrip("/")
 COLLECTION = "sentinel-2-c1-l2a"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "Luanda-GeoData-Hub/1.0"})

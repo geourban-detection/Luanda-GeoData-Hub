@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import logging
+import math
 from datetime import date
 
+import requests
 from fastapi import APIRouter, HTTPException, Query
 
 from app.catalog.repository import CatalogRepository
@@ -9,8 +12,33 @@ from app.core.config import get_settings
 from app.providers.earth_search import search_sentinel2
 
 router = APIRouter(prefix="/api", tags=["catalog"])
+logger = logging.getLogger(__name__)
 settings = get_settings()
 repository = CatalogRepository(settings.catalog_data_dir / "hub_catalog.sqlite3")
+
+
+def _parse_bbox(value: str | None) -> list[float]:
+    if value is None:
+        return [12.9, -9.3, 13.8, -8.7]
+    try:
+        coordinates = [float(part.strip()) for part in value.split(",")]
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="bbox must contain four numeric coordinates: west,south,east,north",
+        ) from exc
+    if len(coordinates) != 4 or not all(map(math.isfinite, coordinates)):
+        raise HTTPException(
+            status_code=422,
+            detail="bbox must contain four finite coordinates: west,south,east,north",
+        )
+    west, south, east, north = coordinates
+    if not (-180 <= west < east <= 180 and -90 <= south < north <= 90):
+        raise HTTPException(
+            status_code=422,
+            detail="bbox coordinates must be ordered and within longitude/latitude limits",
+        )
+    return coordinates
 
 
 @router.get("/providers")
@@ -40,20 +68,15 @@ def catalog_search(
         raise HTTPException(status_code=422, detail="start must not be after end")
     if start > date.today() or end > date.today():
         raise HTTPException(status_code=422, detail="dates cannot be in the future")
-    try:
-        search_bbox = (
-            [float(value) for value in bbox.split(",")]
-            if bbox
-            else [12.9, -9.3, 13.8, -8.7]
-        )
-    except (AttributeError, ValueError):
-        raise HTTPException(status_code=422, detail="bbox must be west,south,east,north")
-    if len(search_bbox) != 4:
-        raise HTTPException(status_code=422, detail="bbox must contain four coordinates")
+    search_bbox = _parse_bbox(bbox)
     try:
         scenes = search_sentinel2(start, end, search_bbox, cloud_max, limit)
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Earth Search unavailable: {exc}") from exc
+    except requests.RequestException as exc:
+        logger.exception("Earth Search request failed")
+        raise HTTPException(
+            status_code=502,
+            detail="Earth Search is unavailable; try again later",
+        ) from exc
     repository.upsert_scenes(scenes)
     return {"count": len(scenes), "source": "earth-search", "scenes": scenes}
 

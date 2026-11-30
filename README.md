@@ -100,8 +100,9 @@ Os limites administrativos de referência são históricos e não substituem a d
 | Backend/API | FastAPI `>=0.115,<1`, Uvicorn `>=0.34,<1` |
 | Configuração/modelos | Pydantic Settings `>=2.7,<3` |
 | HTTP/STAC | requests `>=2.32,<3`, httpx `>=0.28,<1`, pystac-client `>=0.9,<1` |
-| Dados geoespaciais | GDAL `>=3.10,<4`, GeoPandas `>=1.0,<2`, Rasterio `>=1.4,<2`, Shapely `>=2.0,<3`, PyProj `>=3.7,<4` |
-| Processamento | NumPy `>=2.2,<3`, rio-cogeo `>=5,<6`, rio-tiler `>=7.0,<8`, Pillow `>=10.4,<13` |
+| Dados geoespaciais | GDAL `>=3.10,<4`, GeoPandas `>=1.0,<2`, Rasterio `>=1.3.9,<2`, Shapely `>=2.0,<3`, PyProj `>=3.7,<4` |
+| Runtime de rasters da API | NumPy `>=1.26,<3`, rio-tiler `>=7,<8`, Pillow `>=10.4,<13` |
+| Processamento adicional | rio-cogeo `>=5,<6` |
 | Catálogo local | SQLite 3 |
 | Base central preparada | PostgreSQL/PostGIS, imagem `postgis/postgis:17-3.5` |
 | Infraestrutura | Docker e Docker Compose |
@@ -328,9 +329,7 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | Variável | Finalidade | Obrigatoriedade | Exemplo seguro |
 |---|---|---|---|
 | `APP_NAME` | Nome apresentado pela aplicação | Opcional | `Luanda GeoData Hub` |
-| `APP_ENV` | Ambiente lógico | Opcional | `development` |
-| `APP_HOST` | Interface de ligação da API | Opcional | `0.0.0.0` |
-| `APP_PORT` | Porta da API | Opcional | `8000` |
+| `APP_PORT` | Porta local publicada pelo Docker Compose; o container escuta em `8000` | Opcional | `8000` |
 | `DATA_DIR` | Diretório raiz dos dados | Opcional | `./data` |
 | `RAW_DATA_DIR` | Dados não processados | Opcional | `./data/raw` |
 | `PROCESSED_DATA_DIR` | Dados processados | Opcional | `./data/processed` |
@@ -339,9 +338,8 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | `DERIVED_DATA_DIR` | Produtos derivados | Opcional | `./data/derived` |
 | `CACHE_DATA_DIR` | Cache de tiles | Opcional | `./data/cache` |
 | `TEMPORARY_DATA_DIR` | Ficheiros temporários | Opcional | `./data/temporary` |
-| `LOG_LEVEL` | Nível de logs | Opcional | `INFO` |
 | `EARTH_SEARCH_URL` | URL STAC Element84 | Opcional | `https://earth-search.aws.element84.com/v1` |
-| `COPERNICUS_STAC_URL` | URL STAC Copernicus | Opcional | `https://stac.dataspace.copernicus.eu/v1` |
+| `PLANETARY_COMPUTER_STAC_URL` | URL STAC Planetary Computer | Opcional | `https://planetarycomputer.microsoft.com/api/stac/v1` |
 | `OAM_API_URL` | URL OpenAerialMap | Opcional | `https://api.openaerialmap.org` |
 | `POSTGRES_DB` | Base PostGIS | Necessária no Compose | `geodata` |
 | `POSTGRES_USER` | Utilizador PostGIS | Necessária no Compose | `geodata` |
@@ -354,10 +352,14 @@ No Docker Compose, `DATABASE_URL` é construída internamente com o nome de serv
 
 ### Serviços
 
-- `api`: construída pelo `Dockerfile`, expõe `8000`;
-- `postgis`: PostGIS `17-3.5`, expõe `5432`;
+- `api`: construída pelo `Dockerfile`, disponível em `127.0.0.1:8000` por omissão;
+- `postgis`: PostGIS `17-3.5`, disponível apenas em `127.0.0.1:5432` por omissão;
 - volume `postgis_data`: dados persistentes do PostgreSQL;
 - bind mount `./data:/app/data`: dados locais persistentes.
+
+Altera `APP_PORT` no `.env` para publicar a API noutra porta local. As portas
+ficam limitadas à própria máquina. Não altere o bind para `0.0.0.0`
+sem configurar autenticação e controlos de acesso para a API.
 
 ### Comandos
 
@@ -396,6 +398,9 @@ docker compose down -v
 Esta última operação apaga os dados PostgreSQL persistidos; não apaga o diretório `data/`.
 
 ## 10. Desenvolvimento e manutenção
+
+Para perceber os limites actuais da API e os próximos pontos de melhoria,
+consulta a [auditoria de alinhamento da API](./report/operations/API_CONTRACT_AUDIT.md).
 
 ### Desenvolvimento
 

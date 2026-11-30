@@ -27,6 +27,7 @@ anteriores não substituem verificações actuais.
 
 ## Operação e qualidade de dados
 
+- [Auditoria de alinhamento da API](./operations/API_CONTRACT_AUDIT.md)
 - [Relatório de aquisição](./operations/acquisition_report.md)
 - [Cobertura de testes](./operations/coverage.md)
 - [Qualidade dos dados](./operations/data_quality.md)

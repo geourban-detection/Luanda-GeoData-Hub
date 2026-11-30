@@ -77,7 +77,7 @@ def get_composite(composite_id: str) -> dict:
 
 
 @router.get("/scenes")
-def list_imagery_scenes(limit: int = 100) -> dict:
+def list_imagery_scenes(limit: int = Query(100, ge=1, le=500)) -> dict:
     scenes = repository.list_scenes(limit)
     return {"count": len(scenes), "scenes": scenes}
 
