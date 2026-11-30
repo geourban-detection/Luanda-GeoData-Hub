@@ -70,10 +70,27 @@ locais estão prontos.
 
 ## Validação desta auditoria
 
-Esta entrega foi revista estaticamente. A suite de testes, o lint e uma
-reconstrução Docker não foram executados nesta passagem; por isso, as mudanças
-de contrato ainda precisam de validação automatizada antes de serem consideradas
-confirmadas em execução.
+Na validação posterior, a suite completa encontrou **47 testes aprovados e 19
+falhas**. As falhas dependem de rasters, relatórios e manifests locais de fases
+anteriores que não estão presentes nesta cópia do repositório. Ao executar os
+testes sem esses seis módulos dependentes dos dados, **42 passaram**. O catálogo
+de teste foi direccionado para um directório temporário para não alterar a base
+de dados local, que já estava sem permissão de escrita.
+
+A configuração também foi ajustada para ignorar variáveis obsoletas no `.env`
+local, evitando que nomes antigos impeçam o arranque da aplicação. Os ficheiros
+Python alterados passaram no Ruff. O Ruff sobre todo o repositório reportou 29
+problemas já existentes noutros ficheiros; não foram corrigidos nesta alteração.
+
+O build instalou as dependências num ambiente virtual isolado dentro do
+container, corrigindo o conflito com o NumPy instalado pelo sistema base. A
+construção chegou à exportação da imagem, mas o BuildKit local não concluiu essa
+etapa durante a validação. A imagem ainda não foi iniciada e o endpoint `/health`
+não foi verificado em container.
+
+Os testes completos devem voltar a ser executados quando os artefactos locais
+necessários estiverem disponíveis. A validação em container também deve ser
+repetida após resolver a exportação da imagem.
 
 Comandos recomendados para a validação seguinte:
 
