@@ -5,7 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
-from rasterio.features import geometry_mask
 from rasterio.enums import Resampling
 from rasterio.warp import reproject
 

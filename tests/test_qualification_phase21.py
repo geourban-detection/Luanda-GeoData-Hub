@@ -2,7 +2,19 @@ import csv
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
+PHASE21_ARTIFACTS = (
+    ROOT / "data" / "geourban" / "qualified_sentinel2_2020_2025.json",
+    ROOT / "data" / "geourban" / "qualified_sentinel2_2020_2025.csv",
+    ROOT / "data" / "geourban" / "QUALIFICACAO_CENAS_2020_2025.md",
+    ROOT / "data" / "geourban" / "download_estimate_2020_2025.json",
+)
+pytestmark = pytest.mark.skipif(
+    not all(path.is_file() for path in PHASE21_ARTIFACTS),
+    reason="Phase 2.1 qualification artifacts are not present in this checkout",
+)
 
 
 def test_qualification_outputs_are_complete() -> None:

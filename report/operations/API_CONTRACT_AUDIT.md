@@ -56,6 +56,15 @@ locais estão prontos.
 - Variáveis de ambiente sem comportamento implementado (`APP_ENV` e
   `LOG_LEVEL`) removidas do exemplo e da tabela de configuração para não sugerir
   que alteram o processo.
+- A validação de cenas confirma que as bandas espectrais partilham CRS, dimensões
+  e transformação geográfica; o SCL precisa ter CRS compatível e cobrir pelo
+  menos 95% da extensão B02.
+- Testes de fases que precisam de artefactos locais agora ficam explicitamente
+  ignorados quando esses ficheiros não estão disponíveis. O teste do relatório
+  Fase 3.1 aponta para a localização actual em `report/sentinel2/`.
+- Aviso de depreciação do Pillow removido ao inferir o modo da imagem RGBA pelos
+  seus canais; testes de bbox, erros upstream, pedidos de composição e limites
+  de listagem acrescentados.
 
 ## Riscos que continuam abertos
 
@@ -66,31 +75,28 @@ locais estão prontos.
 | Média | Não há autenticação da API. O Compose agora publica portas apenas em `127.0.0.1`. | O modo local fica restrito à máquina; qualquer alteração para publicar na rede expõe rotas sem autenticação. | Manter o bind local ou definir autenticação e controlo de acesso antes de publicar na rede. |
 | Média | O catálogo guarda payloads JSON e não há migrações de esquema. | Alterações ao formato e concorrência entre processos tornam-se difíceis de gerir. | Introduzir migrações e definir quando SQLite deixa de ser suficiente. |
 | Média | Os produtos raster são artefactos locais ignorados pelo Git. | Uma instalação nova pode ter a API mas não os ficheiros que os endpoints de distribuição esperam. | Documentar obtenção/geração dos dados e apresentar estado explícito de produto indisponível. |
-| Baixa | A disponibilidade do SCL valida resolução, mas não valida a relação espacial completa com a grelha espectral. | Um SCL individualmente válido pode cobrir uma extensão diferente. | Validar CRS, extensão e alinhamento/reprojecção explicitamente antes da visualização. |
 
 ## Validação desta auditoria
 
-Na validação posterior, a suite completa encontrou **47 testes aprovados e 19
-falhas**. As falhas dependem de rasters, relatórios e manifests locais de fases
-anteriores que não estão presentes nesta cópia do repositório. Ao executar os
-testes sem esses seis módulos dependentes dos dados, **42 passaram**. O catálogo
-de teste foi direccionado para um directório temporário para não alterar a base
-de dados local, que já estava sem permissão de escrita.
+Na validação posterior, a suite completa terminou com **59 testes aprovados e
+18 ignorados**. Os testes ignorados precisam de rasters, relatórios e manifests
+de fases anteriores, ausentes nesta cópia. O catálogo foi direccionado para um
+directório temporário para não alterar a base local, que estava sem permissão
+de escrita.
 
 A configuração também foi ajustada para ignorar variáveis obsoletas no `.env`
 local, evitando que nomes antigos impeçam o arranque da aplicação. Os ficheiros
-Python alterados passaram no Ruff. O Ruff sobre todo o repositório reportou 29
-problemas já existentes noutros ficheiros; não foram corrigidos nesta alteração.
+Python alterados passaram no Ruff. O Ruff sobre todo o repositório reporta 26
+problemas noutros scripts e testes históricos, fora do código alterado.
 
-O build instalou as dependências num ambiente virtual isolado dentro do
-container, corrigindo o conflito com o NumPy instalado pelo sistema base. A
-construção chegou à exportação da imagem, mas o BuildKit local não concluiu essa
-etapa durante a validação. A imagem ainda não foi iniciada e o endpoint `/health`
-não foi verificado em container.
+O build Docker concluiu e a imagem foi iniciada com `docker compose up --build
+-d`. O PostGIS ficou saudável, a API iniciou e `GET /health` respondeu HTTP 200
+com `{"status":"ok"}`. Os serviços estão acessíveis apenas em `127.0.0.1`.
 
-Os testes completos devem voltar a ser executados quando os artefactos locais
-necessários estiverem disponíveis. A validação em container também deve ser
-repetida após resolver a exportação da imagem.
+O aviso restante vem da combinação Starlette/httpx do `TestClient`; não impede a
+suite de passar. A suite completa deve ser repetida após disponibilizar os
+artefactos locais ausentes para executar também os 18 testes actualmente
+ignorados.
 
 Comandos recomendados para a validação seguinte:
 

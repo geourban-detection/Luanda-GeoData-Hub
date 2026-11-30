@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
 import rasterio
 from fastapi.testclient import TestClient
 
@@ -19,8 +20,29 @@ NEWLY_AUTHORIZED_SCENE_IDS = (
     "earth-search:S2B_T33LUL_20230907T093116_L2A",
     "earth-search:S2B_T33LUL_20240802T092157_L2A",
 )
+PILOT_PRODUCT_REPORT = ROOT / "data" / "geourban" / "pilot_acquisition_2020_2022.json"
 
 
+def _pilot_products_available() -> bool:
+    validation_path = ROOT / "data" / "geourban" / "pilot_cog_validation.json"
+    if not PILOT_PRODUCT_REPORT.is_file() or not validation_path.is_file():
+        return False
+    report = json.loads(PILOT_PRODUCT_REPORT.read_text(encoding="utf-8"))
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    local_assets = [
+        Path(record["path"])
+        for scene in report["scenes"]
+        for record in scene["band_records"].values()
+    ]
+    cog_assets = [ROOT / item["path"] for item in validation["cogs"]]
+    return all(path.is_file() for path in local_assets + cog_assets)
+
+
+PILOT_PRODUCTS_AVAILABLE = _pilot_products_available()
+PILOT_DATA_MISSING = "Downloaded Phase 2.2 pilot products are not present in this checkout"
+
+
+@pytest.mark.skipif(not PILOT_PRODUCTS_AVAILABLE, reason=PILOT_DATA_MISSING)
 def test_authorized_pilot_products_exist() -> None:
     report = json.loads(
         (
@@ -41,6 +63,7 @@ def test_authorized_pilot_products_exist() -> None:
             assert actual == record["sha256"]
 
 
+@pytest.mark.skipif(not PILOT_PRODUCTS_AVAILABLE, reason=PILOT_DATA_MISSING)
 def test_pilot_spectral_and_scl_resolutions() -> None:
     report = json.loads(
         (
@@ -64,6 +87,7 @@ def test_pilot_spectral_and_scl_resolutions() -> None:
             assert abs(scl.transform.e) == 20
 
 
+@pytest.mark.skipif(not PILOT_PRODUCTS_AVAILABLE, reason=PILOT_DATA_MISSING)
 def test_pilot_cogs_are_validated() -> None:
     report = json.loads(
         (
@@ -78,6 +102,7 @@ def test_pilot_cogs_are_validated() -> None:
     assert all(item["valid"] for item in report["cogs"])
 
 
+@pytest.mark.skipif(not PILOT_PRODUCTS_AVAILABLE, reason=PILOT_DATA_MISSING)
 def test_pilot_api_exposes_scenes_assets_metadata_and_preview() -> None:
     for scene_id in SCENE_IDS:
         scene_response = client.get(f"/api/imagery/scenes/{scene_id}")
@@ -100,6 +125,7 @@ def test_pilot_api_exposes_scenes_assets_metadata_and_preview() -> None:
         assert preview_response.status_code == 200
 
 
+@pytest.mark.skipif(not PILOT_PRODUCTS_AVAILABLE, reason=PILOT_DATA_MISSING)
 def test_acquisition_preview_and_download_reuse_local_assets() -> None:
     for scene_id in SCENE_IDS:
         preview = client.post(

@@ -271,7 +271,7 @@ def _render_scl(values: np.ndarray, mask: np.ndarray | None) -> Image.Image:
     rgba = np.zeros((*classes.shape, 4), dtype=np.uint8)
     valid = classes < len(SCL_PALETTE)
     rgba[valid] = SCL_PALETTE[classes[valid]]
-    return Image.fromarray(_apply_alpha(rgba, mask), "RGBA")
+    return Image.fromarray(_apply_alpha(rgba, mask))
 
 
 def _transparent_tile_response() -> Response:

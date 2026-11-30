@@ -1,7 +1,10 @@
 from unittest.mock import patch
 
+import pytest
+import requests
 from fastapi.testclient import TestClient
 
+from app.catalog.models import CompositeRequest
 from app.main import app
 
 client = TestClient(app)
@@ -23,6 +26,51 @@ def test_catalog_search_validates_date_range() -> None:
     )
 
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "bbox",
+    (
+        "13,-9,12,-8",
+        "181,-9,182,-8",
+        "13,-91,14,-90",
+        "13,-9,nan,-8",
+        "13,-9,14",
+        "west,-9,14,-8",
+    ),
+)
+def test_catalog_search_rejects_invalid_bbox(bbox: str) -> None:
+    response = client.get(
+        "/api/catalog/search",
+        params={
+            "start": "2026-11-01",
+            "end": "2026-11-02",
+            "bbox": bbox,
+        },
+    )
+
+    assert response.status_code == 422
+
+
+def test_catalog_search_hides_upstream_exception_details() -> None:
+    with patch(
+        "app.api.routes.catalog.search_sentinel2",
+        side_effect=requests.ConnectionError("private upstream detail"),
+    ):
+        response = client.get(
+            "/api/catalog/search",
+            params={"start": "2026-11-01", "end": "2026-11-02"},
+        )
+
+    assert response.status_code == 502
+    assert "private upstream detail" not in response.text
+
+
+def test_composite_request_rejects_duplicate_scenes_and_reversed_dates() -> None:
+    with pytest.raises(ValueError, match="scene_ids must not contain duplicates"):
+        CompositeRequest(scene_ids=["scene-1", "scene-1"])
+    with pytest.raises(ValueError, match="start must not be after end"):
+        CompositeRequest(scene_ids=["scene-1"], start="2026-11-02", end="2026-11-01")
 
 
 def test_catalog_search_uses_normalized_mock_scene() -> None:

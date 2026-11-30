@@ -78,6 +78,57 @@ def test_validates_stacked_spectral_product_and_scl(tmp_path: Path) -> None:
     assert assets["SCL"]["index"] == 1
 
 
+def test_rejects_spectral_band_with_shifted_grid(tmp_path: Path) -> None:
+    scene = direct_scene(tmp_path, "shifted-spectral")
+    shifted = tmp_path / "shifted-B03.tif"
+    with rasterio.open(
+        shifted,
+        "w",
+        driver="GTiff",
+        width=4,
+        height=4,
+        count=1,
+        dtype="uint16",
+        crs="EPSG:32733",
+        transform=from_origin(300010, 9000000, 10, 10),
+    ) as dataset:
+        dataset.write(np.ones((4, 4), dtype=np.uint16), 1)
+    scene["products"]["original"]["B03"] = str(shifted)
+
+    assets, error = validate_scene_for_display(scene)
+
+    assert assets is None
+    assert error == "B03: grid does not match B02"
+
+
+def test_rejects_scl_outside_spectral_footprint(tmp_path: Path) -> None:
+    scene = direct_scene(tmp_path, "shifted-scl")
+    shifted = tmp_path / "shifted-SCL.tif"
+    with rasterio.open(
+        shifted,
+        "w",
+        driver="GTiff",
+        width=4,
+        height=4,
+        count=1,
+        dtype="uint16",
+        crs="EPSG:32733",
+        transform=from_origin(400000, 9000000, 20, 20),
+    ) as dataset:
+        dataset.write(np.ones((4, 4), dtype=np.uint16), 1)
+    scene["products"]["original"]["SCL"] = str(shifted)
+
+    assets, error = validate_scene_for_display(scene)
+
+    assert assets is None
+    assert error == "SCL: grid does not cover the B02 footprint"
+
+
+def test_imagery_scene_listing_enforces_limit_bounds() -> None:
+    assert client.get("/api/imagery/scenes", params={"limit": 0}).status_code == 422
+    assert client.get("/api/imagery/scenes", params={"limit": 501}).status_code == 422
+
+
 def test_prefers_native_scl_and_uses_calibrated_reflectance_cogs(tmp_path: Path) -> None:
     scene = direct_scene(tmp_path, "calibrated")
     reflectance = {}

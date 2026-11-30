@@ -92,6 +92,8 @@ def validate_scene_for_display(
 
     reference_crs = None
     reference_shape = None
+    reference_transform = None
+    reference_bounds = None
     for band in DISPLAY_BANDS:
         asset = assets[band]
         path = Path(asset["path"])
@@ -117,11 +119,39 @@ def validate_scene_for_display(
                 if band == "B02":
                     reference_crs = dataset.crs
                     reference_shape = (dataset.width, dataset.height)
-                elif band != "SCL" and (
-                    dataset.crs != reference_crs
-                    or (dataset.width, dataset.height) != reference_shape
-                ):
-                    return None, f"{band}: grid does not match B02"
+                    reference_transform = dataset.transform
+                    reference_bounds = dataset.bounds
+                elif band != "SCL":
+                    if (
+                        dataset.crs != reference_crs
+                        or (dataset.width, dataset.height) != reference_shape
+                        or not dataset.transform.almost_equals(reference_transform)
+                    ):
+                        return None, f"{band}: grid does not match B02"
+                else:
+                    if dataset.crs != reference_crs:
+                        return None, "SCL: CRS does not match B02"
+                    assert reference_bounds is not None
+                    bounds = dataset.bounds
+                    overlap_width = max(
+                        0.0,
+                        min(reference_bounds.right, bounds.right)
+                        - max(reference_bounds.left, bounds.left),
+                    )
+                    overlap_height = max(
+                        0.0,
+                        min(reference_bounds.top, bounds.top)
+                        - max(reference_bounds.bottom, bounds.bottom),
+                    )
+                    reference_area = (
+                        (reference_bounds.right - reference_bounds.left)
+                        * (reference_bounds.top - reference_bounds.bottom)
+                    )
+                    if (
+                        reference_area <= 0
+                        or overlap_width * overlap_height / reference_area < 0.95
+                    ):
+                        return None, "SCL: grid does not cover the B02 footprint"
         except (OSError, rasterio.errors.RasterioError) as exc:
             return None, f"{band}: unreadable raster: {exc}"
     return assets, None
