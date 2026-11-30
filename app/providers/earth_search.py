@@ -107,6 +107,28 @@ def normalize_feature(feature: dict[str, Any]) -> dict[str, Any]:
         "resolution_m": 10,
         "crs": properties.get("proj:code") or properties.get("proj:epsg"),
         "bbox": feature.get("bbox"),
+        "geometry": feature.get("geometry"),
+        "satellite_metadata": {
+            key: properties[key]
+            for key in (
+                "platform",
+                "instruments",
+                "view:sun_elevation",
+                "sat:relative_orbit",
+                "sat:orbit_state",
+                "s2:processing_baseline",
+                "mgrs:utm_zone",
+                "mgrs:latitude_band",
+                "mgrs:grid_square",
+                "s2:mgrs_tile",
+            )
+            if properties.get(key) is not None
+        },
+        "asset_sizes": {
+            name: asset["file:size"]
+            for name, asset in assets.items()
+            if isinstance(asset, dict) and isinstance(asset.get("file:size"), (int, float))
+        },
         "assets": usable_assets,
         "license": "Sentinel data is subject to Copernicus licensing",
         "renderable": bool(

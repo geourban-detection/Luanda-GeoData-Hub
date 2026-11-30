@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +30,16 @@ class Settings(BaseSettings):
     postgres_password: str = ""
     log_level: str = "INFO"
     database_url: str = "postgresql+psycopg://geodata:geodata@localhost:5432/geodata"
+    api_auth_token: SecretStr | None = None
+    cors_origins: str = ""
+
+    @model_validator(mode="after")
+    def require_authentication_for_production(self) -> "Settings":
+        if self.app_env.lower() == "production" and not self.api_auth_token:
+            raise ValueError("API_AUTH_TOKEN is required when APP_ENV=production")
+        if self.api_auth_token and not self.api_auth_token.get_secret_value().strip():
+            raise ValueError("API_AUTH_TOKEN must not be empty")
+        return self
 
 
 @lru_cache

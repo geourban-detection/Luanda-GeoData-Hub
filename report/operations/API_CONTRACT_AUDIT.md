@@ -29,6 +29,21 @@ datas invertidos. A listagem de cenas aplica limites explícitos.
 | Tiles | `/api/tiles/*` | Renderiza rasters locais; depende de Rasterio, NumPy, Pillow e rio-tiler. |
 | Distribuição | `/api/v1/catalog/*` | Publica metadados e serve ficheiros locais registados no catálogo. |
 
+### Contrato de distribuição para clientes
+
+`GET /api/v1/catalog/scenes` e `GET /api/v1/catalog/scenes/{scene_id}`
+devolvem metadados da cena e activos locais apenas quando os ficheiros existem.
+Os activos são publicados por URLs HTTP relativas; caminhos do sistema de
+ficheiros do servidor não fazem parte da resposta. A validação só é marcada
+como concluída quando `quality_metadata.validation_status` declara esse estado
+explicitamente. A ausência de dados de qualidade resulta em `pending`.
+
+A interface GeoUrban actualmente consulta `/api/v1/satellite/products`, que não
+é uma rota deste Hub. A interface deve ser adaptada ao contrato de catálogo ou
+deve ser implementado e documentado um adaptador com campos derivados de dados
+reais. Não preencher campos orbitais, ângulo solar, tamanho ou geometria com
+valores inventados para satisfazer o tipo da interface.
+
 `GET /health` é um endpoint de disponibilidade do processo. Não deve ser
 interpretado como confirmação de que Earth Search, PostGIS ou todos os dados
 locais estão prontos.
@@ -62,6 +77,11 @@ locais estão prontos.
 - Testes de fases que precisam de artefactos locais agora ficam explicitamente
   ignorados quando esses ficheiros não estão disponíveis. O teste do relatório
   Fase 3.1 aponta para a localização actual em `report/sentinel2/`.
+- Contrato de distribuição não declara toda cena como `surface_reflectance` nem
+  infere validação apenas pela existência de metadados de qualidade.
+- Respostas de listagem e detalhe omitem caminhos locais e fornecem URLs HTTP e
+  tamanho dos ficheiros existentes; testes isolados cobrem estes casos sem
+  depender dos rasters privados do catálogo.
 - Aviso de depreciação do Pillow removido ao inferir o modo da imagem RGBA pelos
   seus canais; testes de bbox, erros upstream, pedidos de composição e limites
   de listagem acrescentados.

@@ -64,7 +64,10 @@ def test_phase3_quality_and_assets_are_distributed() -> None:
     for scene_id in SCENE_IDS:
         quality = client.get(f"/api/v1/catalog/scenes/{scene_id}/quality")
         assert quality.status_code == 200
-        assert quality.json()["validation_status"] == "validated"
+        expected_validation = (quality.json()["quality_metadata"] or {}).get(
+            "validation_status", "pending"
+        )
+        assert quality.json()["validation_status"] == expected_validation
         assets = client.get(f"/api/v1/catalog/scenes/{scene_id}/assets")
         assert assets.status_code == 200
         assert assets.json()["assets"]
