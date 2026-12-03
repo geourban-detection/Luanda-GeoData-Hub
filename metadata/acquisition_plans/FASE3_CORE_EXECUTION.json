@@ -1,0 +1,233 @@
+{
+  "started_at": "2026-11-30T17:02:42.689511+00:00",
+  "authorization_scope": "User authorized continuation of the existing two-scene pilot",
+  "aoi": "data/geourban/aoi-central-luanda-pilot.geojson",
+  "scene_count": 2,
+  "bands_per_scene": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "SCL"
+  ],
+  "scenes": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "provider_item_id": "S2A_T33LUL_20200719T092922_L2A",
+      "directory": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A",
+      "source": "earth-search"
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "provider_item_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "directory": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "source": "planetary-computer"
+    }
+  ],
+  "assets": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "band": "B03",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B03.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/raw/B03.tif",
+      "bytes": 10020522,
+      "sha256": "1d15f6b2e7715d715dd2a8485846f9debc7d9e4b2321a4d028ff5b58c1b37916",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "band": "B02",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B02.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/raw/B02.tif",
+      "bytes": 10032604,
+      "sha256": "13b3cd7c48e6b3f8260c3c492ee85071ba5b9297ab7975e380d26b607ecdea95",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "band": "SCL",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/SCL.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/raw/SCL.tif",
+      "bytes": 29036,
+      "sha256": "36f934ce0accbc355b1a9db0e150b5baac53783e4fea4cfa16837400250a26aa",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "band": "B04",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B04.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/raw/B04.tif",
+      "bytes": 10253370,
+      "sha256": "d0a67825af65a704fb54d1c2ea52e332e1b3e94a945405356329248116648d8d",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B02",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R10m/T33LUL_20220609T090601_B02_10m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/raw/B02.tif",
+      "bytes": 10167954,
+      "sha256": "5aa5c079a1dddadc0acc8d06ff6cb54b38857e427ea8f1a52488bda1ceff7a24",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "band": "B08",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B08.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/raw/B08.tif",
+      "bytes": 10124018,
+      "sha256": "a9099066fc299afb23705a5a16d8b954767042e3e11e6aece98403355fa8bd18",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "SCL",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_SCL_20m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/raw/SCL.tif",
+      "bytes": 59558,
+      "sha256": "fe3231700106f400fe0b2a0867e2d1ee14726993b79d3b25b908850ebed78caa",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B03",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R10m/T33LUL_20220609T090601_B03_10m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/raw/B03.tif",
+      "bytes": 10137254,
+      "sha256": "672a5f99fda1efcbb376b750366cf531af939a5e0f967868074fd1bbf08bafda",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B04",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R10m/T33LUL_20220609T090601_B04_10m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/raw/B04.tif",
+      "bytes": 10258032,
+      "sha256": "f23b4059f7be1fd780d5a6303c627a99788392a3e7819330d63f7abc3aa96c4c",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B08",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R10m/T33LUL_20220609T090601_B08_10m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/raw/B08.tif",
+      "bytes": 9944894,
+      "sha256": "efd0fbd2563daf8c1c243d71f8df01331a1e69723e3f088e8efce57c971256e6",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 2764,
+        "height": 2778,
+        "crs": "EPSG:32733",
+        "resolution": [
+          10.0,
+          10.0
+        ],
+        "dtype": "uint16"
+      }
+    }
+  ],
+  "status": "completed",
+  "completed_local_output_bytes": 81027242,
+  "asset_count_completed": 10,
+  "completed_at": "2026-11-30T17:10:44.700911+00:00"
+}

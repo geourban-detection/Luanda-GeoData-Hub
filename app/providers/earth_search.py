@@ -70,7 +70,9 @@ def search_sentinel2(
     return [normalize_feature(feature) for feature in response.json().get("features", [])]
 
 
-def normalize_feature(feature: dict[str, Any]) -> dict[str, Any]:
+def normalize_feature(
+    feature: dict[str, Any], source: str = "earth-search"
+) -> dict[str, Any]:
     properties = feature.get("properties") or {}
     assets = feature.get("assets") or {}
     acquired_at = properties.get("datetime") or properties.get("start_datetime") or ""
@@ -95,11 +97,18 @@ def normalize_feature(feature: dict[str, Any]) -> dict[str, Any]:
     except (TypeError, ValueError):
         cloud_value = None
     item_id = str(feature.get("id") or "")
+    collection = feature.get("collection") or (
+        COLLECTION if source == "earth-search" else "sentinel-2-l2a"
+    )
     return {
-        "id": f"earth-search:{item_id}",
-        "source": "earth-search",
-        "source_name": "Element84 Earth Search",
-        "collection": feature.get("collection") or COLLECTION,
+        "id": f"{source}:{item_id}",
+        "source": source,
+        "source_name": (
+            "Element84 Earth Search"
+            if source == "earth-search"
+            else "Microsoft Planetary Computer"
+        ),
+        "collection": collection,
         "provider_item_id": item_id,
         "acquired_at": acquired_at,
         "acquired_date": acquired_at[:10],

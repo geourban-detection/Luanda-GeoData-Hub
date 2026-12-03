@@ -1,0 +1,218 @@
+{
+  "status": "partial",
+  "generated_at": "2026-12-01T20:57:48.543387+00:00",
+  "processing_version": "common-grid-v1",
+  "reference_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+  "scene_count": 2,
+  "harmonized_cog_count": 12,
+  "scenes": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "grid": {
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "transform": [
+          10.0,
+          0.0,
+          301960.0,
+          0.0,
+          -10.0,
+          9037970.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "reference_scene": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+      },
+      "resampling": {
+        "reflectance": "bilinear",
+        "quality_mask": "nearest"
+      },
+      "bands": {
+        "B02": {
+          "path": "data/processed/sentinel2/harmonized/S2A_T33LUL_20200719T092922_L2A/B02_10m_aligned_cog.tif",
+          "sha256": "8e3de0cdcf462a4e85e0af09aaecaa6819848877236dae1482af7a61314462a8",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B03": {
+          "path": "data/processed/sentinel2/harmonized/S2A_T33LUL_20200719T092922_L2A/B03_10m_aligned_cog.tif",
+          "sha256": "ee78503f4d342956bb756e1d162d3e544a03419811a8ae39bbeea54424fdaf3b",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B04": {
+          "path": "data/processed/sentinel2/harmonized/S2A_T33LUL_20200719T092922_L2A/B04_10m_aligned_cog.tif",
+          "sha256": "1bec6828bef32037fc4466ca669a4fca4b6b7740d441729127e6bbcaf742dabb",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B08": {
+          "path": "data/processed/sentinel2/harmonized/S2A_T33LUL_20200719T092922_L2A/B08_10m_aligned_cog.tif",
+          "sha256": "d0f5f51599c2b90d209eb6c6b276787d65a031c71e63dce72e7bbdf93d60549c",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B11": {
+          "path": "data/processed/sentinel2/harmonized/S2A_T33LUL_20200719T092922_L2A/B11_10m_aligned_cog.tif",
+          "sha256": "b4d06c58bced1a475b5e502efb459029eaee1f0dcb6372fd1dbdc4dba18876e9",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            20.0,
+            20.0
+          ]
+        }
+      },
+      "quality_mask": {
+        "path": "data/processed/sentinel2/harmonized/S2A_T33LUL_20200719T092922_L2A/quality_10m_aligned_cog.tif",
+        "sha256": "f8e7a613ba0ca530b41a436db6c378eace86c827b03a3ae06247ba1023a367d1",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "status": "completed"
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "grid": {
+        "crs": "EPSG:32733",
+        "width": 2764,
+        "height": 2778,
+        "transform": [
+          10.0,
+          0.0,
+          301960.0,
+          0.0,
+          -10.0,
+          9037970.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "reference_scene": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+      },
+      "resampling": {
+        "reflectance": "bilinear",
+        "quality_mask": "nearest"
+      },
+      "bands": {
+        "B02": {
+          "path": "data/processed/sentinel2/harmonized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B02_10m_aligned_cog.tif",
+          "sha256": "f397936f599f037d0ad52be2107777fb80e5308f1212f29aaf1b81c22e07ddb3",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B03": {
+          "path": "data/processed/sentinel2/harmonized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B03_10m_aligned_cog.tif",
+          "sha256": "83e03612bd91ee0dacbc088c8e09face133914d7009af58f73a06c6a33629fe0",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B04": {
+          "path": "data/processed/sentinel2/harmonized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B04_10m_aligned_cog.tif",
+          "sha256": "3997f3014e5c01c389ad582d43d559082705dc1eebbe296c53b51b9f6f8c12ed",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B08": {
+          "path": "data/processed/sentinel2/harmonized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B08_10m_aligned_cog.tif",
+          "sha256": "9eacdd3af45e724b87f7d897125d206af018d2b3f3c0aba09454ca806ec94c44",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            10.0,
+            10.0
+          ]
+        },
+        "B11": {
+          "path": "data/processed/sentinel2/harmonized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B11_10m_aligned_cog.tif",
+          "sha256": "fb1927a7299b533fa124318f312d6c1c7597f5ac329726f2f4d98f4030c1047a",
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "source_resolution_m": [
+            20.0,
+            20.0
+          ]
+        }
+      },
+      "quality_mask": {
+        "path": "data/processed/sentinel2/harmonized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/quality_10m_aligned_cog.tif",
+        "sha256": "1bebb1884fe16c488fbc43760c3975ef7a6ec48a0d06687b217b2df0e0d1580d",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "status": "completed"
+    }
+  ],
+  "pending_scenes": [
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "reason": "analysis assets pending acquisition"
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "reason": "analysis assets pending acquisition"
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "reason": "B04, B08, B11 and SCL quality inputs are required"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "reason": "B04, B08, B11 and SCL quality inputs are required"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "reason": "B04, B08, B11 and SCL quality inputs are required"
+    }
+  ]
+}

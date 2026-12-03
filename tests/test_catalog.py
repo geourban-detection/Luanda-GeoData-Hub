@@ -5,9 +5,41 @@ import requests
 from fastapi.testclient import TestClient
 
 from app.catalog.models import CompositeRequest
+from app.catalog.repository import CatalogRepository
 from app.main import app
 
 client = TestClient(app)
+
+
+def test_provider_refresh_preserves_locally_acquired_scene_metadata(tmp_path) -> None:
+    repository = CatalogRepository(tmp_path / "catalog.sqlite3")
+    repository.upsert_scenes([{
+        "id": "scene-1",
+        "source": "earth-search",
+        "acquired_at": "2020-07-19T00:00:00Z",
+        "readiness_status": "acquired_partial",
+        "local_available_bands": ["B05", "B06"],
+        "quality_metadata": {"validation_status": "pending"},
+        "products": {"original": {"B05": "/data/B05.tif"}},
+    }])
+
+    repository.upsert_scenes([{
+        "id": "scene-1",
+        "source": "earth-search",
+        "acquired_at": "2020-07-19T00:00:00Z",
+        "cloud_cover": 4.2,
+        "readiness_status": None,
+        "local_available_bands": None,
+        "quality_metadata": None,
+    }])
+
+    scene = repository.get_scene("scene-1")
+    assert scene is not None
+    assert scene["cloud_cover"] == 4.2
+    assert scene["readiness_status"] == "acquired_partial"
+    assert scene["local_available_bands"] == ["B05", "B06"]
+    assert scene["quality_metadata"] == {"validation_status": "pending"}
+    assert scene["products"]["original"] == {"B05": "/data/B05.tif"}
 
 
 def test_providers_endpoint_reports_optional_earth_engine() -> None:

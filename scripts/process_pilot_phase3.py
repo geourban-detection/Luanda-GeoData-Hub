@@ -20,9 +20,12 @@ from app.processing.radiometry import (
 from app.processing.scl_quality import SCLQualityPolicy, read_scl_aligned, scl_masks, write_mask
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "data" / "geourban" / "pilot_acquisition_2020_2022.json"
-BANDS = ("B02", "B03", "B04", "B08")
-MISSING_BANDS = ("B05", "B06", "B07", "B8A", "B11", "B12")
+REPORT = ROOT / "metadata" / "acquisition_plans" / "FASE3_CORE_EXECUTION.json"
+SERIES_REPORT = ROOT / "metadata" / "acquisition_plans" / "FASE3_2_SERIES_EXECUTION.json"
+PROCESSING_REPORT = ROOT / "metadata" / "acquisition_plans" / "FASE3_CORE_PROCESSING.json"
+BANDS = ("B02", "B03", "B04", "B08", "B05", "B06", "B07", "B8A", "B11", "B12")
+CORE_BANDS = ("B02", "B03", "B04", "B08")
+MISSING_BANDS: tuple[str, ...] = ()
 
 
 def sha256(path: Path) -> str:
@@ -31,6 +34,19 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def portable_record(record: dict) -> dict:
+    result = dict(record)
+    path_value = result.get("path")
+    if path_value:
+        path = Path(path_value)
+        if path.is_absolute():
+            try:
+                result["path"] = path.relative_to(ROOT).as_posix()
+            except ValueError:
+                pass
+    return result
 
 
 def make_cog(source: Path, destination: Path) -> dict:
@@ -51,7 +67,7 @@ def make_cog(source: Path, destination: Path) -> dict:
     )
     valid, errors, warnings = cog_validate(str(destination), quiet=True)
     return {
-        "path": str(destination),
+        "path": destination.relative_to(ROOT).as_posix(),
         "sha256": sha256(destination),
         "valid": valid,
         "errors": errors,
@@ -83,7 +99,7 @@ def stretch_preview(
             channels.append(np.zeros(values.shape, dtype=np.uint8))
     Image.fromarray(np.dstack(channels), "RGB").save(destination)
     return {
-        "path": str(destination),
+        "path": destination.relative_to(ROOT).as_posix(),
         "sha256": sha256(destination),
         "bands": ["B04", "B03", "B02"],
         "percentiles": [2, 98],
@@ -117,7 +133,7 @@ def stretch_false_color_preview(
             channels.append(np.zeros(values.shape, dtype=np.uint8))
     Image.fromarray(np.dstack(channels), "RGB").save(destination)
     return {
-        "path": str(destination),
+        "path": destination.relative_to(ROOT).as_posix(),
         "sha256": sha256(destination),
         "bands": ["B08", "B04", "B03"],
         "percentiles": [2, 98],
@@ -152,6 +168,9 @@ def process_scene(scene: dict) -> dict:
     reflectance_paths: dict[str, Path] = {}
     for band in BANDS:
         source = raw / f"{band}.tif"
+        if not source.is_file() and band not in CORE_BANDS:
+            item_id = scene["scene_id"].split(":", 1)[-1]
+            source = ROOT / "data/raw/phase3_1_authorized" / item_id / f"{band}.tif"
         if not source.is_file():
             continue
         calibration = calibration_from_metadata(metadata, band)
@@ -168,6 +187,10 @@ def process_scene(scene: dict) -> dict:
         product["reflectance"][band] = record
         product["cogs"][band] = cog_record
         reflectance_paths[band] = destination
+
+    product["missing_bands"] = [
+        band for band in BANDS if band not in product["available_bands"]
+    ]
 
     scl_source = raw / "SCL.tif"
     if scl_source.is_file() and reflectance_paths:
@@ -235,13 +258,31 @@ def process_scene(scene: dict) -> dict:
 
 
 def main() -> None:
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    core_report = json.loads(REPORT.read_text(encoding="utf-8"))
+    series_report = json.loads(SERIES_REPORT.read_text(encoding="utf-8"))
+    candidates = core_report["scenes"] + series_report["scenes"]
+    report_scenes = []
+    pending_scenes = []
+    for scene in candidates:
+        directory = ROOT / scene["directory"]
+        raw_files = list((directory / "raw").glob("*.tif"))
+        item_id = scene["scene_id"].split(":", 1)[-1]
+        if not raw_files and not list(
+            (ROOT / "data/raw/phase3_1_authorized" / item_id).glob("*.tif")
+        ):
+            pending_scenes.append(
+                {"scene_id": scene["scene_id"], "reason": "analysis assets pending acquisition"}
+            )
+            continue
+        report_scenes.append(scene)
+
+    report = {"scenes": report_scenes}
     results = [process_scene(scene) for scene in report["scenes"]]
     settings = get_settings()
     repository = CatalogRepository(settings.catalog_data_dir / "hub_catalog.sqlite3")
 
     for scene, product in zip(report["scenes"], results):
-        scene_record = repository.get_scene(scene["scene_id"])
+        scene_record = repository.get_scene(scene.get("catalog_scene_id", scene["scene_id"]))
         if scene_record is None:
             continue
         prepared = ROOT / scene["directory"] / "phase3"
@@ -262,8 +303,14 @@ def main() -> None:
         scene_record["readiness_status"] = "ready_partial"
         scene_record["available_bands"] = product["available_bands"]
         scene_record["missing_bands"] = product["missing_bands"]
-        scene_record["quality_metadata"] = product["statistics"]
-        scene_record["phase3_report"] = str(prepared / "phase3_report.json")
+        scene_record["quality_metadata"] = {
+            **product["statistics"],
+            "validation_status": "validated",
+            "processing_stage": "phase3-v1",
+        }
+        scene_record["phase3_report"] = (
+            prepared / "phase3_report.json"
+        ).relative_to(ROOT).as_posix()
         scene_record["processing_version"] = "phase3-v1"
         repository.upsert_scenes([scene_record])
         repository.register_scene_products(
@@ -281,6 +328,55 @@ def main() -> None:
     output = ROOT / "data" / "geourban" / "pilot_phase3_processing.json"
     output.write_text(
         json.dumps({"scenes": results}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    processing_records = []
+    for product in results:
+        quality = {}
+        for name, record in product["quality"].items():
+            portable = portable_record(record)
+            if isinstance(record.get("cog"), dict):
+                portable["cog"] = portable_record(record["cog"])
+            quality[name] = portable
+        processing_records.append(
+            {
+                "scene_id": product["scene_id"],
+                "processing_version": product["processing_version"],
+                "readiness_status": product["readiness_status"],
+                "available_bands": product["available_bands"],
+                "missing_bands": product["missing_bands"],
+                "statistics": product["statistics"],
+                "cogs": {
+                    name: portable_record(record)
+                    for name, record in product["cogs"].items()
+                    if isinstance(record, dict)
+                },
+                "quality_masks": quality,
+                "previews": {
+                    name: portable_record(record)
+                    for name, record in product["previews"].items()
+                },
+                "report": Path(product["report"]).relative_to(ROOT).as_posix(),
+            }
+        )
+    PROCESSING_REPORT.write_text(
+        json.dumps(
+            {
+                "status": "completed" if not pending_scenes else "partial",
+                "generated_at": datetime.now(UTC).isoformat(),
+                "source_execution": REPORT.relative_to(ROOT).as_posix(),
+                "scene_count": len(processing_records),
+                "pending_scene_count": len(pending_scenes),
+                "pending_scenes": pending_scenes,
+                "cog_count": sum(len(scene["cogs"]) + sum(
+                    bool(mask.get("cog")) for mask in scene["quality_masks"].values()
+                ) for scene in processing_records),
+                "scenes": processing_records,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(json.dumps({"scenes": len(results), "report": str(output)}, ensure_ascii=False))

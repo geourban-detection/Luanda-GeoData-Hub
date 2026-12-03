@@ -1,0 +1,279 @@
+{
+  "started_at": "2026-11-30T13:33:45.667913+00:00",
+  "source_manifest": "metadata/acquisition_plans/FASE3_1_PILOT_BANDS_MANIFEST.json",
+  "authorization_scope": "12 individually authorized 20 m assets; execution explicitly requested by the user",
+  "asset_count": 12,
+  "full_remote_assets_bytes": 745265524,
+  "estimated_local_output_bytes": 46103520,
+  "assets": [
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "band": "B05",
+      "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B05.tif",
+      "source_size_bytes": 53242449,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_T33LUL_20200719T092922_L2A/B05.tif",
+      "bytes": 2721870,
+      "sha256": "82d6207fdc97e67764dd79fa44883d766991f93f0e504046e87a0fa802580449",
+      "status": "already_present_verified_raster",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "band": "B06",
+      "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B06.tif",
+      "source_size_bytes": 56153092,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_T33LUL_20200719T092922_L2A/B06.tif",
+      "bytes": 2692754,
+      "sha256": "978cc4074936a03f7556ec1895776ecc1176eb2315895e37ae6ad1533038c472",
+      "status": "already_present_verified_raster",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "band": "B07",
+      "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B07.tif",
+      "source_size_bytes": 57013877,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_T33LUL_20200719T092922_L2A/B07.tif",
+      "bytes": 2699748,
+      "sha256": "463af5b8abd5bb28ab1b44275950d26008fadee13337df748ccf2c2e0a93d080",
+      "status": "already_present_verified_raster",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "band": "B8A",
+      "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B8A.tif",
+      "source_size_bytes": 57649044,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_T33LUL_20200719T092922_L2A/B8A.tif",
+      "bytes": 2717358,
+      "sha256": "195a8b81c24d993106f9b4546304a3e7a46bac5d01f65551da8927de43af50db",
+      "status": "already_present_verified_raster",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "band": "B11",
+      "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B11.tif",
+      "source_size_bytes": 55848736,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_T33LUL_20200719T092922_L2A/B11.tif",
+      "bytes": 2690486,
+      "sha256": "54164c14fc53692cf055a47759d5c6519a4c1c6176e509008041c18a2d285d81",
+      "status": "already_present_verified_raster",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+    },
+    {
+      "scene_id": "S2A_T33LUL_20200719T092922_L2A",
+      "band": "B12",
+      "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2020/7/S2A_T33LUL_20200719T092922_L2A/B12.tif",
+      "source_size_bytes": 54921950,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_T33LUL_20200719T092922_L2A/B12.tif",
+      "bytes": 2715152,
+      "sha256": "431916d5410cce655e88b0d7f3233f5df35e11a6b81a457dbaa3543e7a63771e",
+      "status": "already_present_verified_raster",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B05",
+      "source": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B05_20m.tif",
+      "source_size_bytes": 66382622,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B05.tif",
+      "bytes": 2722910,
+      "sha256": "fdf1c825479a5af3167c07524e7faec6ac5c01ddd9fee8a2253e7e760745796d",
+      "status": "clipped_from_remote_cog_and_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B06",
+      "source": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B06_20m.tif",
+      "source_size_bytes": 68980877,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B06.tif",
+      "bytes": 2686254,
+      "sha256": "e3349e1e89084ac020b20299f65bff97d1cc316fe247db2a72ae171781a18f09",
+      "status": "clipped_from_remote_cog_and_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B07",
+      "source": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B07_20m.tif",
+      "source_size_bytes": 69580736,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B07.tif",
+      "bytes": 2694992,
+      "sha256": "e2ff0f7e425d78f21cd4fe9a67749a77765f05f624891f081d56af480a1a764b",
+      "status": "clipped_from_remote_cog_and_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B8A",
+      "source": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B8A_20m.tif",
+      "source_size_bytes": 69720805,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B8A.tif",
+      "bytes": 2697940,
+      "sha256": "e053c3df4a150b44c052fca8e49f75a9d2d5ee9710a4e5c8eefb4a763c892827",
+      "status": "clipped_from_remote_cog_and_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B11",
+      "source": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B11_20m.tif",
+      "source_size_bytes": 68471813,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B11.tif",
+      "bytes": 2692136,
+      "sha256": "332d816a3be4fa418c3b7d1211e1c7359b21783c45e9ff087b49a76fceb9ddf9",
+      "status": "clipped_from_remote_cog_and_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "band": "B12",
+      "source": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/09/S2A_MSIL2A_20220609T090601_N0510_R050_T33LUL_20240619T205636.SAFE/GRANULE/L2A_T33LUL_A036369_20220609T092246/IMG_DATA/R20m/T33LUL_20220609T090601_B12_20m.tif",
+      "source_size_bytes": 67299523,
+      "source_download_mode": "COG byte-range reads clipped to authorized AOI",
+      "local_path": "data/raw/phase3_1_authorized/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/B12.tif",
+      "bytes": 2714700,
+      "sha256": "8790b6cfe69ad4a82f25d9c48510c47030690f3cff3866302a20b0859bd9d5cb",
+      "status": "clipped_from_remote_cog_and_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "count": 1,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ]
+      },
+      "catalog_scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636"
+    }
+  ],
+  "status": "completed",
+  "completed_local_output_bytes": 32446300,
+  "completed_at": "2026-11-30T13:36:14.339495+00:00",
+  "asset_count_completed": 12,
+  "sha256_recorded": true
+}

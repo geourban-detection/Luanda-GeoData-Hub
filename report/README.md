@@ -24,6 +24,8 @@ anteriores não substituem verificações actuais.
 - [Fase 3.0.1 — validação científica](./sentinel2/FASE3_0_1_SCIENTIFIC_VALIDATION.md)
 - [Fase 3.1 — plano de aquisição da série 2020–2025](./sentinel2/FASE3_1_HISTORICAL_SERIES_ACQUISITION_PLAN.md)
 - [Fase 3.1 — revisão pré-aquisição](./sentinel2/FASE3_1_PRE_ACQUISITION_REVIEW.md)
+- [Fase 3.1 — relatório da aquisição piloto](./sentinel2/FASE3_1_ACQUISITION_REPORT.md)
+- [Fase 3 — relatório de implementação e estado actualizado](./sentinel2/FASE3_IMPLEMENTATION_REPORT.md)
 
 ## Operação e qualidade de dados
 

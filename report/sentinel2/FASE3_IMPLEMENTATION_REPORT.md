@@ -106,3 +106,19 @@ está em [FASE3_0_1_SCIENTIFIC_VALIDATION.md](FASE3_0_1_SCIENTIFIC_VALIDATION.md
 - Foram gerados previews RGB e falsa cor.
 - Foram resolvidos 12 ativos reais no manifesto de aquisição.
 - Nenhum ativo está aprovado ou foi descarregado.
+
+## Actualização dos pilotos — 30-11-2026
+
+Na cópia actual, as bandas espectrais base e SCL foram adquiridas por recorte da
+AOI para as mesmas duas cenas. Com as seis bandas de 20 m adquiridas na etapa
+anterior, cada piloto dispõe agora de B02, B03, B04, B05, B06, B07, B08, B8A,
+B11 e B12, mais SCL. As bandas mantêm a resolução nativa (10 ou 20 m).
+
+A pipeline foi executada novamente: DN convertido para BOA Float32 usando
+quantificação 10000 e offset -1000, COGs de reflectância, SCL e sete máscaras de
+qualidade por cena. Os **36 COGs passaram `cog_validate` sem erros ou avisos**.
+Os dois produtos continuam `ready_partial`: são pilotos de duas datas e não
+constituem análise temporal nem detecção de mudança. Ver os registos auditáveis
+em `metadata/acquisition_plans/FASE3_CORE_EXECUTION.json` e
+`metadata/acquisition_plans/FASE3_CORE_PROCESSING.json`, e o resumo em
+`FASE3_1_ACQUISITION_REPORT.md`.

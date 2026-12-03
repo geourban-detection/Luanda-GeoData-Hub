@@ -65,13 +65,21 @@ Quando o serviço estiver a utilizar outra porta, substitua `8000`.
 
 O Swagger apresenta os grupos de operações da API. A interface não possui uma página inicial separada com navegação ou mapa.
 
-### 2.2. Iniciar sessão
+### 2.2. Autenticação da API
 
-Não existe autenticação por utilizador, nome de utilizador ou palavra-passe. Também não existem contas, recuperação de acesso, perfil administrativo ou botão de terminar sessão.
+Não existe login de utilizador, conta ou palavra-passe pessoal. Em modo local,
+a API fica sem autenticação por padrão. Em produção (`APP_ENV=production`),
+`API_AUTH_TOKEN` é obrigatório e a API exige o cabeçalho
+`Authorization: Bearer <token>` nas operações, excepto estado e documentação
+OpenAPI. O Swagger continua acessível, mas não apresenta um formulário de
+autorização; envie o cabeçalho Bearer por um cliente HTTP como `curl` ou a
+aplicação cliente.
 
-Qualquer pessoa que consiga aceder ao serviço pode consultar as operações expostas. Por esse motivo, o Swagger não inclui um botão de autorização.
-
-> **Nota:** esta ausência de controlo de acesso é uma limitação. Uma implantação pública deve colocar a API atrás de autenticação e autorização externas.
+Este token identifica o serviço cliente, não uma pessoa nem as suas permissões.
+Não o inclua em código JavaScript público ou variáveis `NEXT_PUBLIC_*`; para a
+GeoUrban, configure-o no servidor Next como `HUB_API_TOKEN`. Uma aplicação
+publicada para vários utilizadores ainda precisa de autenticação de utilizador
+e autorização próprias.
 
 ### 2.3. Verificar o estado
 
@@ -293,18 +301,18 @@ O utilizador não possui uma interface para criar categorias, coleções persona
 
 | Operação | Disponível | Controlo |
 |---|---:|---|
-| Consultar cenas | Sim | Sem autenticação |
-| Pesquisar cenas | Sim | Sem autenticação |
-| Consultar detalhes | Sim | Sem autenticação |
-| Adicionar dados por pesquisa | Sim | Atualiza o SQLite |
-| Iniciar aquisição piloto | Sim | Restrita a duas IDs |
-| Criar composição | Sim | Requer cenas descarregadas |
-| Consultar estado | Sim | Sem autenticação |
+| Consultar cenas | Sim | Token Bearer quando configurado |
+| Pesquisar cenas | Sim | Token Bearer quando configurado; actualiza o SQLite |
+| Consultar detalhes | Sim | Token Bearer quando configurado |
+| Adicionar dados por pesquisa | Sim | Token Bearer quando configurado; actualiza o SQLite |
+| Iniciar aquisição piloto | Sim | Token Bearer quando configurado; restrita a duas IDs |
+| Criar composição | Sim | Token Bearer quando configurado; requer cenas descarregadas |
+| Consultar estado | Sim | Sem token; endpoint de disponibilidade |
 | Editar metadados | Não | Não existe endpoint |
 | Eliminar cenas | Não | Não existe endpoint |
 | Eliminar aquisição | Não | Não existe endpoint |
 | Eliminar composição | Não | Não existe endpoint |
-| Gerir utilizadores | Não | Não existe autenticação |
+| Gerir utilizadores | Não | Não há gestão de contas ou papéis |
 
 ### 6.3. Duplicações
 
@@ -685,7 +693,8 @@ Aquisições podem guardar hashes SHA-256 no manifesto e no estado da aquisiçã
 ### Limitações comprovadas
 
 - não existe login;
-- não existe recuperação de senha;
+- não existe login de utilizador nem provedor OIDC;
+- o token Bearer da API é uma credencial entre serviços, sem identidade ou papéis de utilizador;
 - não existe frontend gráfico próprio;
 - não existe mapa interactivo;
 - não existe gestão visual de utilizadores;

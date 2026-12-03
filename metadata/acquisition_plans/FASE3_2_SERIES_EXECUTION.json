@@ -1,0 +1,336 @@
+{
+  "started_at": "2026-12-01T20:52:13.289624+00:00",
+  "status": "partial",
+  "authorization_scope": "User explicitly requested completion of the historical analysis series",
+  "series_dates": [
+    "2021-05-25",
+    "2022-06-04",
+    "2023-09-07",
+    "2024-08-02",
+    "2025-09-01"
+  ],
+  "scene_count": 5,
+  "bands_per_scene": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "SCL"
+  ],
+  "scenes": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "provider_item_id": "S2A_T33LUL_20210525T092806_L2A",
+      "acquired_date": "2021-05-25",
+      "directory": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A",
+      "source": "earth-search"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "provider_item_id": "S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "acquired_date": "2022-06-04",
+      "directory": "data/geourban/imagery/sentinel2/2022/S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "source": "planetary-computer"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "provider_item_id": "S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "acquired_date": "2023-09-07",
+      "directory": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "source": "planetary-computer"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "provider_item_id": "S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "acquired_date": "2024-08-02",
+      "directory": "data/geourban/imagery/sentinel2/2024/S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "source": "planetary-computer"
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "provider_item_id": "S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "acquired_date": "2025-09-01",
+      "directory": "data/geourban/imagery/sentinel2/2025/S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "source": "planetary-computer"
+    }
+  ],
+  "aoi": "data/geourban/aoi-central-luanda-pilot.geojson",
+  "assets": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "item_id": "S2A_T33LUL_20210525T092806_L2A",
+      "acquired_at": "2021-05-25T09:33:01.396000Z",
+      "band": "B11",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2021/5/S2A_T33LUL_20210525T092806_L2A/B11.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/raw/B11.tif",
+      "bytes": 2720026,
+      "sha256": "934eb5168ebd591d9ac0136d8899f04539d2b9257a1c8fccb17f53f7bc1dbbef",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "item_id": "S2A_T33LUL_20210525T092806_L2A",
+      "acquired_at": "2021-05-25T09:33:01.396000Z",
+      "band": "SCL",
+      "source": "earth-search",
+      "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/33/L/UL/2021/5/S2A_T33LUL_20210525T092806_L2A/SCL.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/raw/SCL.tif",
+      "bytes": 115838,
+      "sha256": "a579f3f96cbb181c1efb3d55fe64a43666b76193662403a71aa86e093b6a8fef",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "item_id": "S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "acquired_at": "2022-06-04T09:05:59.024000Z",
+      "band": "SCL",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2022/06/04/S2B_MSIL2A_20220604T090559_N0510_R050_T33LUL_20240630T011858.SAFE/GRANULE/L2A_T33LUL_A027389_20220604T092335/IMG_DATA/R20m/T33LUL_20220604T090559_SCL_20m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2022/S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858/raw/SCL.tif",
+      "bytes": 56672,
+      "sha256": "95e569a5a41d5204ea4cefbe67c9bb22b9fe69d025cacf6887ff600e7fa0ac02",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "item_id": "S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "acquired_at": "2023-09-07T09:05:59.024000Z",
+      "band": "B11",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R20m/T33LUL_20230907T090559_B11_20m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/raw/B11.tif",
+      "bytes": 2890328,
+      "sha256": "d4c602146f40113fa7002ac47b11a0297884fb1a59c3dbdf4f16fd5dd09a8d96",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint16"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "item_id": "S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "acquired_at": "2023-09-07T09:05:59.024000Z",
+      "band": "SCL",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2023/09/07/S2B_MSIL2A_20230907T090559_N0510_R050_T33LUL_20240916T152818.SAFE/GRANULE/L2A_T33LUL_A033967_20230907T093116/IMG_DATA/R20m/T33LUL_20230907T090559_SCL_20m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/raw/SCL.tif",
+      "bytes": 74938,
+      "sha256": "9a081f4e1a70d0378b88dd8a936b493900bab5ae2d79a8354275049f8c70b876",
+      "status": "already_present_verified",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "item_id": "S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "acquired_at": "2024-08-02T09:05:59.024000Z",
+      "band": "SCL",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2024/08/02/S2B_MSIL2A_20240802T090559_N0511_R050_T33LUL_20240802T121248.SAFE/GRANULE/L2A_T33LUL_A038686_20240802T092157/IMG_DATA/R20m/T33LUL_20240802T090559_SCL_20m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2024/S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248/raw/SCL.tif",
+      "bytes": 20656,
+      "sha256": "6787b7eac19143fabdf1010910921559e22ca51398bd89267ffb3499fa729d43",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "item_id": "S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "acquired_at": "2025-09-01T09:06:11.025000Z",
+      "band": "SCL",
+      "source": "planetary-computer",
+      "href": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/33/L/UL/2025/09/01/S2C_MSIL2A_20250901T090611_N0511_R050_T33LUL_20250901T150013.SAFE/GRANULE/L2A_T33LUL_A005168_20250901T092320/IMG_DATA/R20m/T33LUL_20250901T090611_SCL_20m.tif",
+      "local_path": "data/geourban/imagery/sentinel2/2025/S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013/raw/SCL.tif",
+      "bytes": 20258,
+      "sha256": "282293955064b90f915e8a76bed573d00819f192b915de384ae05e073a7acc5c",
+      "status": "clipped_from_remote_cog",
+      "raster_profile": {
+        "width": 1382,
+        "height": 1390,
+        "crs": "EPSG:32733",
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "dtype": "uint8"
+      }
+    }
+  ],
+  "failed_assets": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "band": "B04",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "band": "B08",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "band": "B02",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "band": "B03",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "band": "B02",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "band": "B03",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "band": "B04",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "band": "B08",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "band": "B11",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "band": "B02",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "band": "B03",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "band": "B04",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "band": "B08",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "band": "B02",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "band": "B03",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "band": "B04",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "band": "B08",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "band": "B11",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "band": "B03",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "band": "B02",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "band": "B04",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "band": "B08",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "band": "B11",
+      "error": "RasterioIOError: Read failed. See previous exception for details."
+    }
+  ],
+  "completed_local_output_bytes": 5898716,
+  "asset_count_completed": 7,
+  "asset_count_failed": 23,
+  "completed_at": "2026-12-01T21:04:59.079813+00:00"
+}

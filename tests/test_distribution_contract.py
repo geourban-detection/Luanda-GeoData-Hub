@@ -18,6 +18,24 @@ class FakeRepository:
     def get_scene(self, scene_id: str) -> dict | None:
         return self.scene if self.scene["id"] == scene_id else None
 
+    def upsert_scenes(self, scenes: list[dict]) -> None:
+        self.scene = scenes[0]
+
+
+def test_existing_products_resolves_repository_relative_paths_in_docker(
+    tmp_path: Path, monkeypatch
+) -> None:
+    asset = tmp_path / "data" / "raw" / "B05.tif"
+    asset.parent.mkdir(parents=True)
+    asset.write_bytes(b"test raster")
+    monkeypatch.setattr(distribution, "ROOT", tmp_path)
+
+    products = distribution._existing_products({
+        "products": {"original": {"B05": "data/raw/B05.tif"}}
+    })
+
+    assert products["original"]["B05"] == asset
+
 
 def test_distribution_contract_only_exposes_http_asset_links(tmp_path: Path, monkeypatch) -> None:
     private_path = tmp_path / "private" / "band.tif"
@@ -88,10 +106,35 @@ def test_satellite_products_adapter_preserves_unknown_metadata_as_null(monkeypat
     product = response.json()[0]
     assert product["id"] == scene["id"]
     assert product["mission"] == "SENTINEL-2A"
-    assert product["relativeOrbit"] == 79
+    assert product["relativeOrbit"] == "79"
     assert product["cloudCoverPercent"] == 4.2
     assert product["sunElevationDeg"] is None
     assert product["downloadSizeMb"] is None
     assert product["footprintCoordinates"] == [
         [13.0, -9.0], [13.1, -9.0], [13.1, -9.1], [13.0, -9.0]
     ]
+
+
+def test_satellite_search_saves_metadata_without_downloading_assets(monkeypatch) -> None:
+    scene = {
+        "id": "earth-search:item-4",
+        "source": "earth-search",
+        "provider_item_id": "item-4",
+        "acquired_at": "2022-06-09T09:06:01Z",
+        "collection": "sentinel-2-c1-l2a",
+        "assets": {"B04": "https://example.invalid/b04.tif"},
+    }
+    fake_repository = FakeRepository(scene)
+    monkeypatch.setattr(distribution, "repository", fake_repository)
+    monkeypatch.setattr(distribution, "search_sentinel2", lambda *args: [scene])
+    client = TestClient(app)
+
+    response = client.get(
+        "/api/v1/satellite/search?start=2022-01-01&end=2022-12-31&limit=20"
+    )
+
+    assert response.status_code == 200
+    assert response.json()["count"] == 1
+    assert response.json()["products"][0]["id"] == scene["id"]
+    assert fake_repository.scene["id"] == scene["id"]
+    assert "products" not in fake_repository.scene

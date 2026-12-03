@@ -4,7 +4,7 @@ import hashlib
 from datetime import date
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from app.acquisition.downloader import (
@@ -128,7 +128,7 @@ def run_acquisition(acquisition_id: str, scene_id: str) -> None:
 
 
 @router.post("/download")
-def start_download(request: DownloadRequest, background_tasks: BackgroundTasks) -> dict:
+def start_download(request: DownloadRequest) -> dict:
     if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
         raise HTTPException(
             status_code=403,
@@ -159,7 +159,6 @@ def start_download(request: DownloadRequest, background_tasks: BackgroundTasks) 
             validation=validation,
             error=None,
         )
-    background_tasks.add_task(run_acquisition, acquisition["id"], request.scene_id)
     return acquisition
 
 

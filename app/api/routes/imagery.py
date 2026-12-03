@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 
 from app.api.routes.catalog import repository
@@ -55,7 +55,7 @@ def run_composite(composite_id: str, scene_ids: list[str]) -> None:
 
 
 @router.post("/composites")
-def create_composite(request: CompositeRequest, background_tasks: BackgroundTasks) -> dict:
+def create_composite(request: CompositeRequest) -> dict:
     for scene_id in request.scene_ids:
         if repository.get_scene(scene_id) is None:
             raise HTTPException(status_code=404, detail=f"Scene not found: {scene_id}")
@@ -64,7 +64,6 @@ def create_composite(request: CompositeRequest, background_tasks: BackgroundTask
         request.start.isoformat() if request.start else None,
         request.end.isoformat() if request.end else None,
     )
-    background_tasks.add_task(run_composite, record["id"], request.scene_ids)
     return record
 
 

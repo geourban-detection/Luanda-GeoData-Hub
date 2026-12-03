@@ -1,0 +1,751 @@
+{
+  "status": "partial",
+  "generated_at": "2026-12-01T20:52:25.326131+00:00",
+  "source_execution": "metadata/acquisition_plans/FASE3_CORE_EXECUTION.json",
+  "scene_count": 5,
+  "pending_scene_count": 2,
+  "pending_scenes": [
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20240802T090559_R050_T33LUL_20240802T121248",
+      "reason": "analysis assets pending acquisition"
+    },
+    {
+      "scene_id": "planetary-computer:S2C_MSIL2A_20250901T090611_R050_T33LUL_20250901T150013",
+      "reason": "analysis assets pending acquisition"
+    }
+  ],
+  "cog_count": 54,
+  "scenes": [
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+      "processing_version": "phase3-v1",
+      "readiness_status": "ready_partial",
+      "available_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "missing_bands": [],
+      "statistics": {
+        "total_pixels": 7678392,
+        "valid_data_fraction": 0.990393822039823,
+        "cloud_fraction": 4.323821966890985e-05,
+        "cloud_shadow_fraction": 0.0,
+        "water_fraction": 0.2641052970465691,
+        "uncertain_fraction": 0.003799753906807571,
+        "invalid_fraction": 0.013441876892974467
+      },
+      "cogs": {
+        "B02": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B02_reflectance.tif",
+          "sha256": "90b8bdbc6dcf94cf04aa48f2e2e642f063403ccca1ac3908711398f51e745c96",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B03": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B03_reflectance.tif",
+          "sha256": "d28e64d3a4ce4f4ad9e749b0820cbafebdaff833f624157fa93b9c945f226517",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B04": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B04_reflectance.tif",
+          "sha256": "eb3bc9f5688bee46e63c63e9b0f87c73d659f4f96c6fde8def78e0d305846126",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B08": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B08_reflectance.tif",
+          "sha256": "cf9ade153fefa4c4789610726ebbcc15dab98843f36955bfa1842e914c7480b1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B05": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B05_reflectance.tif",
+          "sha256": "1672cadf85c3394bf40dbb32d14757f1cb26471f134304cc5fc672329d49bd05",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B06": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B06_reflectance.tif",
+          "sha256": "6172ccc462f3b6e8a543ad761400ef505b0d64956d76c74e16211b10d2bd94aa",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B07": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B07_reflectance.tif",
+          "sha256": "ba3b2e49bb55ca5a7ce904ac8bab57069be37835fc26b317f22cf17e77a49d88",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B8A": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B8A_reflectance.tif",
+          "sha256": "22efb8ffd10de7364d6c3e034f43a797a9690ea95a89fb2f6c99da3c1216d5d6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B11": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B11_reflectance.tif",
+          "sha256": "537d28cec60909458bb28cc7979421a2fc435fe0729478a52d8c022647424367",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B12": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/B12_reflectance.tif",
+          "sha256": "11c874b4c2f724e030f7a15e105849683dae9f40f2e789b1fa90546a912bca55",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "SCL": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/SCL.tif",
+          "sha256": "c0ae5525d2351293c0f7a6d8f220fe7a2c81a607069bb6b2a51459ad73e9e7bf",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "quality_masks": {
+        "valid_data_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/valid_data_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "valid_data_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/valid_data_mask.tif",
+            "sha256": "1f2b0596ca9be9bd548e3cc95a5dd59a2c330528e0ce195bd52b9bced53b0080",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/cloud_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/cloud_mask.tif",
+            "sha256": "b3a391faed94fedd2c898cbe5aa3cf6342bcf75b76673b6346630acd635842a9",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_shadow_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/cloud_shadow_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_shadow_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/cloud_shadow_mask.tif",
+            "sha256": "60dff7f2489bbfedfe9c0e17f54435eb8c112e6e847aef9ae966564fead53559",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "invalid_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/invalid_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "invalid_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/invalid_pixel_mask.tif",
+            "sha256": "2134e3089e53965f87df9d0179c6524cdc9abc7716810f6fec83902b33081a9f",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "water_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/water_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "water_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/water_mask.tif",
+            "sha256": "51b7be155401519024a8db1db290265f7185e846f4fb71d47af5d89dae6cb036",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "uncertain_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/uncertain_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "uncertain_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/uncertain_pixel_mask.tif",
+            "sha256": "2e83cbd2c93f0832a8b228c053d5da7b3f2ba2589e4755492734a9e7122a4340",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "quality_mask": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/quality_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "quality_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/cogs/quality_mask.tif",
+            "sha256": "5820feae78609eb20ea14730d68c529eaea569d9ccccce0b8872ed023b7529ea",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "previews": {
+        "rgb": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/previews/rgb.png",
+          "sha256": "e3c39e2faee34495bbeacdd0a2bcb711de36ac38cb12e58e555845bf72e7cb4e",
+          "bands": [
+            "B04",
+            "B03",
+            "B02"
+          ],
+          "percentiles": [
+            2,
+            98
+          ]
+        },
+        "false_color": {
+          "path": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/previews/false_color.png",
+          "sha256": "4458b9341e52ad6197f09d48ddf35e975a333bef0f37cc9959d446f0918371de",
+          "bands": [
+            "B08",
+            "B04",
+            "B03"
+          ],
+          "percentiles": [
+            2,
+            98
+          ],
+          "valid_mask": "/app/data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/quality/valid_data_mask.tif"
+        }
+      },
+      "report": "data/geourban/imagery/sentinel2/2020/S2A_T33LUL_20200719T092922_L2A/phase3/phase3_report.json"
+    },
+    {
+      "scene_id": "planetary-computer:S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
+      "processing_version": "phase3-v1",
+      "readiness_status": "ready_partial",
+      "available_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "missing_bands": [],
+      "statistics": {
+        "total_pixels": 7678392,
+        "valid_data_fraction": 0.990393822039823,
+        "cloud_fraction": 2.5526177876826294e-05,
+        "cloud_shadow_fraction": 0.0,
+        "water_fraction": 0.26282429967107696,
+        "uncertain_fraction": 0.003707026158601957,
+        "invalid_fraction": 0.01327569626557227
+      },
+      "cogs": {
+        "B02": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B02_reflectance.tif",
+          "sha256": "5d1f567c99f215f696b01253883eea6c968a3e5f5413792dc1dc534da2ad4fae",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B03": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B03_reflectance.tif",
+          "sha256": "dc7fc42859ce0116e21d083b3e7b58ba0cd550f44f5fe4fee4d7b3cc5dfcf97f",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B04": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B04_reflectance.tif",
+          "sha256": "50a5b2d0c0741d1f423cb50a42fae93327b9169971f1a9416dc6f5c5b1eb4c63",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B08": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B08_reflectance.tif",
+          "sha256": "ceabf94d8f8a14291ff76c7df8f6741c4fe55b41a7573fda0a18065a60d78dd0",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B05": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B05_reflectance.tif",
+          "sha256": "8ed84c190b833dc3aa3f72eb69f9b3d8f247fe7d6ff1b0410d45e48c2124b25d",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B06": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B06_reflectance.tif",
+          "sha256": "0f74b950143330045f45b45fb2496a936e8c555ea4db57004945243e6b46ac49",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B07": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B07_reflectance.tif",
+          "sha256": "5682e58de51b7c04539b3c16ed8f71ce90eecbb7cbb42ca970439130498ae683",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B8A": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B8A_reflectance.tif",
+          "sha256": "920ba11a6b547b9dfabfbd5ca3a294e0173dc37b48bb41cfad27ff25b89a17f1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B11": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B11_reflectance.tif",
+          "sha256": "8079a98cc304835a72a70bc94903d882435223ca5a2afe9c70d43c023b39ad7a",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "B12": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/B12_reflectance.tif",
+          "sha256": "5fd15c7bfd72bb5d8cf2a4fd2341fceb15d6468023bd9414b90aebafbe68ba95",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "SCL": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/SCL.tif",
+          "sha256": "622c26edce1a7bccc95e4890cb01f016abcd70014a4eb043f51cd000b7923b1b",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "quality_masks": {
+        "valid_data_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/valid_data_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "valid_data_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/valid_data_mask.tif",
+            "sha256": "1f2b0596ca9be9bd548e3cc95a5dd59a2c330528e0ce195bd52b9bced53b0080",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/cloud_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/cloud_mask.tif",
+            "sha256": "20145711443921aff1eb035ec1f44e8766cc5ebec8944038cdf630d6dfc874fe",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_shadow_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/cloud_shadow_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_shadow_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/cloud_shadow_mask.tif",
+            "sha256": "60dff7f2489bbfedfe9c0e17f54435eb8c112e6e847aef9ae966564fead53559",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "invalid_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/invalid_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "invalid_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/invalid_pixel_mask.tif",
+            "sha256": "087b8f4a0f001b1558c84d0f3988cdec56389c45bdde1a13a90640259e2d3333",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "water_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/water_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "water_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/water_mask.tif",
+            "sha256": "5ea65daeb824f9f77887a0bf538da82fb1f19693d5c31929f9d5bcfdc271203e",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "uncertain_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/uncertain_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "uncertain_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/uncertain_pixel_mask.tif",
+            "sha256": "454c737e8879a53c92168858ae706f5f487b2178adc214319d9ed6ed61f5d139",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "quality_mask": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/quality_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "quality_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/cogs/quality_mask.tif",
+            "sha256": "838ee4e2542b14925938ee6d23d9a77653d0bb5971b8cfbf3bc241a25131746f",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "previews": {
+        "rgb": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/previews/rgb.png",
+          "sha256": "2fc44e361f72e9c20343f8b99752a64016b8ec97615de6fba4e02e76b285e74a",
+          "bands": [
+            "B04",
+            "B03",
+            "B02"
+          ],
+          "percentiles": [
+            2,
+            98
+          ]
+        },
+        "false_color": {
+          "path": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/previews/false_color.png",
+          "sha256": "320bb1f9bce6d49d7c20ae0bfc0a0d640c13da41aafdfd67b04cce5931b52ff2",
+          "bands": [
+            "B08",
+            "B04",
+            "B03"
+          ],
+          "percentiles": [
+            2,
+            98
+          ],
+          "valid_mask": "/app/data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/quality/valid_data_mask.tif"
+        }
+      },
+      "report": "data/geourban/imagery/sentinel2/2022/S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636/phase3/phase3_report.json"
+    },
+    {
+      "scene_id": "earth-search:S2A_T33LUL_20210525T092806_L2A",
+      "processing_version": "phase3-v1",
+      "readiness_status": "ready_partial",
+      "available_bands": [
+        "B11"
+      ],
+      "missing_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B12"
+      ],
+      "statistics": {
+        "total_pixels": 1920980,
+        "valid_data_fraction": 0.9896813084987871,
+        "cloud_fraction": 4.164541015523327e-05,
+        "cloud_shadow_fraction": 5.622130370956491e-05,
+        "water_fraction": 0.26340045185270017,
+        "uncertain_fraction": 0.004205145290424679,
+        "invalid_fraction": 0.014605045341440307
+      },
+      "cogs": {
+        "B11": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/B11_reflectance.tif",
+          "sha256": "0171437942e4a4dc45572b368d61e4217bfa1d94a109244e3a27f60c6304de3b",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "SCL": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/SCL.tif",
+          "sha256": "64e18e238d915daaee6fb49e7aced4480eaff3799b124e2b7d58b24a94ce9a21",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "quality_masks": {
+        "valid_data_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/valid_data_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "valid_data_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/valid_data_mask.tif",
+            "sha256": "3d6305796137827df0f870c1311c7d76472e51c569514727cebdc4ebb0718263",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/cloud_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/cloud_mask.tif",
+            "sha256": "f9f9080b09066cd9b438766867a22a6c5f68b888453dc04f0ecc2ea34442c21c",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_shadow_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/cloud_shadow_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_shadow_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/cloud_shadow_mask.tif",
+            "sha256": "ea55353a391ac93778a6ff2073ef5f2dde6157029c642b5329732af89933d411",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "invalid_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/invalid_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "invalid_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/invalid_pixel_mask.tif",
+            "sha256": "89ffcdb217b44fb001a9916463e096ae507a9db680cb725acaa5c934af0cfb6a",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "water_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/water_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "water_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/water_mask.tif",
+            "sha256": "94e586936b8c83f0e722b36e8d1fa1e1d8f0459544afa3a03687fd33a2f944d2",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "uncertain_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/uncertain_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "uncertain_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/uncertain_pixel_mask.tif",
+            "sha256": "e482c9db519e0255e9959163269c90c6dc6c31293b00b2e94292de9aa374213a",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "quality_mask": {
+          "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/quality/quality_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "quality_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/cogs/quality_mask.tif",
+            "sha256": "82eaa1e18d57828b177353ab7d73907e0a95f4d466d5734d8c973999224097c2",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "previews": {},
+      "report": "data/geourban/imagery/sentinel2/2021/S2A_T33LUL_20210525T092806_L2A/phase3/phase3_report.json"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858",
+      "processing_version": "phase3-v1",
+      "readiness_status": "ready_partial",
+      "available_bands": [],
+      "missing_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "statistics": {},
+      "cogs": {},
+      "quality_masks": {},
+      "previews": {},
+      "report": "data/geourban/imagery/sentinel2/2022/S2B_MSIL2A_20220604T090559_R050_T33LUL_20240630T011858/phase3/phase3_report.json"
+    },
+    {
+      "scene_id": "planetary-computer:S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818",
+      "processing_version": "phase3-v1",
+      "readiness_status": "ready_partial",
+      "available_bands": [
+        "B11"
+      ],
+      "missing_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B12"
+      ],
+      "statistics": {
+        "total_pixels": 1920980,
+        "valid_data_fraction": 0.9896813084987871,
+        "cloud_fraction": 0.00880019573342773,
+        "cloud_shadow_fraction": 3.643973388582911e-06,
+        "water_fraction": 0.24072816999656427,
+        "uncertain_fraction": 0.06153473747774573,
+        "invalid_fraction": 0.08048079626024217
+      },
+      "cogs": {
+        "B11": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/B11_reflectance.tif",
+          "sha256": "99e37964202035bad81062435bdde342d646ab02e00f9ae3191911678606d5f6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        "SCL": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/SCL.tif",
+          "sha256": "66657a900f5391662594324a1603964ca839824439a75fbe07ea6ee237da05f3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "quality_masks": {
+        "valid_data_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/valid_data_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "valid_data_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/valid_data_mask.tif",
+            "sha256": "3d6305796137827df0f870c1311c7d76472e51c569514727cebdc4ebb0718263",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/cloud_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/cloud_mask.tif",
+            "sha256": "a43258a098a91d5bdf1c3082758e18904d994a25491afa381cb93da72c94a37e",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "cloud_shadow_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/cloud_shadow_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "cloud_shadow_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/cloud_shadow_mask.tif",
+            "sha256": "6d4864d90da189f1b320fbb4828c48f40b911e9c70247e7d57b789e334998187",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "invalid_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/invalid_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "invalid_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/invalid_pixel_mask.tif",
+            "sha256": "cafa2be7c8b05704ec4da9c4f6709f1e3530686234038ef7ce15f0ce2a79b404",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "water_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/water_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "water_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/water_mask.tif",
+            "sha256": "b1de791e1661f5ae6adc5fc6aae48673f60584d878b827bb7f50c1321b35f179",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "uncertain_pixel_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/uncertain_pixel_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "uncertain_pixel_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/uncertain_pixel_mask.tif",
+            "sha256": "819843d41bb420b23d4b5ea353023d4638b95ff6fcfa0e606d188e42c3d64e6e",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "quality_mask": {
+          "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/quality/quality_mask.tif",
+          "dtype": "uint8",
+          "mask_type": "quality_mask",
+          "cog": {
+            "path": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/cogs/quality_mask.tif",
+            "sha256": "e61c5674ca1c44776fe9f33e6e0de300034bb8156af07443a60532d06199a45e",
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "previews": {},
+      "report": "data/geourban/imagery/sentinel2/2023/S2B_MSIL2A_20230907T090559_R050_T33LUL_20240916T152818/phase3/phase3_report.json"
+    }
+  ]
+}

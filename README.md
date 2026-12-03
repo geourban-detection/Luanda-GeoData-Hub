@@ -102,7 +102,7 @@ Os limites administrativos de referência são históricos e não substituem a d
 | HTTP/STAC | requests `>=2.32,<3`, httpx `>=0.28,<1`, pystac-client `>=0.9,<1` |
 | Dados geoespaciais | GDAL `>=3.10,<4`, GeoPandas `>=1.0,<2`, Rasterio `>=1.3.9,<2`, Shapely `>=2.0,<3`, PyProj `>=3.7,<4` |
 | Runtime de rasters da API | NumPy `>=1.26,<3`, rio-tiler `>=7,<8`, Pillow `>=10.4,<13` |
-| Processamento adicional | rio-cogeo `>=5,<6` |
+| Validação/geração COG | rio-cogeo `>=5,<6` (runtime) |
 | Catálogo local | SQLite 3 |
 | Base central preparada | PostgreSQL/PostGIS, imagem `postgis/postgis:17-3.5` |
 | Infraestrutura | Docker e Docker Compose |
@@ -160,6 +160,9 @@ Fluxo principal:
 | `GET` | `/api/catalog/search` | Pesquisa STAC |
 | `GET` | `/api/catalog/datasets` | Lista cenas SQLite |
 | `GET` | `/api/catalog/datasets/{dataset_id}` | Consulta uma cena |
+| `GET` | `/api/v1/satellite/products` | Lista cenas pesquisadas e guardadas no catálogo |
+| `GET` | `/api/v1/satellite/search` | Pesquisa Earth Search e guarda metadados, sem descarregar rasters |
+| `GET` | `/api/v1/catalog/scenes` | Lista produtos locais prontos/parciais, com estado explícito |
 | `POST` | `/api/acquisitions/preview` | Verifica uma cena autorizada |
 | `POST` | `/api/acquisitions/search` | Pesquisa por conveniência |
 | `POST` | `/api/acquisitions/download` | Inicia download de cena autorizada |
@@ -329,7 +332,11 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | Variável | Finalidade | Obrigatoriedade | Exemplo seguro |
 |---|---|---|---|
 | `APP_NAME` | Nome apresentado pela aplicação | Opcional | `Luanda GeoData Hub` |
+| `APP_ENV` | Modo da aplicação; `production` exige token de API | Opcional | `development` |
 | `APP_PORT` | Porta local publicada pelo Docker Compose; o container escuta em `8000` | Opcional | `8000` |
+| `APP_BIND_ADDRESS` | Endereço local publicado pelo Compose | Opcional; manter local no desenvolvimento | `127.0.0.1` |
+| `API_AUTH_TOKEN` | Bearer token exigido em produção | Obrigatório em produção | segredo gerado fora do Git |
+| `CORS_ORIGINS` | Origens web permitidas, separadas por vírgula | Opcional | `https://app.exemplo.ao` |
 | `DATA_DIR` | Diretório raiz dos dados | Opcional | `./data` |
 | `RAW_DATA_DIR` | Dados não processados | Opcional | `./data/raw` |
 | `PROCESSED_DATA_DIR` | Dados processados | Opcional | `./data/processed` |
@@ -341,10 +348,10 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | `EARTH_SEARCH_URL` | URL STAC Element84 | Opcional | `https://earth-search.aws.element84.com/v1` |
 | `PLANETARY_COMPUTER_STAC_URL` | URL STAC Planetary Computer | Opcional | `https://planetarycomputer.microsoft.com/api/stac/v1` |
 | `OAM_API_URL` | URL OpenAerialMap | Opcional | `https://api.openaerialmap.org` |
-| `POSTGRES_DB` | Base PostGIS | Necessária no Compose | `geodata` |
-| `POSTGRES_USER` | Utilizador PostGIS | Necessária no Compose | `geodata` |
-| `POSTGRES_PASSWORD` | Palavra-passe PostGIS | Necessária no Compose | `substitua-por-um-segredo-longo` |
-| `DATABASE_URL` | URL SQLAlchemy preparada | Opcional no uso SQLite atual | `postgresql+psycopg://geodata:segredo@localhost:5432/geodata` |
+| `POSTGRES_DB` | Base PostGIS | Necessária apenas no perfil `postgis` | `geodata` |
+| `POSTGRES_USER` | Utilizador PostGIS | Necessária apenas no perfil `postgis` | `geodata` |
+| `POSTGRES_PASSWORD` | Palavra-passe PostGIS | Necessária apenas no perfil `postgis` | segredo longo |
+| `DATABASE_URL` | URL SQLAlchemy preparada | Reservada; a API usa SQLite | `postgresql+psycopg://geodata:segredo@localhost:5432/geodata` |
 
 No Docker Compose, `DATABASE_URL` é construída internamente com o nome de serviço `postgis`. Dentro do contentor não utilize `localhost` para atingir o PostGIS.
 
@@ -353,13 +360,17 @@ No Docker Compose, `DATABASE_URL` é construída internamente com o nome de serv
 ### Serviços
 
 - `api`: construída pelo `Dockerfile`, disponível em `127.0.0.1:8000` por omissão;
-- `postgis`: PostGIS `17-3.5`, disponível apenas em `127.0.0.1:5432` por omissão;
-- volume `postgis_data`: dados persistentes do PostgreSQL;
+- `worker`: processa downloads e composições a partir de uma fila persistida no SQLite;
+- `postgis`: opcional, iniciado com o perfil `postgis`; a API ainda não utiliza esta base;
+- volume `postgis_data`: dados persistentes do PostgreSQL opcional;
 - bind mount `./data:/app/data`: dados locais persistentes.
 
 Altera `APP_PORT` no `.env` para publicar a API noutra porta local. As portas
 ficam limitadas à própria máquina. Não altere o bind para `0.0.0.0`
 sem configurar autenticação e controlos de acesso para a API.
+O worker usa um bloqueio exclusivo no catálogo: deve existir apenas uma
+instância ligada ao mesmo ficheiro SQLite. Se reiniciar durante uma tarefa, ela
+volta à fila quando o worker iniciar novamente.
 
 ### Comandos
 
@@ -368,9 +379,15 @@ sem configurar autenticação e controlos de acesso para a API.
 docker compose up --build
 docker compose ps
 docker compose logs -f api
-docker compose logs -f postgis
+docker compose logs -f worker
 docker compose restart api
 docker compose down
+```
+
+Para iniciar também o PostGIS preparado:
+
+```bash
+docker compose --profile postgis up -d postgis
 ```
 
 ```bash
@@ -527,7 +544,7 @@ O projeto oferece scripts de download/importação e endpoints de consulta/downl
 - respeite licenças e atribuições dos dados;
 - não exponha a porta `5432` publicamente em produção.
 
-Os endpoints atuais não implementam autenticação ou autorização por utilizador. A restrição de download é uma lista de IDs piloto em código, não controlo de acesso. Deve existir autenticação antes de exposição pública.
+Em `APP_ENV=production`, a API exige `API_AUTH_TOKEN` em todas as rotas, excepto health e documentação OpenAPI. No modo local, a autenticação fica desligada. O token é credencial entre serviços: não o incluir em variáveis `NEXT_PUBLIC_*` nem no código do navegador. A aplicação GeoUrban usa o proxy server-side do Next para o manter privado. Antes de disponibilizar a interface publicamente, ainda é necessário ligar o login visual existente a autenticação de utilizadores real; o token de serviço não substitui essa autenticação. Use HTTPS e mantenha a porta PostGIS privada.
 
 ## 13. Problemas comuns
 

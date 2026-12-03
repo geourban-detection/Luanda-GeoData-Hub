@@ -39,10 +39,12 @@ como concluída quando `quality_metadata.validation_status` declara esse estado
 explicitamente. A ausência de dados de qualidade resulta em `pending`.
 
 A interface GeoUrban actualmente consulta `/api/v1/satellite/products`, que não
-é uma rota deste Hub. A interface deve ser adaptada ao contrato de catálogo ou
-deve ser implementado e documentado um adaptador com campos derivados de dados
-reais. Não preencher campos orbitais, ângulo solar, tamanho ou geometria com
-valores inventados para satisfazer o tipo da interface.
+era uma rota deste Hub. O endpoint adaptador foi implementado. `/search` consulta
+Earth Search e guarda somente metadados; `/products` lista o catálogo guardado.
+A interface GeoUrban usa o adaptador e apresenta valores ausentes como “não
+informado”. Os campos que o STAC não fornece permanecem nulos, sem estimativas.
+O par A/B é estado da interface e não é persistido nem enviado para análise: a
+pipeline de detecção da aplicação ainda não está ligada ao processamento do Hub.
 
 `GET /health` é um endpoint de disponibilidade do processo. Não deve ser
 interpretado como confirmação de que Earth Search, PostGIS ou todos os dados
@@ -82,6 +84,17 @@ locais estão prontos.
 - Respostas de listagem e detalhe omitem caminhos locais e fornecem URLs HTTP e
   tamanho dos ficheiros existentes; testes isolados cobrem estes casos sem
   depender dos rasters privados do catálogo.
+- Adaptador `/api/v1/satellite/products` e busca explícita
+  `/api/v1/satellite/search` alinham o catálogo Sentinel com a página GeoUrban;
+  a pesquisa não inicia downloads de raster.
+- GeoUrban deixou de substituir erros do backend por cenas mockadas na página de
+  satélite. O token do Hub passa por uma rota server-side do Next.
+- `APP_ENV=production` exige `API_AUTH_TOKEN`; o token é comparado em tempo
+  constante, CORS permite origens configuradas e o bind do Compose pode ser
+  configurado, mantendo `127.0.0.1` como padrão.
+- Downloads e composições agora entram numa fila persistida em SQLite; o worker
+  reclama uma tarefa por transacção e recupera tarefas interrompidas no arranque.
+  Um lock de ficheiro impede dois workers sobre o mesmo catálogo.
 - Aviso de depreciação do Pillow removido ao inferir o modo da imagem RGBA pelos
   seus canais; testes de bbox, erros upstream, pedidos de composição e limites
   de listagem acrescentados.
@@ -90,33 +103,43 @@ locais estão prontos.
 
 | Prioridade | Risco | Efeito | Próximo passo recomendado |
 |---|---|---|---|
-| Alta | SQLite é o catálogo activo; PostGIS só arranca no Compose. | Ter PostgreSQL saudável não significa que a API esteja a usar PostgreSQL. | Tornar PostGIS opcional no modo local ou implementar e documentar um repositório PostgreSQL real. |
-| Alta | Aquisições e composições usam `BackgroundTasks` dentro do processo HTTP. | Uma paragem interrompe o trabalho e pode deixar estados `running` sem recuperação automática. | Mover tarefas longas para um worker persistente e recuperar estados interrompidos. |
-| Média | Não há autenticação da API. O Compose agora publica portas apenas em `127.0.0.1`. | O modo local fica restrito à máquina; qualquer alteração para publicar na rede expõe rotas sem autenticação. | Manter o bind local ou definir autenticação e controlo de acesso antes de publicar na rede. |
+| Média | SQLite é o catálogo activo; PostGIS está no perfil opcional e não é usado pela API. | Postgres não fornece alta disponibilidade nem é uma camada de armazenamento activa. | Implementar o repositório PostgreSQL e migrações apenas quando a escala exigir essa mudança. |
+| Alta | O login visual da GeoUrban ainda não estabelece uma sessão de utilizador. | A rota proxy Next pode ser chamada por utilizadores anónimos; o token entre serviços não é autenticação de utilizador. | Integrar um provedor OIDC ou autenticação institucional antes de abrir a aplicação publicamente. |
 | Média | O catálogo guarda payloads JSON e não há migrações de esquema. | Alterações ao formato e concorrência entre processos tornam-se difíceis de gerir. | Introduzir migrações e definir quando SQLite deixa de ser suficiente. |
-| Média | Os produtos raster são artefactos locais ignorados pelo Git. | Uma instalação nova pode ter a API mas não os ficheiros que os endpoints de distribuição esperam. | Documentar obtenção/geração dos dados e apresentar estado explícito de produto indisponível. |
+| Alta | A interface permite escolher o par temporal mas não o envia para uma análise real. | A página não executa detecção de mudança nem produz resultados auditáveis. | Definir e validar cientificamente o algoritmo e implementar um endpoint de análise antes de activar essa ação. |
+| Alta | Existem apenas dois pilotos Sentinel-2 processados; bandas de 10 m e 20 m mantêm grelhas nativas diferentes e ainda não há análise temporal integrada. | Não é possível interpretar a selecção A/B da GeoUrban como detecção de mudança nem generalizar os pilotos à cidade/província. | Definir e validar harmonização temporal/espacial e o algoritmo de mudança; ligar um endpoint auditável à interface. O inventário dos pilotos está em `report/sentinel2/FASE3_1_ACQUISITION_REPORT.md`. |
 
 ## Validação desta auditoria
 
-Na validação posterior, a suite completa terminou com **59 testes aprovados e
-18 ignorados**. Os testes ignorados precisam de rasters, relatórios e manifests
-de fases anteriores, ausentes nesta cópia. O catálogo foi direccionado para um
-directório temporário para não alterar a base local, que estava sem permissão
-de escrita.
+Após a aquisição e processamento dos dois pilotos, a suite terminou com **75
+testes aprovados e 16 ignorados**. Os testes da distribuição Sentinel-2
+passaram contra produtos reais. Os ignorados continuam dependentes de
+outros rasters, composições e inventários de fases anteriores ausentes nesta
+cópia. Foram adquiridos 22 activos originais (12 bandas de 20 m e 10 bandas
+base/SCL), com hashes e perfis em EPSG:32733. Foram gerados 36 COGs, todos
+validados sem erros ou avisos, e registados como `ready_partial`. O catálogo
+devolveu 310 cenas na última verificação; este total pode variar com pesquisas
+STAC realizadas pela interface.
 
 A configuração também foi ajustada para ignorar variáveis obsoletas no `.env`
 local, evitando que nomes antigos impeçam o arranque da aplicação. Os ficheiros
 Python alterados passaram no Ruff. O Ruff sobre todo o repositório reporta 26
 problemas noutros scripts e testes históricos, fora do código alterado.
 
-O build Docker concluiu e a imagem foi iniciada com `docker compose up --build
--d`. O PostGIS ficou saudável, a API iniciou e `GET /health` respondeu HTTP 200
-com `{"status":"ok"}`. Os serviços estão acessíveis apenas em `127.0.0.1`.
+O build Docker concluiu com `rio-cogeo` declarado como dependência de runtime.
+A API e o worker estão activos; `GET /health` respondeu HTTP 200, o endpoint
+de produtos devolveu 310 cenas e o proxy Next devolveu a página e os produtos.
+O PostGIS está parado por padrão e pode ser activado pelo perfil opcional. Os
+serviços estão acessíveis apenas em `127.0.0.1`.
+
+Uma tentativa posterior de reconstrução encontrou timeout do PyPI ao transferir
+o wheel do Rasterio. Os containers activos continuam na última imagem construída
+com sucesso; confirmei nela `rio-cogeo 5.4.2` e as rotas de API/COG. A imagem
+deve ser reconstruída quando a ligação ao PyPI estiver estável.
 
 O aviso restante vem da combinação Starlette/httpx do `TestClient`; não impede a
-suite de passar. A suite completa deve ser repetida após disponibilizar os
-artefactos locais ausentes para executar também os 18 testes actualmente
-ignorados.
+suite de passar. Os 16 testes ignorados dependem de produtos raster, composições
+e inventários de fases anteriores que ainda não estão disponíveis nesta cópia.
 
 Comandos recomendados para a validação seguinte:
 

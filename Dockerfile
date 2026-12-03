@@ -9,11 +9,15 @@ RUN apt-get update \
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-COPY requirements-api.txt pyproject.toml README.md ./
-COPY app ./app
-COPY data ./data
+COPY pyproject.toml README.md ./
 
-RUN python -m pip install -r requirements-api.txt
+RUN python -c 'import tomllib; print("\n".join(tomllib.load(open("pyproject.toml", "rb"))["project"]["dependencies"]))' \
+    > /tmp/runtime-requirements.txt \
+    && python -m pip install -r /tmp/runtime-requirements.txt \
+    && rm /tmp/runtime-requirements.txt
+
+COPY app ./app
+RUN python -m pip install --no-deps -e .
 
 EXPOSE 8000
 

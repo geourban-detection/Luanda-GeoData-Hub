@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes.acquisitions import router as acquisitions_router
+from app.api.routes.analysis import router as analysis_router
 from app.api.routes.catalog import router as catalog_router
 from app.api.routes.distribution import router as distribution_router
 from app.api.routes.distribution import satellite_router
@@ -24,9 +25,11 @@ app = FastAPI(
     version="0.1.0",
 )
 
+
 app.include_router(health_router)
 app.include_router(catalog_router)
 app.include_router(acquisitions_router)
+app.include_router(analysis_router)
 app.include_router(imagery_router)
 app.include_router(tiles_router)
 app.include_router(distribution_router)
