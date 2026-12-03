@@ -40,6 +40,22 @@ OPERATION_ASSETS = {
     "composite": ("B02", "B03", "B04", "SCL"),
     "standard": REQUIRED_ASSETS,
 }
+ASSET_RESOLUTIONS_M = {
+    "B01": 60,
+    "B02": 10,
+    "B03": 10,
+    "B04": 10,
+    "B05": 20,
+    "B06": 20,
+    "B07": 20,
+    "B08": 10,
+    "B8A": 20,
+    "B09": 60,
+    "B10": 60,
+    "B11": 20,
+    "B12": 20,
+    "SCL": 20,
+}
 
 
 def required_assets_for_operation(operation: str) -> tuple[str, ...]:
@@ -62,7 +78,9 @@ def validate_raster_asset(path: Path, asset_name: str) -> dict[str, Any]:
                 raise ValueError(f"{asset_name}: CRS is missing")
             if dataset.width < 1 or dataset.height < 1:
                 raise ValueError(f"{asset_name}: raster dimensions are empty")
-            expected_resolution = 20 if asset_name == "SCL" else 10
+            expected_resolution = ASSET_RESOLUTIONS_M.get(asset_name)
+            if expected_resolution is None:
+                raise ValueError(f"{asset_name}: expected resolution is not configured")
             if any(
                 abs(abs(value) - expected_resolution) > 0.01
                 for value in (dataset.transform.a, dataset.transform.e)

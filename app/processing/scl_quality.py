@@ -21,9 +21,14 @@ class SCLQualityPolicy:
 
 
 def scl_masks(scl: np.ndarray, policy: SCLQualityPolicy) -> dict[str, np.ndarray]:
-    scl = np.asarray(scl, dtype=np.uint8)
-    if np.any(scl > 11):
+    source = np.asarray(scl)
+    if (
+        not np.issubdtype(source.dtype, np.integer)
+        or np.any(source < 0)
+        or np.any(source > 11)
+    ):
         raise ValueError("SCL values must be in the 0-11 range")
+    scl = source.astype(np.uint8, copy=False)
 
     no_data = np.isin(scl, (0,))
     defective = np.isin(scl, (1,))

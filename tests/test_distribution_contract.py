@@ -38,15 +38,16 @@ def test_existing_products_resolves_repository_relative_paths_in_docker(
 
 
 def test_distribution_contract_only_exposes_http_asset_links(tmp_path: Path, monkeypatch) -> None:
-    private_path = tmp_path / "private" / "band.tif"
-    private_path.parent.mkdir()
-    private_path.write_bytes(b"raster")
+    asset_path = tmp_path / "data" / "processed" / "band.tif"
+    asset_path.parent.mkdir(parents=True)
+    asset_path.write_bytes(b"raster")
+    monkeypatch.setattr(distribution, "ROOT", tmp_path)
     scene = {
         "id": "scene-1",
         "source": "provider",
         "provider_item_id": "item-1",
         "acquired_at": "2022-06-09T09:06:01Z",
-        "products": {"cogs": {"B04": str(private_path)}},
+        "products": {"cogs": {"B04": str(asset_path)}},
         "quality_metadata": {"checked": True},
     }
     monkeypatch.setattr(distribution, "repository", FakeRepository(scene))
@@ -62,7 +63,52 @@ def test_distribution_contract_only_exposes_http_asset_links(tmp_path: Path, mon
         "href": "/api/v1/catalog/scenes/scene-1/assets/cogs/B04",
         "bytes": 6,
     }
-    assert str(private_path) not in response.text
+    assert str(asset_path) not in response.text
+
+
+def test_distribution_rejects_existing_product_outside_data_roots(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    outside_path = tmp_path / "private" / "secret.txt"
+    outside_path.parent.mkdir()
+    outside_path.write_text("not for distribution", encoding="utf-8")
+    monkeypatch.setattr(distribution, "ROOT", tmp_path)
+    scene = {
+        "id": "scene-private",
+        "products": {"original": {"secret": str(outside_path)}},
+    }
+    monkeypatch.setattr(distribution, "repository", FakeRepository(scene))
+    client = TestClient(app)
+
+    response = client.get("/api/v1/catalog/scenes/scene-private/assets")
+
+    assert response.status_code == 500
+    assert "secret.txt" not in response.text
+
+
+def test_distribution_rejects_symlink_escaping_data_root(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    data_dir = tmp_path / "data" / "processed"
+    data_dir.mkdir(parents=True)
+    outside_path = tmp_path / "private" / "secret.txt"
+    outside_path.parent.mkdir()
+    outside_path.write_text("not for distribution", encoding="utf-8")
+    asset_path = data_dir / "linked.txt"
+    asset_path.symlink_to(outside_path)
+    monkeypatch.setattr(distribution, "ROOT", tmp_path)
+    scene = {
+        "id": "scene-symlink",
+        "products": {"original": {"secret": str(asset_path)}},
+    }
+    monkeypatch.setattr(distribution, "repository", FakeRepository(scene))
+    client = TestClient(app)
+
+    response = client.get("/api/v1/catalog/scenes/scene-symlink/assets")
+
+    assert response.status_code == 500
 
 
 def test_distribution_validation_requires_explicit_validation_status(monkeypatch) -> None:

@@ -51,3 +51,7 @@ def test_scl_masks_reject_invalid_classes_and_rejects_values_outside_range() -> 
 
     with pytest.raises(ValueError, match="0-11"):
         scl_masks(np.array([[12]], dtype=np.uint8), policy)
+    with pytest.raises(ValueError, match="0-11"):
+        scl_masks(np.array([[256]], dtype=np.uint16), policy)
+    with pytest.raises(ValueError, match="0-11"):
+        scl_masks(np.array([[4.5]], dtype=np.float32), policy)

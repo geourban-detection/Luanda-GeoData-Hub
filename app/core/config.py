@@ -41,28 +41,57 @@ class Settings(BaseSettings):
     auth_mode: Literal["static", "individual"] = "static"
     auth_token_ttl_days: int = 30
     api_auth_token: SecretStr | None = None
+    field_encryption_key_file: Path = Path("./secrets/field-encryption-keyring.json")
+    tls_cert_file: Path | None = None
+    tls_key_file: Path | None = None
     cors_origins: str = ""
     rate_limit_enabled: bool = True
     rate_limit_per_minute: int = 60
     auth_login_limit_per_minute: int = 10
-    prometheus_token: SecretStr | None = None
 
     @model_validator(mode="after")
     def require_authentication_for_production(self) -> "Settings":
+        if self.auth_mode == "individual" and self.api_auth_token:
+            raise ValueError(
+                "API_AUTH_TOKEN must not be set when AUTH_MODE=individual"
+            )
         if (
             self.app_env.lower() == "production"
             and self.auth_mode == "static"
             and not self.api_auth_token
         ):
             raise ValueError("API_AUTH_TOKEN is required when APP_ENV=production")
-        if self.auth_mode == "individual" and self.api_auth_token:
+        if (
+            self.app_env.lower() == "production"
+            and self.auth_mode == "static"
+            and self.api_auth_token
+            and len(self.api_auth_token.get_secret_value()) < 32
+        ):
+            raise ValueError("API_AUTH_TOKEN must be at least 32 characters in production")
+        if bool(self.tls_cert_file) != bool(self.tls_key_file):
+            raise ValueError("TLS_CERT_FILE and TLS_KEY_FILE must be configured together")
+        if self.app_env.lower() == "production" and not self.tls_cert_file:
+            raise ValueError("TLS_CERT_FILE and TLS_KEY_FILE are required in production")
+        if (
+            self.app_env.lower() == "production"
+            and self.tls_cert_file
+            and self.tls_key_file
+            and (
+                not self.tls_cert_file.is_file()
+                or not self.tls_key_file.is_file()
+            )
+        ):
+            raise ValueError("TLS certificate and key files must exist in production")
+        if (
+            self.app_env.lower() == "production"
+            and self.auth_mode == "individual"
+            and not self.field_encryption_key_file.is_file()
+        ):
             raise ValueError(
-                "API_AUTH_TOKEN must not be set when AUTH_MODE=individual"
+                "FIELD_ENCRYPTION_KEY_FILE must point to a keyring in production"
             )
         if self.api_auth_token and not self.api_auth_token.get_secret_value().strip():
             raise ValueError("API_AUTH_TOKEN must not be empty")
-        if self.prometheus_token and not self.prometheus_token.get_secret_value().strip():
-            raise ValueError("PROMETHEUS_TOKEN must not be empty")
         if not 1 <= self.auth_token_ttl_days <= 365:
             raise ValueError("AUTH_TOKEN_TTL_DAYS must be between 1 and 365")
         if self.rate_limit_per_minute < 1:

@@ -65,3 +65,47 @@ def test_validate_common_grid_requires_10m_resolution(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="must be 10 m"):
         validate_common_grid({"B11": path})
+
+
+def test_harmonize_scene_records_the_actual_reference_scene(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import app.processing.harmonization as harmonization
+
+    reference = tmp_path / "reference.tif"
+    _write_raster(reference)
+    writes: list[dict[str, str]] = []
+
+    def fake_write_aligned_raster(
+        source_path,
+        destination,
+        reference_grid,
+        *,
+        resampling,
+        dtype,
+        nodata,
+        tags,
+    ) -> None:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.touch()
+        writes.append(tags)
+
+    monkeypatch.setattr(harmonization, "_write_aligned_raster", fake_write_aligned_raster)
+    monkeypatch.setattr(
+        harmonization,
+        "_as_cog",
+        lambda source, destination: {"path": destination.as_posix(), "sha256": "test"},
+    )
+
+    result = harmonization.harmonize_scene(
+        scene_id="target-scene",
+        reference_scene_id="reference-scene",
+        band_paths={},
+        quality_path=tmp_path / "quality.tif",
+        reference_path=reference,
+        destination_dir=tmp_path / "out",
+    )
+
+    assert result["grid"]["reference_scene"] == "reference-scene"
+    assert writes[-1]["COMMON_GRID_REFERENCE"] == "reference-scene"

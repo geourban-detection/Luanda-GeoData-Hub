@@ -312,6 +312,10 @@ Se já tens o projecto, entra na pasta em que está o `docker-compose.yml`.
 
 ```bash
 cp .env.example .env
+mkdir -p secrets
+chmod 700 secrets
+export APP_UID="$(id -u)"
+export APP_GID="$(id -g)"
 docker compose up --build -d
 docker compose ps
 curl -fsS http://localhost:8000/health
@@ -359,11 +363,11 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | `APP_ENV` | Modo da aplicação; `production` exige autenticação | Opcional | `development` |
 | `APP_PORT` | Porta local publicada pelo Docker Compose; o container escuta em `8000` | Opcional | `8000` |
 | `APP_BIND_ADDRESS` | Endereço local publicado pelo Compose | Opcional; manter local no desenvolvimento | `127.0.0.1` |
+| `APP_UID`, `APP_GID` | Identidade não-root do API/worker no Compose | Opcional; alinhar com permissões dos volumes | UID/GID do serviço |
 | `API_AUTH_TOKEN` | Bearer token estático | Obrigatório em produção com `AUTH_MODE=static` | segredo gerado fora do Git |
 | `AUTH_MODE` | Autenticação `static` ou `individual` | Opcional; `static` por defeito | `individual` |
 | `AUTH_TOKEN_TTL_DAYS` | Validade dos tokens individuais | Opcional | `30` |
 | `AUTH_LOGIN_LIMIT_PER_MINUTE` | Limite local de tentativas de login por IP | Opcional | `10` |
-| `PROMETHEUS_TOKEN` | Bearer token dedicado para `/metrics` | Opcional | segredo gerado fora do Git |
 | `CORS_ORIGINS` | Origens web permitidas, separadas por vírgula | Opcional | `https://app.exemplo.ao` |
 | `DATA_DIR` | Diretório raiz dos dados | Opcional | `./data` |
 | `RAW_DATA_DIR` | Dados não processados | Opcional | `./data/raw` |
@@ -385,7 +389,6 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | `REDIS_URL` | URL Redis para RQ | Necessária com `JOB_QUEUE_BACKEND=rq` | `redis://localhost:6379/0` |
 | `RQ_QUEUE_NAME` | Nome da fila RQ | Opcional | `geodata` |
 | `RQ_JOB_TIMEOUT_SECONDS` | Timeout máximo por job RQ | Opcional | `3600` |
-| `GRAFANA_ADMIN_PASSWORD` | Password inicial do Grafana no perfil observability | Recomendada | segredo gerado fora do Git |
 
 Para instalar o driver PostgreSQL localmente:
 
@@ -405,19 +408,25 @@ integração completa do Compose permanece trabalho futuro.
 
 - `api`: construída pelo `Dockerfile`, disponível em `127.0.0.1:8000` por omissão;
 - `worker`: processa downloads, composições e análises;
-- `redis`: serviço interno para a fila RQ opcional, sem porta publicada;
+- `redis`: serviço interno opcional, no perfil `rq`, sem porta publicada;
 - `postgis`: serviço opcional, iniciado com o perfil `postgis`;
-- `prometheus` e `grafana`: serviços de observabilidade no perfil `observability`;
 - volume `postgis_data`: dados persistentes do PostgreSQL opcional;
-- volumes Redis, Prometheus e Grafana persistentes, além do bind mount `./data:/app/data`.
+- volume Redis persistente e bind mounts de `./data` e `./secrets`.
+
+API e worker executam como utilizador não-root, sem montar o código do host,
+com filesystem raiz read-only, `/tmp` temporário limitado e sem capabilities
+Linux. Em Linux, define `APP_UID`/`APP_GID` para a identidade autorizada a
+escrever em `data/` e ler `secrets/`; o Compose não altera permissões por ti.
+Reconstrói a imagem para aplicar alterações ao código.
 
 O worker usa a fila persistida na base por omissão. Para distribuir tarefas
 através de RQ, configure `JOB_QUEUE_BACKEND=rq` e `REDIS_URL` para um Redis
 acessível pela API e pelos workers. A aplicação grava primeiro o job no
 catálogo SQL; Redis transporta o trabalho, enquanto o catálogo continua a ser
 a fonte do estado. O worker reconcilia jobs pendentes, aplica retries e renova
-leases durante tarefas longas. Este Compose ainda não provisiona Redis nem
-ativa RQ automaticamente.
+leases durante tarefas longas. Inicia o serviço Redis explicitamente com
+`docker compose --profile rq up -d redis api worker`; a configuração predefinida
+não inicia nem depende do Redis.
 
 Altera `APP_PORT` no `.env` para publicar a API noutra porta local. As portas
 ficam limitadas à própria máquina. Não altere o bind para `0.0.0.0`
@@ -431,16 +440,8 @@ Jobs interrompidos são recuperados após expirar o lease.
 
 ### Observabilidade local
 
-`/metrics` publica métricas HTTP Prometheus com rótulos limitados a método,
-template da rota e código HTTP. Pode ser protegido com `PROMETHEUS_TOKEN`.
-Prometheus e Grafana são opcionais:
-
-```bash
-docker compose --profile observability up -d
-```
-
-Define `PROMETHEUS_TOKEN` e um `GRAFANA_ADMIN_PASSWORD` forte no `.env` antes
-de ativar o perfil. As interfaces ficam publicadas apenas em `127.0.0.1`.
+A aplicação usa logs no terminal e endpoints `/health/live` e
+`/health/ready`. Não inclui Prometheus nem Grafana.
 
 ### Comandos
 
@@ -538,8 +539,8 @@ Use `--help` nos scripts com argparse para consultar opções.
 
 SQLite inicializa as suas tabelas na primeira utilização. PostgreSQL requer a
 aplicação explícita das revisões Alembic. O migrador SQLite→PostgreSQL valida
-a integridade e referências do catálogo, exige destino sem tabelas da
-aplicação, cria um backup e compara contagens e SHA-256 do catálogo e contas.
+a integridade e referências do catálogo, exige destino vazio, cria um backup
+cifrado (requer keyring) e compara contagens e SHA-256 do catálogo e contas.
 Consulte
 [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md); não use `--execute` sem rever o
 relatório `--dry-run` e confirmar o backup.
@@ -615,6 +616,9 @@ O projeto oferece scripts de download/importação e endpoints de consulta/downl
 - não publique URLs assinadas ou credenciais no catálogo ou nos rasters;
 - valide parâmetros de data, bbox, nuvens e IDs;
 - downloads de ativos remotos aceitam apenas HTTPS público, resolvem e fixam o IP validado, e revalidam cada redirect;
+- produção exige TLS configurado, token estático com pelo menos 32 caracteres ou autenticação individual com keyring;
+- assets servidos pela API têm de estar dentro das raízes de dados aprovadas; caminhos externos e symlinks escapados são recusados;
+- downloads de assets e tiles têm limites locais adicionais; em várias réplicas, aplicar limites partilhados no gateway;
 - mantenha Redis apenas na rede interna: RQ usa payloads serializados e não deve aceitar jobs de clientes não confiáveis;
 - mantenha `data/` separado do código-fonte e faça cópias de segurança;
 - execute serviços apenas na rede necessária;
@@ -625,7 +629,11 @@ O projeto oferece scripts de download/importação e endpoints de consulta/downl
 Em `APP_ENV=production`, `AUTH_MODE=static` exige `API_AUTH_TOKEN`; `AUTH_MODE=individual` usa contas provisionadas localmente, passwords Argon2id e tokens opacos revogáveis armazenados apenas como hashes. Não há auto-registo público. Os papéis são `admin`, `operator` e `viewer`: viewers não escrevem nem executam pesquisas que persistem dados; operadores acedem às operações da API; administradores têm acesso total. Crie a primeira conta por CLI:
 
 ```bash
-python scripts/manage_users.py create-user --username admin --role admin
+python scripts/manage_users.py create-user \
+  --username admin \
+  --name "Hub Administrator" \
+  --email admin@example.test \
+  --role admin
 ```
 
 O CLI solicita a password sem a incluir nos argumentos do processo. `disable-user`,
@@ -697,9 +705,13 @@ docker compose ps
 Para reconstrução limpa:
 
 ```powershell
-docker compose down -v
+docker compose down
 docker compose up --build
 ```
+
+`docker compose down -v` apaga volumes nomeados, incluindo o volume de dados
+PostGIS e o volume Redis; não é um procedimento normal de recuperação e não
+deve ser executado em produção.
 
 ### Ficheiros raster não encontrados
 
@@ -708,11 +720,14 @@ Execute primeiro a aquisição ou o script correspondente. O endpoint de tile de
 ### Permissões no Linux
 
 ```bash
-sudo chown -R "$USER":"$USER" ./data
-chmod -R u+rwX ./data
+export APP_UID="$(id -u)"
+export APP_GID="$(id -g)"
+docker compose config --quiet
 ```
 
-Evite executar a aplicação como root.
+Confirma previamente que a identidade escolhida pode escrever nos volumes de
+dados e ler apenas os secrets necessários. Evita executar a aplicação como root
+ou alterar recursivamente ownership de dados existentes sem um plano aprovado.
 
 ### Caminhos no Windows
 

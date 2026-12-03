@@ -44,3 +44,15 @@ def test_multitemporal_composite_fills_cloudy_pixels(tmp_path: Path) -> None:
         data = composite.read()
     assert data.shape == (3, 4, 4)
     assert int(data[:, 0, 0].max()) == 80
+
+
+def test_calibrated_composite_preserves_nodata_as_nan(tmp_path: Path) -> None:
+    scene = write_scene(tmp_path, "cloudy", 200, cloudy=True)
+    scene["calibrations"] = {band: (0.0001, 0.0) for band in ("B02", "B03", "B04")}
+
+    result = make_multitemporal_rgb([scene], tmp_path / "calibrated.tif")
+
+    with rasterio.open(result["path"]) as composite:
+        data = composite.read()
+        assert np.isnan(composite.nodata)
+    assert np.isnan(data).all()

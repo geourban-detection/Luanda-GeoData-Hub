@@ -1,5 +1,7 @@
+import logging
+from uuid import UUID
+
 from fastapi.testclient import TestClient
-from pydantic import SecretStr
 
 from app.main import app
 
@@ -19,25 +21,13 @@ def test_liveness_endpoint() -> None:
     assert response.json() == {"status": "alive"}
 
 
-def test_metrics_endpoint_exposes_request_metrics() -> None:
-    client.get("/health/live")
-    response = client.get("/metrics")
+def test_request_id_is_returned_and_logged(caplog) -> None:
+    with caplog.at_level(logging.INFO, logger="geodata.api"):
+        response = client.get("/health/live")
 
-    assert response.status_code == 200
-    assert b"geodata_http_requests_total" in response.content
-
-
-def test_metrics_endpoint_can_use_a_dedicated_bearer_token(monkeypatch) -> None:
-    from app.main import settings
-
-    monkeypatch.setattr(settings, "prometheus_token", SecretStr("metrics-secret"))
-
-    assert client.get("/metrics").status_code == 401
-    response = client.get(
-        "/metrics",
-        headers={"Authorization": "Bearer metrics-secret"},
-    )
-    assert response.status_code == 200
+    request_id = response.headers["X-Request-ID"]
+    UUID(request_id)
+    assert f"request_id={request_id}" in caplog.text
 
 
 def test_readiness_reports_missing_catalog(tmp_path, monkeypatch) -> None:

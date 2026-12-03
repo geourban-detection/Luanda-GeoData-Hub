@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 
 from app.catalog.repository import CatalogRepository
+from app.security.backups import decrypt_backup
+from app.security.crypto import KeyRing
 from scripts.migrate_sqlite_to_postgres import (
     _assert_empty_destination,
+    _run_alembic,
     backup_sqlite,
     inspect_sqlite,
 )
@@ -52,6 +56,7 @@ def test_migration_inspection_detects_valid_fictional_catalog(tmp_path: Path) ->
         "analyses": 1,
         "auth_users": 0,
         "auth_tokens": 0,
+        "auth_audit_events": 0,
     }
     assert report["orphan_acquisitions"] == []
     assert report["orphan_composite_scenes"] == []
@@ -72,12 +77,16 @@ def test_backup_preserves_original_and_all_fictional_rows(tmp_path: Path) -> Non
     catalog_path = tmp_path / "source.sqlite3"
     _sample_catalog(catalog_path)
     original_bytes = catalog_path.read_bytes()
+    keyring = KeyRing.generate()
 
-    backup_path = backup_sqlite(catalog_path, tmp_path / "backups")
+    backup_path = backup_sqlite(catalog_path, tmp_path / "backups", keyring)
 
     assert backup_path.is_file()
+    assert not backup_path.read_bytes().startswith(b"SQLite format 3")
     assert catalog_path.read_bytes() == original_bytes
-    backup = inspect_sqlite(backup_path)
+    restored_path = tmp_path / "restored.sqlite3"
+    decrypt_backup(backup_path, restored_path, keyring)
+    backup = inspect_sqlite(restored_path)
     assert backup["counts"] == {
         "scenes": 2,
         "acquisitions": 1,
@@ -85,6 +94,7 @@ def test_backup_preserves_original_and_all_fictional_rows(tmp_path: Path) -> Non
         "analyses": 1,
         "auth_users": 0,
         "auth_tokens": 0,
+        "auth_audit_events": 0,
     }
 
 
@@ -121,3 +131,25 @@ def test_migration_refuses_even_an_empty_existing_catalog_schema() -> None:
         assert "already has catalog schema" in str(exc)
         return
     raise AssertionError("An existing empty catalog schema must be refused")
+
+
+def test_alembic_uses_explicit_target_over_environment(monkeypatch) -> None:
+    target = "postgresql+psycopg://target.example.test/geodata"
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://other/geodata")
+    observed: dict[str, str] = {}
+
+    def fake_upgrade(config, revision: str) -> None:
+        observed["environment"] = os.environ["DATABASE_URL"]
+        observed["config"] = config.get_main_option("sqlalchemy.url")
+        observed["revision"] = revision
+
+    monkeypatch.setattr("alembic.command.upgrade", fake_upgrade)
+
+    _run_alembic(target)
+
+    assert observed == {
+        "environment": target,
+        "config": target,
+        "revision": "head",
+    }
+    assert os.environ["DATABASE_URL"] == "postgresql+psycopg://other/geodata"

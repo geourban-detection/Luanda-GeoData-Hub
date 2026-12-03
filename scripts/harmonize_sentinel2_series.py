@@ -63,6 +63,7 @@ def main() -> None:
         destination = ROOT / "data/processed/sentinel2/harmonized" / item_id
         result = harmonize_scene(
             scene_id=scene["scene_id"],
+            reference_scene_id=reference_id,
             band_paths=band_paths,
             quality_path=quality_path,
             reference_path=reference_path,

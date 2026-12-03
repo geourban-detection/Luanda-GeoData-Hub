@@ -29,6 +29,8 @@ anteriores não substituem verificações actuais.
 
 ## Operação e qualidade de dados
 
+- [Relatório detalhado da branch `improve/api-contract-alignment-and-audit`](./operations/BRANCH_IMPLEMENTATION_IMPROVE_API_CONTRACT_ALIGNMENT.md)
+- [Auditoria arquitectural, funcional e técnica final](./operations/FINAL_ARCHITECTURAL_AUDIT.md)
 - [Auditoria de alinhamento da API](./operations/API_CONTRACT_AUDIT.md)
 - [Relatório de aquisição](./operations/acquisition_report.md)
 - [Cobertura de testes](./operations/coverage.md)

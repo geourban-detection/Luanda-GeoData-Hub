@@ -47,7 +47,8 @@ def make_multitemporal_rgb(
                 )
     output_dtype = "float32" if calibrated else dtype
     nodata = np.nan if calibrated else 0
-    output = np.zeros((3, height, width), dtype=output_dtype)
+    fill_value = np.nan if calibrated else 0
+    output = np.full((3, height, width), fill_value, dtype=output_dtype)
     provenance = np.zeros((height, width), dtype="uint16")
     valid = np.zeros((height, width), dtype=bool)
     for index, record in enumerate(records, start=1):

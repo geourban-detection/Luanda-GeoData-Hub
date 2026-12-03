@@ -3,11 +3,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
+from uuid import uuid4
 
 from sqlalchemy import create_engine, func, inspect, select
 from sqlalchemy.orm import Session
@@ -15,7 +18,7 @@ from sqlalchemy.orm import Session
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.auth.repository import AuthToken, AuthUser  # noqa: E402
+from app.auth.repository import AuthAuditEvent, AuthToken, AuthUser  # noqa: E402
 from app.catalog.postgres_models import (  # noqa: E402
     AcquisitionRow,
     AnalysisRow,
@@ -23,9 +26,12 @@ from app.catalog.postgres_models import (  # noqa: E402
     CompositeSceneRow,
     SceneRow,
 )
+from app.security.backups import decrypt_backup, encrypt_backup  # noqa: E402
+from app.security.crypto import KeyRing  # noqa: E402
 
 TABLES = ("scenes", "acquisitions", "composites", "analyses")
-AUTH_TABLES = ("auth_users", "auth_tokens")
+AUTH_CORE_TABLES = ("auth_users", "auth_tokens")
+AUTH_TABLES = (*AUTH_CORE_TABLES, "auth_audit_events")
 MIGRATION_TABLES = (*TABLES, *AUTH_TABLES)
 CATALOG_TABLES = {*MIGRATION_TABLES, "composite_scenes"}
 
@@ -41,6 +47,10 @@ def read_rows(path: Path, table: str) -> list[dict[str, Any]]:
         if table == "auth_users":
             record["is_active"] = bool(record["is_active"])
             record["role"] = record.get("role", "viewer")
+            record.setdefault("name_ciphertext", None)
+            record.setdefault("email_ciphertext", None)
+            record.setdefault("email_lookup_hash", None)
+            record.setdefault("updated_at", record["created_at"])
         if "payload_json" in record:
             record["payload"] = json.loads(record.pop("payload_json"))
             if not isinstance(record["payload"], dict):
@@ -64,11 +74,11 @@ def inspect_sqlite(path: Path) -> dict[str, Any]:
     missing = sorted(set(TABLES) - tables)
     if missing:
         raise ValueError(f"SQLite catalog is missing required tables: {missing}")
-    found_auth_tables = set(AUTH_TABLES).intersection(tables)
-    if found_auth_tables and found_auth_tables != set(AUTH_TABLES):
+    found_auth_core = set(AUTH_CORE_TABLES).intersection(tables)
+    if found_auth_core and found_auth_core != set(AUTH_CORE_TABLES):
         raise ValueError(
             "SQLite catalog has an incomplete authentication schema: "
-            f"{sorted(found_auth_tables)}"
+            f"{sorted(found_auth_core)}"
         )
 
     rows = {
@@ -97,6 +107,11 @@ def inspect_sqlite(path: Path) -> dict[str, Any]:
         for row in rows["auth_tokens"]
         if row["user_id"] not in auth_user_ids
     ]
+    orphan_auth_audit_events = [
+        row["id"]
+        for row in rows["auth_audit_events"]
+        if row["target_user_id"] not in auth_user_ids
+    ]
     return {
         "integrity_check": integrity,
         "counts": {table: len(rows[table]) for table in MIGRATION_TABLES},
@@ -104,21 +119,34 @@ def inspect_sqlite(path: Path) -> dict[str, Any]:
         "orphan_composite_scenes": orphan_composite_scenes,
         "orphan_analyses": orphan_analyses,
         "orphan_auth_tokens": orphan_auth_tokens,
+        "orphan_auth_audit_events": orphan_auth_audit_events,
         "rows": rows,
     }
 
 
-def backup_sqlite(path: Path, backup_dir: Path) -> Path:
-    backup_dir.mkdir(parents=True, exist_ok=True)
+def backup_sqlite(path: Path, backup_dir: Path, keyring: KeyRing) -> Path:
+    backup_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if os.name == "posix":
+        backup_dir.chmod(0o700)
     timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    destination = backup_dir / f"{path.name}.{timestamp}.backup"
-    with sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True) as source:
-        with sqlite3.connect(destination) as target:
-            source.backup(target)
+    destination = backup_dir / f"{path.name}.{timestamp}.{uuid4().hex[:8]}.lghbak"
+    with TemporaryDirectory(prefix=".sqlite-snapshot-", dir=backup_dir) as temporary_dir:
+        snapshot = Path(temporary_dir) / path.name
+        descriptor = os.open(snapshot, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(descriptor)
+        with sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True) as source:
+            with sqlite3.connect(snapshot) as target:
+                source.backup(target)
+        encrypt_backup(snapshot, destination, keyring)
     return destination
 
 
 def inspect_destination(database_url: str) -> dict[str, Any]:
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+
+    alembic_config = Config(str(ROOT / "alembic.ini"))
+    current_head = ScriptDirectory.from_config(alembic_config).get_current_head()
     engine = create_engine(database_url, pool_pre_ping=True)
     try:
         inspector = inspect(engine)
@@ -131,6 +159,8 @@ def inspect_destination(database_url: str) -> dict[str, Any]:
             ("analyses", AnalysisRow),
             ("auth_users", AuthUser),
             ("auth_tokens", AuthToken),
+            ("auth_audit_events", AuthAuditEvent),
+            ("composite_scenes", CompositeSceneRow),
         ):
             if table in existing_tables:
                 with engine.connect() as connection:
@@ -141,18 +171,30 @@ def inspect_destination(database_url: str) -> dict[str, Any]:
                     )
             else:
                 counts[table] = 0
-        return {"tables": sorted(existing_tables), "counts": counts}
+        revision = None
+        if "alembic_version" in existing_tables:
+            with engine.connect() as connection:
+                revision = connection.exec_driver_sql(
+                    "SELECT version_num FROM alembic_version"
+                ).scalar_one_or_none()
+        resumable = (
+            CATALOG_TABLES.issubset(existing_tables)
+            and current_head is not None
+            and revision == current_head
+            and not any(counts.values())
+        )
+        return {
+            "tables": sorted(existing_tables),
+            "counts": counts,
+            "alembic_revision": revision,
+            "expected_alembic_head": current_head,
+            "resumable_empty_schema": resumable,
+        }
     finally:
         engine.dispose()
 
 
 def _assert_empty_destination(destination: dict[str, Any]) -> None:
-    existing_catalog_tables = CATALOG_TABLES.intersection(destination["tables"])
-    if existing_catalog_tables:
-        raise ValueError(
-            "Destination already has catalog schema; refusing to migrate into it: "
-            f"{sorted(existing_catalog_tables)}"
-        )
     populated = {
         table: count
         for table, count in destination["counts"].items()
@@ -163,6 +205,13 @@ def _assert_empty_destination(destination: dict[str, Any]) -> None:
             "Destination catalog must be empty; refusing to overwrite data: "
             f"{populated}"
         )
+    existing_catalog_tables = CATALOG_TABLES.intersection(destination["tables"])
+    if existing_catalog_tables and not destination.get("resumable_empty_schema"):
+        raise ValueError(
+            "Destination already has catalog schema that is not a complete empty "
+            "Alembic head; refusing to migrate into it: "
+            f"{sorted(existing_catalog_tables)}"
+        )
 
 
 def _run_alembic(database_url: str) -> None:
@@ -171,7 +220,15 @@ def _run_alembic(database_url: str) -> None:
 
     config = Config(str(ROOT / "alembic.ini"))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.upgrade(config, "head")
+    previous_url = os.environ.get("DATABASE_URL")
+    os.environ["DATABASE_URL"] = database_url
+    try:
+        command.upgrade(config, "head")
+    finally:
+        if previous_url is None:
+            os.environ.pop("DATABASE_URL", None)
+        else:
+            os.environ["DATABASE_URL"] = previous_url
 
 
 def _insert_rows(
@@ -259,6 +316,10 @@ def _insert_rows(
                         is_active=row["is_active"],
                         role=row["role"],
                         created_at=row["created_at"],
+                        name_ciphertext=row.get("name_ciphertext"),
+                        email_ciphertext=row.get("email_ciphertext"),
+                        email_lookup_hash=row.get("email_lookup_hash"),
+                        updated_at=row.get("updated_at") or row["created_at"],
                     )
                 )
             session.flush()
@@ -270,6 +331,17 @@ def _insert_rows(
                         created_at=row["created_at"],
                         expires_at=row["expires_at"],
                         revoked_at=row["revoked_at"],
+                    )
+                )
+            for row in rows["auth_audit_events"]:
+                session.add(
+                    AuthAuditEvent(
+                        id=row["id"],
+                        actor=row["actor"],
+                        action=row["action"],
+                        target_user_id=row["target_user_id"],
+                        details_json=row["details_json"],
+                        created_at=row["created_at"],
                     )
                 )
         with Session(engine) as session:
@@ -320,6 +392,10 @@ def _insert_rows(
                         "is_active": row.is_active,
                         "role": row.role,
                         "created_at": row.created_at,
+                        "name_ciphertext": row.name_ciphertext,
+                        "email_ciphertext": row.email_ciphertext,
+                        "email_lookup_hash": row.email_lookup_hash,
+                        "updated_at": row.updated_at,
                     }
                     for row in session.scalars(select(AuthUser)).all()
                 ],
@@ -333,6 +409,17 @@ def _insert_rows(
                     }
                     for row in session.scalars(select(AuthToken)).all()
                 ],
+                "auth_audit_events": [
+                    {
+                        "id": row.id,
+                        "actor": row.actor,
+                        "action": row.action,
+                        "target_user_id": row.target_user_id,
+                        "details_json": row.details_json,
+                        "created_at": row.created_at,
+                    }
+                    for row in session.scalars(select(AuthAuditEvent)).all()
+                ],
             }
             counts = {
                 "scenes": session.scalar(select(func.count()).select_from(SceneRow)),
@@ -345,6 +432,9 @@ def _insert_rows(
                 "analyses": session.scalar(select(func.count()).select_from(AnalysisRow)),
                 "auth_users": session.scalar(select(func.count()).select_from(AuthUser)),
                 "auth_tokens": session.scalar(select(func.count()).select_from(AuthToken)),
+                "auth_audit_events": session.scalar(
+                    select(func.count()).select_from(AuthAuditEvent)
+                ),
             }
             counts["composite_scenes"] = session.scalar(
                 select(func.count()).select_from(CompositeSceneRow)
@@ -380,6 +470,10 @@ def _payload_digest(rows: dict[str, list[dict[str, Any]]]) -> str:
                     "is_active": row["is_active"],
                     "role": row["role"],
                     "created_at": row["created_at"],
+                    "name_ciphertext": row.get("name_ciphertext"),
+                    "email_ciphertext": row.get("email_ciphertext"),
+                    "email_lookup_hash": row.get("email_lookup_hash"),
+                    "updated_at": row.get("updated_at") or row["created_at"],
                 }
             elif table == "auth_tokens":
                 record = {
@@ -388,6 +482,15 @@ def _payload_digest(rows: dict[str, list[dict[str, Any]]]) -> str:
                     "created_at": row["created_at"],
                     "expires_at": row["expires_at"],
                     "revoked_at": row["revoked_at"],
+                }
+            elif table == "auth_audit_events":
+                record = {
+                    "id": row["id"],
+                    "actor": row["actor"],
+                    "action": row["action"],
+                    "target_user_id": row["target_user_id"],
+                    "details_json": row["details_json"],
+                    "created_at": row["created_at"],
                 }
             else:
                 record = {
@@ -410,7 +513,12 @@ def _payload_digest(rows: dict[str, list[dict[str, Any]]]) -> str:
     return digest.hexdigest()
 
 
-def migrate(sqlite_path: Path, database_url: str, backup_dir: Path) -> dict[str, Any]:
+def migrate(
+    sqlite_path: Path,
+    database_url: str,
+    backup_dir: Path,
+    keyring: KeyRing,
+) -> dict[str, Any]:
     source = inspect_sqlite(sqlite_path)
     if source["integrity_check"] != "ok":
         raise ValueError(f"SQLite integrity check failed: {source['integrity_check']}")
@@ -424,10 +532,15 @@ def migrate(sqlite_path: Path, database_url: str, backup_dir: Path) -> dict[str,
     destination = inspect_destination(database_url)
     _assert_empty_destination(destination)
 
-    backup = backup_sqlite(sqlite_path, backup_dir)
-    backup_source = inspect_sqlite(backup)
-    _run_alembic(database_url)
-    migrated = _insert_rows(database_url, backup_source["rows"])
+    backup = backup_sqlite(sqlite_path, backup_dir, keyring)
+    with TemporaryDirectory(prefix=".sqlite-restore-", dir=backup_dir) as temporary_dir:
+        snapshot = Path(temporary_dir) / sqlite_path.name
+        decrypt_backup(backup, snapshot, keyring)
+        backup_source = inspect_sqlite(snapshot)
+        if _payload_digest(source["rows"]) != _payload_digest(backup_source["rows"]):
+            raise RuntimeError("Encrypted migration backup does not match the source")
+        _run_alembic(database_url)
+        migrated = _insert_rows(database_url, backup_source["rows"])
     expected_counts = backup_source["counts"]
     if migrated["counts"] != expected_counts:
         raise RuntimeError(
@@ -467,6 +580,11 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--report-path", type=Path)
+    parser.add_argument(
+        "--keyring-file",
+        type=Path,
+        default=Path("./secrets/field-encryption-keyring.json"),
+    )
     args = parser.parse_args()
 
     if args.dry_run == args.execute:
@@ -481,24 +599,37 @@ def main() -> None:
         "orphan_composite_scenes": source["orphan_composite_scenes"],
         "orphan_analyses": source["orphan_analyses"],
         "orphan_auth_tokens": source["orphan_auth_tokens"],
+        "orphan_auth_audit_events": source["orphan_auth_audit_events"],
         "safe_to_migrate": (
             source["integrity_check"] == "ok"
             and not source["orphan_acquisitions"]
             and not source["orphan_composite_scenes"]
             and not source["orphan_analyses"]
             and not source["orphan_auth_tokens"]
+            and not source["orphan_auth_audit_events"]
         ),
     }
     if args.database_url:
         destination = inspect_destination(args.database_url)
         report["destination"] = destination
-        report["safe_to_migrate"] = report["safe_to_migrate"] and not any(
-            destination["counts"].values()
-        ) and not CATALOG_TABLES.intersection(destination["tables"])
+        destination_is_empty = not any(destination["counts"].values()) and (
+            not CATALOG_TABLES.intersection(destination["tables"])
+            or destination["resumable_empty_schema"]
+        )
+        report["safe_to_migrate"] = report["safe_to_migrate"] and destination_is_empty
     if args.execute:
         if not args.database_url:
             parser.error("--database-url is required with --execute")
-        report.update(migrate(args.sqlite_path, args.database_url, args.backup_dir))
+        from app.security.crypto import load_keyring
+
+        report.update(
+            migrate(
+                args.sqlite_path,
+                args.database_url,
+                args.backup_dir,
+                load_keyring(args.keyring_file),
+            )
+        )
         if args.report_path:
             args.report_path.parent.mkdir(parents=True, exist_ok=True)
             args.report_path.write_text(

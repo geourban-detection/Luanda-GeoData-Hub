@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 
 from app.api.routes.catalog import _parse_bbox, repository
+from app.core.config import get_settings
 from app.providers.earth_search import search_sentinel2
 
 router = APIRouter(prefix="/api/v1/catalog", tags=["distribution"])
@@ -19,25 +20,78 @@ ROOT = Path(__file__).resolve().parents[3]
 logger = logging.getLogger(__name__)
 
 
+def _is_relative_to(path: Path, root: Path) -> bool:
+    try:
+        path.relative_to(root)
+    except ValueError:
+        return False
+    return True
+
+
+def _approved_product_path(value: str) -> Path | None:
+    candidate = Path(value)
+    if not candidate.is_absolute():
+        candidate = ROOT / candidate
+    elif not candidate.exists():
+        parts = candidate.parts
+        data_index = next(
+            (index for index, part in enumerate(parts) if part == "data"),
+            None,
+        )
+        if data_index is not None:
+            candidate = ROOT.joinpath(*parts[data_index:])
+
+    resolved = candidate.resolve()
+    settings = get_settings()
+    allowed_roots = {
+        ROOT / "data",
+        settings.data_dir,
+        settings.raw_data_dir,
+        settings.processed_data_dir,
+        settings.composites_data_dir,
+        settings.derived_data_dir,
+    }
+    excluded_roots = {
+        ROOT / "data" / "catalog",
+        ROOT / "data" / "cache",
+        ROOT / "data" / "temporary",
+        settings.data_dir / "catalog",
+        settings.data_dir / "cache",
+        settings.data_dir / "temporary",
+        settings.catalog_data_dir,
+        settings.cache_data_dir,
+        settings.temporary_data_dir,
+    }
+    is_allowed = any(
+        _is_relative_to(resolved, root.resolve())
+        for root in allowed_roots
+    ) and not any(
+        _is_relative_to(resolved, root.resolve())
+        for root in excluded_roots
+    )
+    if not is_allowed:
+        if candidate.exists() or candidate.is_symlink():
+            raise HTTPException(
+                status_code=500,
+                detail="Catalog contains an asset outside approved data directories",
+            )
+        return None
+    if not resolved.is_file():
+        return None
+    return resolved
+
+
 def _existing_products(scene: dict[str, Any]) -> dict[str, dict[str, Path]]:
     products: dict[str, dict[str, Path]] = {}
     for category, entries in (scene.get("products") or {}).items():
         for name, value in (entries or {}).items():
-            path = Path(value)
-            if not path.is_file():
-                if path.is_absolute():
-                    # Older local registrations used host-specific absolute
-                    # paths. Recover the repository-relative data path in Docker.
-                    parts = path.parts
-                    data_index = next(
-                        (index for index, part in enumerate(parts) if part == "data"),
-                        None,
-                    )
-                    if data_index is not None:
-                        path = ROOT.joinpath(*parts[data_index:])
-                else:
-                    path = ROOT / path
-            if path.is_file():
+            if not isinstance(value, str):
+                raise HTTPException(
+                    status_code=500,
+                    detail="Catalog contains an invalid asset path",
+                )
+            path = _approved_product_path(value)
+            if path is not None:
                 products.setdefault(category, {})[name] = path
     return products
 

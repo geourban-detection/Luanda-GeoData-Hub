@@ -231,6 +231,53 @@ def test_download_validates_all_assets_and_records_hashes(tmp_path: Path) -> Non
     assert set(manifest["validation"]) == set(REQUIRED_ASSETS)
 
 
+def test_ndbi_download_accepts_native_20m_b11(tmp_path: Path) -> None:
+    scene = sample_scene()
+    scene["assets"]["B11"] = "https://example.test/B11.tif"
+    payloads = {
+        "B08": raster_bytes(10),
+        "B11": raster_bytes(20),
+        "SCL": raster_bytes(20),
+    }
+    with patch(
+        "app.acquisition.downloader.SESSION.get",
+        side_effect=lambda url, **kwargs: DownloadResponse(
+            payloads[url.rsplit("/", 1)[-1].removesuffix(".tif")]
+        ),
+    ):
+        downloads, _ = download_scene_assets(
+            scene,
+            tmp_path,
+            required_assets_for_operation("ndbi"),
+        )
+
+    assert set(downloads) == {"B08", "B11", "SCL"}
+
+
+def test_ndbi_download_rejects_resampled_10m_b11(tmp_path: Path) -> None:
+    scene = sample_scene()
+    scene["assets"]["B11"] = "https://example.test/B11.tif"
+    payloads = {
+        "B08": raster_bytes(10),
+        "B11": raster_bytes(10),
+        "SCL": raster_bytes(20),
+    }
+    with patch(
+        "app.acquisition.downloader.SESSION.get",
+        side_effect=lambda url, **kwargs: DownloadResponse(
+            payloads[url.rsplit("/", 1)[-1].removesuffix(".tif")]
+        ),
+    ):
+        with pytest.raises(ValueError, match="B11: expected 20 m"):
+            download_scene_assets(
+                scene,
+                tmp_path,
+                required_assets_for_operation("ndbi"),
+            )
+
+    assert not (tmp_path / "manifest.json").exists()
+
+
 def test_download_does_not_replace_existing_files(tmp_path: Path) -> None:
     scene = sample_scene()
     existing_path = tmp_path / "S2A_TEST-B02.tif"

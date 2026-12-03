@@ -126,6 +126,7 @@ def validate_common_grid(paths: dict[str, Path]) -> dict[str, Any]:
 def harmonize_scene(
     *,
     scene_id: str,
+    reference_scene_id: str,
     band_paths: dict[str, Path],
     quality_path: Path,
     reference_path: Path,
@@ -151,7 +152,7 @@ def harmonize_scene(
             "height": reference["height"],
             "transform": list(reference["transform"]),
             "resolution_m": reference["resolution"],
-            "reference_scene": "earth-search:S2A_T33LUL_20200719T092922_L2A",
+            "reference_scene": reference_scene_id,
         },
         "resampling": {"reflectance": "bilinear", "quality_mask": "nearest"},
         "bands": {},

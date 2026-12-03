@@ -3,12 +3,12 @@ import secrets
 import time
 from collections import defaultdict, deque
 from threading import Lock
+from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from starlette.concurrency import run_in_threadpool
 
 from app.api.routes.acquisitions import router as acquisitions_router
@@ -35,17 +35,7 @@ EXPENSIVE_PATH_PREFIXES = (
     "/api/imagery/composites",
     "/api/v1/analysis/changes",
 )
-HTTP_REQUESTS = Counter(
-    "geodata_http_requests_total",
-    "Total HTTP requests handled by the API",
-    ("method", "route", "status"),
-)
-HTTP_REQUEST_DURATION = Histogram(
-    "geodata_http_request_duration_seconds",
-    "HTTP request duration in seconds",
-    ("method", "route"),
-)
-
+EXPENSIVE_GET_PATH_PREFIXES = ("/api/tiles/",)
 app = FastAPI(
     title=settings.app_name,
     description=(
@@ -135,11 +125,6 @@ app.include_router(distribution_router)
 app.include_router(satellite_router)
 
 
-@app.get("/metrics", include_in_schema=False)
-def metrics() -> Response:
-    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
-
-
 allowed_origins = [
     origin.strip()
     for origin in settings.cors_origins.split(",")
@@ -167,18 +152,28 @@ async def add_legacy_api_headers(request, call_next):
 
 @app.middleware("http")
 async def rate_limit_expensive_operations(request, call_next):
-    if not settings.rate_limit_enabled or not request.method == "POST":
+    if not settings.rate_limit_enabled:
         return await call_next(request)
-    if not any(
+    expensive_post = request.method == "POST" and any(
         request.url.path.startswith(prefix)
         for prefix in EXPENSIVE_PATH_PREFIXES
-    ):
+    )
+    expensive_asset_get = (
+        request.method == "GET"
+        and "/assets/" in request.url.path
+        and request.url.path.startswith("/api/v1/catalog/scenes/")
+    )
+    expensive_tile_get = request.method == "GET" and any(
+        request.url.path.startswith(prefix)
+        for prefix in EXPENSIVE_GET_PATH_PREFIXES
+    )
+    if not (expensive_post or expensive_asset_get or expensive_tile_get):
         return await call_next(request)
     client = request.client.host if request.client else "unknown"
     bucket = (
         "auth-login"
         if request.url.path == "/api/v1/auth/login"
-        else "expensive-operations"
+        else f"expensive-{request.method.lower()}"
     )
     limiter_key = f"{client}:{bucket}"
     now = time.monotonic()
@@ -211,28 +206,13 @@ async def structured_request_log(request, call_next):
     response = await call_next(request)
     duration_ms = round((time.monotonic() - started) * 1000, 3)
     logger.info(
-        "http_request method=%s path=%s status=%s duration_ms=%s",
+        "http_request request_id=%s method=%s path=%s status=%s duration_ms=%s",
+        request.state.request_id,
         request.method,
         request.url.path,
         response.status_code,
         duration_ms,
     )
-    return response
-
-
-@app.middleware("http")
-async def collect_http_metrics(request, call_next):
-    started = time.monotonic()
-    response = await call_next(request)
-    duration = time.monotonic() - started
-    route = request.scope.get("route")
-    route_template = getattr(route, "path", "unmatched")
-    HTTP_REQUESTS.labels(
-        request.method,
-        route_template,
-        str(response.status_code),
-    ).inc()
-    HTTP_REQUEST_DURATION.labels(request.method, route_template).observe(duration)
     return response
 
 
@@ -249,19 +229,6 @@ async def require_api_token(request, call_next):
         "/docs",
         "/redoc",
     }:
-        return await call_next(request)
-    if path == "/metrics" and settings.prometheus_token:
-        supplied = request.headers.get("Authorization", "")
-        expected = f"Bearer {settings.prometheus_token.get_secret_value()}"
-        if not secrets.compare_digest(supplied, expected):
-            return JSONResponse(
-                status_code=401,
-                content=_error_payload(
-                    "authentication_required",
-                    "Authentication required",
-                ),
-                headers={"WWW-Authenticate": "Bearer"},
-            )
         return await call_next(request)
     if settings.auth_mode == "static":
         token = settings.api_auth_token
@@ -310,3 +277,12 @@ async def require_api_token(request, call_next):
     request.state.authenticated_user = user
     request.state.bearer_token = supplied_token
     return await call_next(request)
+
+
+@app.middleware("http")
+async def attach_request_id(request: Request, call_next):
+    request_id = str(uuid4())
+    request.state.request_id = request_id
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    return response
