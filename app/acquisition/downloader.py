@@ -11,10 +11,42 @@ from uuid import uuid4
 import rasterio
 import requests
 from rasterio.windows import Window
+from urllib3.util.retry import Retry
+
+from app.acquisition.network import PinnedHTTPSAdapter, get_remote_response
 
 SESSION = requests.Session()
+SESSION.trust_env = False
 SESSION.headers.update({"User-Agent": "Luanda-GeoData-Hub/1.0"})
+SESSION.mount(
+    "https://",
+    PinnedHTTPSAdapter(
+        max_retries=Retry(
+            total=3,
+            connect=3,
+            read=3,
+            status=3,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET",),
+        )
+    ),
+)
 REQUIRED_ASSETS = ("B02", "B03", "B04", "B08", "SCL")
+OPERATION_ASSETS = {
+    "rgb": ("B02", "B03", "B04", "SCL"),
+    "ndvi": ("B04", "B08", "SCL"),
+    "ndbi": ("B08", "B11", "SCL"),
+    "composite": ("B02", "B03", "B04", "SCL"),
+    "standard": REQUIRED_ASSETS,
+}
+
+
+def required_assets_for_operation(operation: str) -> tuple[str, ...]:
+    try:
+        return OPERATION_ASSETS[operation]
+    except KeyError as exc:
+        raise ValueError(f"Unsupported acquisition operation: {operation}") from exc
 
 
 def validate_raster_asset(path: Path, asset_name: str) -> dict[str, Any]:
@@ -57,13 +89,16 @@ def validate_raster_asset(path: Path, asset_name: str) -> dict[str, Any]:
         raise ValueError(f"{asset_name}: unreadable raster: {exc}") from exc
 
 
-def validate_scene_assets(paths: dict[str, str | Path]) -> dict[str, dict[str, Any]]:
-    missing = [name for name in REQUIRED_ASSETS if name not in paths]
+def validate_scene_assets(
+    paths: dict[str, str | Path],
+    asset_names: tuple[str, ...] = REQUIRED_ASSETS,
+) -> dict[str, dict[str, Any]]:
+    missing = [name for name in asset_names if name not in paths]
     if missing:
         raise ValueError(f"Required scene assets are missing: {', '.join(missing)}")
     return {
         name: validate_raster_asset(Path(paths[name]), name)
-        for name in REQUIRED_ASSETS
+        for name in asset_names
     }
 
 
@@ -99,7 +134,12 @@ def download_scene_assets(
         )
         response = None
         try:
-            response = SESSION.get(href, timeout=(10, 300), stream=True)
+            response = get_remote_response(
+                SESSION,
+                href,
+                timeout=(10, 300),
+                stream=True,
+            )
             response.raise_for_status()
             digest = hashlib.sha256()
             byte_count = 0
@@ -131,7 +171,7 @@ def download_scene_assets(
                 response.close()
             temporary.unlink(missing_ok=True)
 
-    validations = validate_scene_assets(downloads)
+    validations = validate_scene_assets(downloads, asset_names)
     manifest = {
         "scene_id": scene["id"],
         "provider_item_id": scene["provider_item_id"],

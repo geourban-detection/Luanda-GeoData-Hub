@@ -15,38 +15,57 @@ class SCLQualityPolicy:
     dilate_shadow_pixels: int = 0
     reject_unclassified: bool = True
     reject_defective: bool = True
+    reject_snow: bool = True
     accept_water: bool = True
     accept_dark_areas: bool = True
 
 
 def scl_masks(scl: np.ndarray, policy: SCLQualityPolicy) -> dict[str, np.ndarray]:
-    valid_data = ~np.isin(scl, (0,))
-    cloud = np.isin(scl, (8, 9, 10))
+    scl = np.asarray(scl, dtype=np.uint8)
+    if np.any(scl > 11):
+        raise ValueError("SCL values must be in the 0-11 range")
+
+    no_data = np.isin(scl, (0,))
+    defective = np.isin(scl, (1,))
+    dark_area = np.isin(scl, (2,))
     cloud_shadow = np.isin(scl, (3,))
-    invalid = np.isin(scl, (0, 1))
-    if policy.reject_unclassified:
-        invalid |= np.isin(scl, (7,))
+    vegetation = np.isin(scl, (4,))
+    bare_soil = np.isin(scl, (5,))
     water = np.isin(scl, (6,))
-    uncertain = np.isin(scl, (2, 7))
+    unclassified = np.isin(scl, (7,))
+    cloud = np.isin(scl, (8, 9, 10))
+    snow = np.isin(scl, (11,))
+    valid_data = ~no_data
 
     if policy.dilate_cloud_pixels > 0:
         cloud = _dilate_binary(cloud, policy.dilate_cloud_pixels)
     if policy.dilate_shadow_pixels > 0:
         cloud_shadow = _dilate_binary(cloud_shadow, policy.dilate_shadow_pixels)
 
-    invalid |= cloud | cloud_shadow
+    invalid = no_data | cloud | cloud_shadow
+    if policy.reject_unclassified:
+        invalid |= unclassified
+    if policy.reject_defective:
+        invalid |= defective
+    if policy.reject_snow:
+        invalid |= snow
     if not policy.accept_water:
         invalid |= water
     if not policy.accept_dark_areas:
-        invalid |= np.isin(scl, (2,))
+        invalid |= dark_area
 
     quality = np.zeros(scl.shape, dtype=np.uint8)
-    quality[invalid] = 1
+    quality[no_data] = 0
+    quality[invalid & ~no_data] = 1
     quality[cloud] = 2
     quality[cloud_shadow] = 3
-    quality[water] = 4
-    quality[uncertain] = 5
-    quality[valid_data & ~invalid] = 6
+    quality[water & ~invalid] = 4
+    uncertain = unclassified | dark_area
+    quality[uncertain & ~invalid] = 5
+    quality[
+        (vegetation | bare_soil | (snow & ~invalid))
+        & ~invalid
+    ] = 6
 
     return {
         "valid_data_mask": valid_data.astype(np.uint8),
@@ -55,6 +74,11 @@ def scl_masks(scl: np.ndarray, policy: SCLQualityPolicy) -> dict[str, np.ndarray
         "invalid_pixel_mask": invalid.astype(np.uint8),
         "water_mask": water.astype(np.uint8),
         "uncertain_pixel_mask": uncertain.astype(np.uint8),
+        "snow_mask": snow.astype(np.uint8),
+        "defective_mask": defective.astype(np.uint8),
+        "dark_area_mask": dark_area.astype(np.uint8),
+        "vegetation_mask": vegetation.astype(np.uint8),
+        "bare_soil_mask": bare_soil.astype(np.uint8),
         "quality_mask": quality,
     }
 

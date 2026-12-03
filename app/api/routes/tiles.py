@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
@@ -21,9 +22,12 @@ router = APIRouter(prefix="/api/tiles", tags=["tiles"])
 settings = get_settings()
 TILE_CACHE_DIR = settings.cache_data_dir / "tiles"
 TILE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+TILE_CACHE_TTL_SECONDS = 24 * 60 * 60
+TILE_CACHE_MAX_BYTES = 2 * 1024 * 1024 * 1024
 REFLECTANCE_LOW_PERCENTILE = 2
 REFLECTANCE_HIGH_PERCENTILE = 98
 STRETCH_SAMPLE_SIZE = 512
+STRETCH_CACHE_TTL_SECONDS = 60 * 60
 VISUALIZATION_SCENE_IDS = (
     "S2A_T33LUL_20200719T092922_L2A",
     "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
@@ -34,9 +38,11 @@ _REFLECTANCE_STRETCH_LOCK = Lock()
 _REFLECTANCE_STRETCH_CACHE: (
     tuple[tuple[float, float], dict[str, tuple[float, float]]] | None
 ) = None
+_REFLECTANCE_STRETCH_CACHE_EXPIRES = 0.0
 _SCENE_STRETCH_CACHE: dict[
     str, tuple[tuple[float, float], dict[str, tuple[float, float]]]
 ] = {}
+_SCENE_STRETCH_CACHE_EXPIRES: dict[str, float] = {}
 VERIFIED_SCENE_CALIBRATIONS = {
     "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636": (
         1 / 10000,
@@ -185,11 +191,22 @@ def _compute_shared_reflectance_stretches(
 
 def _shared_reflectance_stretches(
 ) -> tuple[tuple[float, float], dict[str, tuple[float, float]]]:
-    global _REFLECTANCE_STRETCH_CACHE
-    if _REFLECTANCE_STRETCH_CACHE is None:
+    global _REFLECTANCE_STRETCH_CACHE, _REFLECTANCE_STRETCH_CACHE_EXPIRES
+    now = time.time()
+    if (
+        _REFLECTANCE_STRETCH_CACHE is None
+        or now >= _REFLECTANCE_STRETCH_CACHE_EXPIRES
+    ):
         with _REFLECTANCE_STRETCH_LOCK:
-            if _REFLECTANCE_STRETCH_CACHE is None:
+            now = time.time()
+            if (
+                _REFLECTANCE_STRETCH_CACHE is None
+                or now >= _REFLECTANCE_STRETCH_CACHE_EXPIRES
+            ):
                 _REFLECTANCE_STRETCH_CACHE = _compute_shared_reflectance_stretches()
+                _REFLECTANCE_STRETCH_CACHE_EXPIRES = (
+                    now + STRETCH_CACHE_TTL_SECONDS
+                )
     return _REFLECTANCE_STRETCH_CACHE
 
 
@@ -199,8 +216,10 @@ def _scene_reflectance_stretches(
     if scene.get("id") in VISUALIZATION_SCENE_IDS:
         return _shared_reflectance_stretches()
     scene_id = str(scene.get("id"))
+    now = time.time()
     cached = _SCENE_STRETCH_CACHE.get(scene_id)
-    if cached is not None:
+    expires = _SCENE_STRETCH_CACHE_EXPIRES.get(scene_id, 0.0)
+    if cached is not None and now < expires:
         return cached
     samples = {
         band: _sampled_reflectance_values(scene, band)
@@ -226,12 +245,43 @@ def _scene_reflectance_stretches(
     )
     result = rgb_range, band_ranges
     _SCENE_STRETCH_CACHE[scene_id] = result
+    _SCENE_STRETCH_CACHE_EXPIRES[scene_id] = now + STRETCH_CACHE_TTL_SECONDS
     return result
 
 
 def _tile_cache_path(key: str) -> Path:
     safe_key = hashlib.sha256(key.encode("utf-8")).hexdigest()
     return TILE_CACHE_DIR / f"{safe_key}.png"
+
+
+def _read_cached_tile(cache_path: Path) -> bytes | None:
+    if not cache_path.is_file():
+        return None
+    if time.time() - cache_path.stat().st_mtime > TILE_CACHE_TTL_SECONDS:
+        cache_path.unlink(missing_ok=True)
+        return None
+    return cache_path.read_bytes()
+
+
+def _cleanup_tile_cache() -> None:
+    now = time.time()
+    files = sorted(
+        (path for path in TILE_CACHE_DIR.glob("*.png") if path.is_file()),
+        key=lambda path: path.stat().st_mtime,
+    )
+    total = sum(path.stat().st_size for path in files)
+    for path in files:
+        stale = now - path.stat().st_mtime > TILE_CACHE_TTL_SECONDS
+        over_limit = total > TILE_CACHE_MAX_BYTES
+        if stale or over_limit:
+            size = path.stat().st_size
+            path.unlink(missing_ok=True)
+            total -= size
+
+
+def _write_cached_tile(cache_path: Path, content: bytes) -> None:
+    _cleanup_tile_cache()
+    cache_path.write_bytes(content)
 
 
 def _compose_rgb_tile(
@@ -301,8 +351,9 @@ def get_scene_rgb_tile(
     cache_path = _tile_cache_path(
         f"{scene_id}|rgb|v3|{contrast}|{brightness}|{gamma}|{z}|{x}|{y}"
     )
-    if cache_path.is_file():
-        return Response(content=cache_path.read_bytes(), media_type="image/png")
+    cached = _read_cached_tile(cache_path)
+    if cached is not None:
+        return Response(content=cached, media_type="image/png")
 
     try:
         from rio_tiler.errors import TileOutsideBounds
@@ -342,7 +393,7 @@ def get_scene_rgb_tile(
         rgba = np.dstack((rgb, alpha))
         output = BytesIO()
         Image.fromarray(rgba, "RGBA").save(output, format="PNG")
-        cache_path.write_bytes(output.getvalue())
+        _write_cached_tile(cache_path, output.getvalue())
         return Response(content=output.getvalue(), media_type="image/png")
     except HTTPException:
         raise
@@ -386,9 +437,10 @@ def get_scene_band_tile(
     cache_path = _tile_cache_path(
         f"{scene_id}|{band}|{cache_suffix}|{z}|{x}|{y}"
     )
-    if cache_path.is_file():
+    cached = _read_cached_tile(cache_path)
+    if cached is not None:
         return Response(
-            content=cache_path.read_bytes(),
+            content=cached,
             media_type="image/png",
         )
     try:
@@ -428,7 +480,7 @@ def get_scene_band_tile(
                 image = Image.fromarray(_apply_alpha(rgba, mask), "RGBA")
             output = BytesIO()
             image.save(output, format="PNG")
-            cache_path.write_bytes(output.getvalue())
+            _write_cached_tile(cache_path, output.getvalue())
             return Response(
                 content=output.getvalue(),
                 media_type="image/png",
@@ -467,8 +519,9 @@ def get_tile(image_id: str, z: int, x: int, y: int) -> Response:
         raise HTTPException(status_code=404, detail="Raster is not prepared or downloaded")
 
     cache_path = _tile_cache_path(f"{image_id}|{z}|{x}|{y}")
-    if cache_path.is_file():
-        return Response(content=cache_path.read_bytes(), media_type="image/png")
+    cached = _read_cached_tile(cache_path)
+    if cached is not None:
+        return Response(content=cached, media_type="image/png")
 
     try:
         from rio_tiler.errors import TileOutsideBounds
@@ -484,7 +537,9 @@ def get_tile(image_id: str, z: int, x: int, y: int) -> Response:
                 rgb = bands[:, :, :3]
             else:
                 rgb = bands[:, :, 0:1]
-            if rgb.dtype != np.uint8:
+            if np.issubdtype(rgb.dtype, np.floating):
+                rgb = np.clip(rgb * 255, 0, 255).astype("uint8")
+            elif rgb.dtype != np.uint8:
                 rgb = np.clip(rgb / 4, 0, 255).astype("uint8")
             if mask is not None:
                 alpha = mask
@@ -498,7 +553,7 @@ def get_tile(image_id: str, z: int, x: int, y: int) -> Response:
 
             output = BytesIO()
             image.save(output, format="PNG")
-            cache_path.write_bytes(output.getvalue())
+            _write_cached_tile(cache_path, output.getvalue())
             return Response(content=output.getvalue(), media_type="image/png")
     except HTTPException:
         raise

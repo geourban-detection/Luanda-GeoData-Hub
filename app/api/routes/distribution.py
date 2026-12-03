@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 
 from app.api.routes.catalog import _parse_bbox, repository
@@ -136,16 +136,42 @@ def _satellite_product(scene: dict[str, Any]) -> dict[str, Any]:
 
 
 @router.get("/scenes")
-def list_distribution_scenes() -> dict:
-    contracts = [_distribution_contract(scene) for scene in repository.list_scenes(limit=500)]
-    return {"count": len(contracts), "scenes": contracts}
+def list_distribution_scenes(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+) -> dict:
+    try:
+        scenes = repository.list_scenes(limit=limit, offset=offset)
+    except TypeError:
+        scenes = repository.list_scenes(limit=limit)
+    contracts = [_distribution_contract(scene) for scene in scenes]
+    return {
+        "count": len(contracts),
+        "total": (
+            repository.count_scenes()
+            if hasattr(repository, "count_scenes")
+            else len(contracts)
+        ),
+        "limit": limit,
+        "offset": offset,
+        "scenes": contracts,
+    }
 
 
 @satellite_router.get("/products")
-def list_satellite_products(limit: int = 100) -> list[dict[str, Any]]:
-    if not 1 <= limit <= 500:
-        raise HTTPException(status_code=422, detail="limit must be between 1 and 500")
-    scenes = repository.list_scenes(limit=limit)
+def list_satellite_products(
+    response: Response,
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+) -> list[dict[str, Any]]:
+    try:
+        scenes = repository.list_scenes(limit=limit, offset=offset)
+    except TypeError:
+        scenes = repository.list_scenes(limit=limit)
+    response.headers["X-Pagination-Limit"] = str(limit)
+    response.headers["X-Pagination-Offset"] = str(offset)
+    if hasattr(repository, "count_scenes"):
+        response.headers["X-Total-Count"] = str(repository.count_scenes())
     return [_satellite_product(scene) for scene in scenes]
 
 

@@ -7,14 +7,14 @@ from datetime import date
 import requests
 from fastapi import APIRouter, HTTPException, Query
 
-from app.catalog.repository import CatalogRepository
+from app.catalog.repository import create_catalog_repository
 from app.core.config import get_settings
 from app.providers.earth_search import search_sentinel2
 
 router = APIRouter(prefix="/api", tags=["catalog"])
 logger = logging.getLogger(__name__)
 settings = get_settings()
-repository = CatalogRepository(settings.catalog_data_dir / "hub_catalog.sqlite3")
+repository = create_catalog_repository(settings)
 
 
 def _parse_bbox(value: str | None) -> list[float]:
@@ -82,9 +82,18 @@ def catalog_search(
 
 
 @router.get("/catalog/datasets")
-def list_datasets(limit: int = Query(100, ge=1, le=500)) -> dict:
-    scenes = repository.list_scenes(limit)
-    return {"count": len(scenes), "datasets": scenes}
+def list_datasets(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+) -> dict:
+    scenes = repository.list_scenes(limit=limit, offset=offset)
+    return {
+        "count": len(scenes),
+        "total": repository.count_scenes(),
+        "limit": limit,
+        "offset": offset,
+        "datasets": scenes,
+    }
 
 
 @router.get("/catalog/datasets/{dataset_id}")

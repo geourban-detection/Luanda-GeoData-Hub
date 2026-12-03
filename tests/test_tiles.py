@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import time
 import unittest
 from io import BytesIO
 from pathlib import Path
@@ -18,6 +19,7 @@ from app.api.routes.tiles import (
     SCL_PALETTE,
     VISUALIZATION_SCENE_IDS,
     _compose_rgb_tile,
+    _read_cached_tile,
     _reflectance_to_display,
     _render_scl,
     _sampled_reflectance_values,
@@ -291,6 +293,18 @@ class TileRenderingTests(unittest.TestCase):
         self.assertEqual(response.media_type, "image/png")
         self.assertEqual(image.size, (256, 256))
         self.assertEqual(image.getchannel("A").getbbox(), None)
+
+    def test_tile_cache_expires_stale_entries(self) -> None:
+        with TemporaryDirectory() as directory:
+            cache_path = Path(directory) / "tile.png"
+            cache_path.write_bytes(b"tile")
+            cache_path.touch()
+            stale_time = time.time() - tiles.TILE_CACHE_TTL_SECONDS - 1
+            import os
+            os.utime(cache_path, (stale_time, stale_time))
+
+            self.assertIsNone(_read_cached_tile(cache_path))
+            self.assertFalse(cache_path.exists())
 
 
 if __name__ == "__main__":

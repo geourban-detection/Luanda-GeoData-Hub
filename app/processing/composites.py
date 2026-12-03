@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import rasterio
@@ -12,7 +13,7 @@ SCL_CLEAR_CLASSES = (4, 5, 6)
 
 
 def make_multitemporal_rgb(
-    scene_asset_paths: Iterable[dict[str, str]],
+    scene_asset_paths: Iterable[dict[str, Any]],
     destination: Path,
     scl_asset_key: str = "SCL",
 ) -> dict[str, object]:
@@ -31,7 +32,22 @@ def make_multitemporal_rgb(
         crs = reference.crs
         dtype = reference.dtypes[0]
 
-    output = np.zeros((3, height, width), dtype=dtype)
+    calibrated = any(record.get("calibrations") for record in records)
+    if calibrated:
+        for record in records:
+            calibrations = record.get("calibrations") or {}
+            missing_calibration = [
+                band for band in ("B02", "B03", "B04")
+                if band not in calibrations
+            ]
+            if missing_calibration:
+                raise ValueError(
+                    "Calibrated composite scenes require calibration for "
+                    + ", ".join(missing_calibration)
+                )
+    output_dtype = "float32" if calibrated else dtype
+    nodata = np.nan if calibrated else 0
+    output = np.zeros((3, height, width), dtype=output_dtype)
     provenance = np.zeros((height, width), dtype="uint16")
     valid = np.zeros((height, width), dtype=bool)
     for index, record in enumerate(records, start=1):
@@ -40,18 +56,34 @@ def make_multitemporal_rgb(
             continue
         aligned = []
         for band in ("B02", "B03", "B04"):
-            band_data = np.zeros((height, width), dtype=dtype)
+            band_data = np.zeros(
+                (height, width),
+                dtype=output_dtype,
+            )
             with rasterio.open(record[band]) as source:
+                source_nodata = source.nodata
                 reproject(
                     source=rasterio.band(source, 1),
                     destination=band_data,
                     src_transform=source.transform,
                     src_crs=source.crs,
+                    src_nodata=source_nodata,
                     dst_transform=transform,
                     dst_crs=crs,
-                    dst_nodata=0,
+                    dst_nodata=(np.nan if calibrated else 0),
                     resampling=Resampling.bilinear,
                 )
+                if calibrated:
+                    calibration = (record.get("calibrations") or {}).get(band)
+                    if calibration is not None:
+                        scale, offset = (float(calibration[0]), float(calibration[1]))
+                        band_data = band_data.astype(np.float32) * scale + offset
+                    if source_nodata is not None:
+                        band_data = np.where(
+                            np.isnan(band_data),
+                            np.nan,
+                            band_data,
+                        )
             aligned.append(band_data)
         rgb = np.stack(aligned)
 
@@ -80,9 +112,9 @@ def make_multitemporal_rgb(
     profile.update(
         driver="GTiff",
         count=3,
-        dtype=dtype,
+        dtype=output_dtype,
         compress="deflate",
-        nodata=0,
+        nodata=nodata,
     )
     destination.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(destination, "w", **profile) as target:

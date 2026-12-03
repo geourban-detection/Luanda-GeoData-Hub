@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: luanda-geodata-api
+    metrics_path: /metrics
+    bearer_token_file: /tmp/prometheus-token
+    static_configs:
+      - targets: ["api:8000"]

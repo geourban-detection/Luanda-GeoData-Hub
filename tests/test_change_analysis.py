@@ -24,6 +24,19 @@ def test_calculate_ndvi_and_mask_zero_denominator() -> None:
     assert np.isnan(result[2])
 
 
+def test_calculate_ndbi_uses_swir_and_nir_bands() -> None:
+    result = calculate_index(
+        "ndbi",
+        {
+            "B11": np.array([0.8, 0.2, 0.0], dtype=np.float32),
+            "B08": np.array([0.2, 0.2, 0.0], dtype=np.float32),
+        },
+    )
+
+    np.testing.assert_allclose(result[:2], [0.6, 0.0])
+    assert np.isnan(result[2])
+
+
 def test_analysis_request_is_queued_and_exposed_without_local_paths(
     tmp_path: Path, monkeypatch
 ) -> None:
@@ -68,6 +81,7 @@ def test_analysis_request_is_queued_and_exposed_without_local_paths(
 
     assert response.status_code == 202
     record = response.json()
+    assert response.headers["location"].endswith(f"/api/v1/analysis/changes/{record['id']}")
     assert record["status"] == "pending"
     assert "status_href" in record
     assert "result" not in record

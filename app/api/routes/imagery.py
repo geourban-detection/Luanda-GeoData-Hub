@@ -3,9 +3,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 
+from app.api.job_dispatch import dispatch_persisted_job
 from app.api.routes.catalog import repository
 from app.catalog.models import CompositeRequest
 from app.catalog.scene_availability import validate_scene_for_display
@@ -40,6 +41,42 @@ def run_composite(composite_id: str, scene_ids: list[str]) -> None:
                     f"Scene {scene_id} has not been downloaded. "
                     "Call POST /api/acquisitions/download first."
                 )
+            calibrations = {}
+            metadata_path = (
+                Path(scene["local_directory"]) / "metadata.json"
+                if scene.get("local_directory")
+                else None
+            )
+            metadata = {}
+            if metadata_path and metadata_path.is_file():
+                metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            scene_quantification = metadata.get("quantification_value")
+            scene_offset = metadata.get("boa_add_offset")
+            for band in ("B02", "B03", "B04"):
+                band_metadata = (metadata.get("bands") or {}).get(band) or {}
+                quantification = band_metadata.get(
+                    "quantification_value",
+                    scene_quantification,
+                )
+                offset = band_metadata.get("boa_add_offset", scene_offset)
+                if quantification is not None:
+                    quantification_float = float(quantification)
+                    if quantification_float > 1:
+                        calibrations[band] = (
+                            1.0 / quantification_float,
+                            (
+                                0.0
+                                if offset is None
+                                else float(offset) / quantification_float
+                            ),
+                        )
+                    else:
+                        calibrations[band] = (
+                            quantification_float,
+                            0.0 if offset is None else float(offset),
+                        )
+            if calibrations:
+                assets["calibrations"] = calibrations
             records.append(assets)
             provenance[scene_id] = scene["acquired_at"]
         destination = settings.composites_data_dir / f"{composite_id}.tif"
@@ -54,17 +91,41 @@ def run_composite(composite_id: str, scene_ids: list[str]) -> None:
         repository.update_composite(composite_id, status="failed", error=str(exc))
 
 
-@router.post("/composites")
-def create_composite(request: CompositeRequest) -> dict:
+@router.post("/composites", status_code=202)
+def create_composite(
+    request: CompositeRequest,
+    response: Response,
+    idempotency_key: str | None = Header(None, alias="Idempotency-Key"),
+) -> dict:
     for scene_id in request.scene_ids:
         if repository.get_scene(scene_id) is None:
             raise HTTPException(status_code=404, detail=f"Scene not found: {scene_id}")
+    if idempotency_key is not None:
+        if not 1 <= len(idempotency_key) <= 128:
+            raise HTTPException(status_code=422, detail="Idempotency-Key must be 1-128 characters")
+        existing = repository.find_composite_by_idempotency_key(idempotency_key)
+        if existing is not None:
+            response.headers["Location"] = f"/api/imagery/composites/{existing['id']}"
+            if existing["status"] == "pending":
+                dispatch_persisted_job("composites", existing["id"])
+            return existing
     record = repository.create_composite(
         request.scene_ids,
         request.start.isoformat() if request.start else None,
         request.end.isoformat() if request.end else None,
+        idempotency_key=idempotency_key,
     )
+    response.headers["Location"] = f"/api/imagery/composites/{record['id']}"
+    dispatch_persisted_job("composites", record["id"])
     return record
+
+
+@router.post("/composites/{composite_id}/cancel", status_code=202)
+def cancel_composite(composite_id: str) -> dict:
+    composite = repository.cancel_job("composites", composite_id)
+    if composite is None:
+        raise HTTPException(status_code=404, detail="Composite not found")
+    return composite
 
 
 @router.get("/composites/{composite_id}")
@@ -76,18 +137,28 @@ def get_composite(composite_id: str) -> dict:
 
 
 @router.get("/scenes")
-def list_imagery_scenes(limit: int = Query(100, ge=1, le=500)) -> dict:
-    scenes = repository.list_scenes(limit)
-    return {"count": len(scenes), "scenes": scenes}
+def list_imagery_scenes(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+) -> dict:
+    scenes = repository.list_scenes(limit=limit, offset=offset)
+    return {
+        "count": len(scenes),
+        "total": repository.count_scenes(),
+        "limit": limit,
+        "offset": offset,
+        "scenes": scenes,
+    }
 
 
 @router.get("/scenes/available")
 def list_available_imagery_scenes(
     limit: int = Query(500, ge=1, le=500),
+    offset: int = Query(0, ge=0),
 ) -> dict:
     available = []
     unavailable = 0
-    for scene in repository.list_scenes(limit=500):
+    for scene in repository.list_scenes(limit=500, offset=offset):
         band_assets, _reason = validate_scene_for_display(scene)
         if band_assets is None:
             unavailable += 1

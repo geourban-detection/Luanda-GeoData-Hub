@@ -37,7 +37,8 @@ O projeto pretende reunir metadados e dados geoespaciais do território de Luand
 - processar limites administrativos, edifícios, vias, hidrografia, terreno e cobertura do solo;
 - preservar metadados, proveniência e hashes SHA-256;
 - disponibilizar dados e visualizações por uma API HTTP;
-- oferecer suporte local com SQLite e suporte preparado com PostGIS.
+- oferecer SQLite por defeito e um backend PostgreSQL/PostGIS selecionável;
+- migrar explicitamente o catálogo SQLite para uma base PostgreSQL vazia, após validação e backup.
 
 ## 2. Funcionalidades implementadas
 
@@ -53,6 +54,8 @@ O projeto pretende reunir metadados e dados geoespaciais do território de Luand
 
 - seleção restrita a cinco cenas autorizadas manualmente no endpoint de download;
 - download em segundo plano das bandas B02, B03, B04, B08 e SCL;
+- download sob demanda por operação: `rgb`, `ndvi`, `ndbi`, `composite` ou `standard`;
+- NDBI utiliza B11 e B08; NDVI utiliza B08 e B04; RGB utiliza B04, B03 e B02;
 - validação da presença, legibilidade, CRS e resolução de todas as bandas obrigatórias antes de marcar a aquisição como concluída;
 - criação de `manifest.json` e hashes por ativo, sem substituir ficheiros existentes;
 - consulta do estado de uma aquisição.
@@ -89,6 +92,21 @@ produtos locais já existentes (série anual, piloto e aquisições), executar:
 - visualização de COGs de reflectância sem reaplicar calibração radiométrica, preservando a resolução nativa do SCL;
 - documentação OpenAPI em `/docs`.
 
+### Contrato da API
+
+- `/api/v1` é a família principal e oficial para novos clientes.
+- Rotas antigas `/api`, `/api/acquisitions` e `/api/imagery` permanecem disponíveis
+  por compatibilidade e recebem o cabeçalho `Deprecation: true`.
+- Erros seguem um envelope estruturado `{"error": {"code", "message", "details"}}`.
+- Operações assíncronas devolvem HTTP `202`, um identificador da tarefa e o
+  cabeçalho `Location` para acompanhamento.
+- Aquisições, composições e análises aceitam `Idempotency-Key`.
+- Listagens suportam `limit` e `offset`; respostas paginadas incluem metadados
+  de `count`, `total`, `limit` e `offset` onde aplicável.
+
+Para arranque, produção, health checks e migração de persistência, consulte
+[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
+
 Os limites administrativos de referência são históricos e não substituem a divisão oficial atual de Angola. Os dados OSM são comunitários e não constituem um inventário oficial.
 
 ## 3. Tecnologias utilizadas
@@ -103,13 +121,14 @@ Os limites administrativos de referência são históricos e não substituem a d
 | Dados geoespaciais | GDAL `>=3.10,<4`, GeoPandas `>=1.0,<2`, Rasterio `>=1.3.9,<2`, Shapely `>=2.0,<3`, PyProj `>=3.7,<4` |
 | Runtime de rasters da API | NumPy `>=1.26,<3`, rio-tiler `>=7,<8`, Pillow `>=10.4,<13` |
 | Validação/geração COG | rio-cogeo `>=5,<6` (runtime) |
-| Catálogo local | SQLite 3 |
-| Base central preparada | PostgreSQL/PostGIS, imagem `postgis/postgis:17-3.5` |
+| Catálogo | SQLite 3 ou PostgreSQL/PostGIS selecionado por configuração |
+| ORM e migrações | SQLAlchemy 2, GeoAlchemy2 e Alembic |
+| Base PostgreSQL | Imagem `postgis/postgis:17-3.5` |
 | Infraestrutura | Docker e Docker Compose |
 | Testes/lint | pytest `>=8.3,<9`, pytest-cov `>=6,<7`, Ruff `>=0.9,<1` |
 | Empacotamento | setuptools `>=75` |
 
-O PostgreSQL/PostGIS está configurado no Docker Compose, mas o catálogo ativo usa SQLite. Não existe atualmente migração nem substituição automática do SQLite por PostgreSQL.
+SQLite continua a ser o backend por defeito. O backend PostgreSQL/PostGIS e as migrações Alembic estão implementados, mas a aplicação não migra dados nem cria o esquema PostgreSQL automaticamente. A ligação e o esquema têm de ser configurados e inicializados explicitamente.
 
 ## 4. Arquitetura
 
@@ -117,7 +136,7 @@ O PostgreSQL/PostGIS está configurado no Docker Compose, mas o catálogo ativo 
 Luanda-GeoData-Hub/
 ├── app/
 │   ├── api/routes/       endpoints FastAPI
-│   ├── catalog/          modelos e repositório SQLite
+│   ├── catalog/          modelos e repositórios SQLite/PostgreSQL
 │   ├── core/             configuração Pydantic
 │   ├── acquisition/      gestão e download de ativos
 │   ├── processing/       composições raster
@@ -145,7 +164,7 @@ Luanda-GeoData-Hub/
 Fluxo principal:
 
 1. o cliente consulta Earth Search;
-2. o módulo de catálogo normaliza e guarda cenas em SQLite;
+2. o módulo de catálogo normaliza e guarda cenas no backend selecionado;
 3. o módulo de aquisição descarrega ativos autorizados para `data/raw/`;
 4. o processamento cria composições ou outros produtos;
 5. o módulo de tiles lê os rasters locais e devolve PNG;
@@ -158,7 +177,7 @@ Fluxo principal:
 | `GET` | `/health` | Estado da API |
 | `GET` | `/api/providers` | Provedores disponíveis |
 | `GET` | `/api/catalog/search` | Pesquisa STAC |
-| `GET` | `/api/catalog/datasets` | Lista cenas SQLite |
+| `GET` | `/api/catalog/datasets` | Lista cenas do catálogo configurado |
 | `GET` | `/api/catalog/datasets/{dataset_id}` | Consulta uma cena |
 | `GET` | `/api/v1/satellite/products` | Lista cenas pesquisadas e guardadas no catálogo |
 | `GET` | `/api/v1/satellite/search` | Pesquisa Earth Search e guarda metadados, sem descarregar rasters |
@@ -177,6 +196,9 @@ Fluxo principal:
 | `GET` | `/api/tiles/{scene_id}/rgb/{z}/{x}/{y}.png` | Tile RGB |
 | `GET` | `/api/tiles/{scene_id}/{band}/{z}/{x}/{y}.png` | Tile de banda ou SCL |
 | `GET` | `/api/tiles/{image_id}/{z}/{x}/{y}.png` | Tile de raster preparado |
+| `POST` | `/api/v1/auth/login` | Inicia sessão individual |
+| `GET` | `/api/v1/auth/me` | Consulta a conta autenticada |
+| `POST` | `/api/v1/auth/logout` | Revoga o token atual |
 
 ## 5. Requisitos do sistema
 
@@ -250,7 +272,9 @@ Substitua valores de exemplo e mantenha o ficheiro fora do controlo de versões.
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Sem Docker, o catálogo usa SQLite. PostgreSQL/PostGIS é opcional.
+SQLite é o backend por defeito. Para PostgreSQL, instale o extra `database`,
+configure `CATALOG_BACKEND=postgresql` e `DATABASE_URL`, e aplique as migrações
+antes de iniciar a API.
 
 ### 6.6. Executar com Docker
 
@@ -273,7 +297,7 @@ docker compose down
 
 ## 7. Instalação no Linux
 
-Os comandos abaixo usam Debian/Ubuntu. Para a opção Docker, instala primeiro Docker Engine e o plugin Docker Compose seguindo as instruções da tua distribuição. O Docker é a forma recomendada para iniciar a API e o PostGIS juntos, sem instalar GDAL e Rasterio directamente no sistema.
+Os comandos abaixo usam Debian/Ubuntu. Para a opção Docker, instala primeiro Docker Engine e o plugin Docker Compose seguindo as instruções da tua distribuição. O Docker é a forma recomendada para iniciar a API com o runtime geoespacial, sem instalar GDAL e Rasterio directamente no sistema. O serviço PostGIS continua opcional e a ligação da API pelo Compose requer configuração explícita.
 
 ### 7.1. Obter o projecto
 
@@ -332,10 +356,14 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | Variável | Finalidade | Obrigatoriedade | Exemplo seguro |
 |---|---|---|---|
 | `APP_NAME` | Nome apresentado pela aplicação | Opcional | `Luanda GeoData Hub` |
-| `APP_ENV` | Modo da aplicação; `production` exige token de API | Opcional | `development` |
+| `APP_ENV` | Modo da aplicação; `production` exige autenticação | Opcional | `development` |
 | `APP_PORT` | Porta local publicada pelo Docker Compose; o container escuta em `8000` | Opcional | `8000` |
 | `APP_BIND_ADDRESS` | Endereço local publicado pelo Compose | Opcional; manter local no desenvolvimento | `127.0.0.1` |
-| `API_AUTH_TOKEN` | Bearer token exigido em produção | Obrigatório em produção | segredo gerado fora do Git |
+| `API_AUTH_TOKEN` | Bearer token estático | Obrigatório em produção com `AUTH_MODE=static` | segredo gerado fora do Git |
+| `AUTH_MODE` | Autenticação `static` ou `individual` | Opcional; `static` por defeito | `individual` |
+| `AUTH_TOKEN_TTL_DAYS` | Validade dos tokens individuais | Opcional | `30` |
+| `AUTH_LOGIN_LIMIT_PER_MINUTE` | Limite local de tentativas de login por IP | Opcional | `10` |
+| `PROMETHEUS_TOKEN` | Bearer token dedicado para `/metrics` | Opcional | segredo gerado fora do Git |
 | `CORS_ORIGINS` | Origens web permitidas, separadas por vírgula | Opcional | `https://app.exemplo.ao` |
 | `DATA_DIR` | Diretório raiz dos dados | Opcional | `./data` |
 | `RAW_DATA_DIR` | Dados não processados | Opcional | `./data/raw` |
@@ -351,26 +379,68 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 | `POSTGRES_DB` | Base PostGIS | Necessária apenas no perfil `postgis` | `geodata` |
 | `POSTGRES_USER` | Utilizador PostGIS | Necessária apenas no perfil `postgis` | `geodata` |
 | `POSTGRES_PASSWORD` | Palavra-passe PostGIS | Necessária apenas no perfil `postgis` | segredo longo |
-| `DATABASE_URL` | URL SQLAlchemy preparada | Reservada; a API usa SQLite | `postgresql+psycopg://geodata:segredo@localhost:5432/geodata` |
+| `CATALOG_BACKEND` | Backend do catálogo | Opcional; SQLite por defeito | `sqlite` ou `postgresql` |
+| `DATABASE_URL` | URL SQLAlchemy para PostgreSQL | Necessária com `CATALOG_BACKEND=postgresql` | `postgresql+psycopg://geodata:segredo@localhost:5432/geodata` |
+| `JOB_QUEUE_BACKEND` | Fila persistida na base ou RQ/Redis | Opcional; `database` por defeito | `database` ou `rq` |
+| `REDIS_URL` | URL Redis para RQ | Necessária com `JOB_QUEUE_BACKEND=rq` | `redis://localhost:6379/0` |
+| `RQ_QUEUE_NAME` | Nome da fila RQ | Opcional | `geodata` |
+| `RQ_JOB_TIMEOUT_SECONDS` | Timeout máximo por job RQ | Opcional | `3600` |
+| `GRAFANA_ADMIN_PASSWORD` | Password inicial do Grafana no perfil observability | Recomendada | segredo gerado fora do Git |
 
-No Docker Compose, `DATABASE_URL` é construída internamente com o nome de serviço `postgis`. Dentro do contentor não utilize `localhost` para atingir o PostGIS.
+Para instalar o driver PostgreSQL localmente:
+
+```bash
+python -m pip install -e ".[database]"
+```
+
+Dentro de um contentor, `localhost` aponta para o próprio
+contentor; quando a aplicação estiver ligada ao serviço Compose `postgis`,
+`DATABASE_URL` deve usar o hostname `postgis`. O perfil PostGIS atual não
+configura automaticamente o backend da API nem a ordem de arranque; a
+integração completa do Compose permanece trabalho futuro.
 
 ## 9. Docker e infraestrutura
 
 ### Serviços
 
 - `api`: construída pelo `Dockerfile`, disponível em `127.0.0.1:8000` por omissão;
-- `worker`: processa downloads e composições a partir de uma fila persistida no SQLite;
-- `postgis`: opcional, iniciado com o perfil `postgis`; a API ainda não utiliza esta base;
+- `worker`: processa downloads, composições e análises;
+- `redis`: serviço interno para a fila RQ opcional, sem porta publicada;
+- `postgis`: serviço opcional, iniciado com o perfil `postgis`;
+- `prometheus` e `grafana`: serviços de observabilidade no perfil `observability`;
 - volume `postgis_data`: dados persistentes do PostgreSQL opcional;
-- bind mount `./data:/app/data`: dados locais persistentes.
+- volumes Redis, Prometheus e Grafana persistentes, além do bind mount `./data:/app/data`.
+
+O worker usa a fila persistida na base por omissão. Para distribuir tarefas
+através de RQ, configure `JOB_QUEUE_BACKEND=rq` e `REDIS_URL` para um Redis
+acessível pela API e pelos workers. A aplicação grava primeiro o job no
+catálogo SQL; Redis transporta o trabalho, enquanto o catálogo continua a ser
+a fonte do estado. O worker reconcilia jobs pendentes, aplica retries e renova
+leases durante tarefas longas. Este Compose ainda não provisiona Redis nem
+ativa RQ automaticamente.
 
 Altera `APP_PORT` no `.env` para publicar a API noutra porta local. As portas
 ficam limitadas à própria máquina. Não altere o bind para `0.0.0.0`
 sem configurar autenticação e controlos de acesso para a API.
-O worker usa um bloqueio exclusivo no catálogo: deve existir apenas uma
-instância ligada ao mesmo ficheiro SQLite. Se reiniciar durante uma tarefa, ela
-volta à fila quando o worker iniciar novamente.
+O worker de polling usa um bloqueio exclusivo no catálogo (advisory lock no
+PostgreSQL ou bloqueio de ficheiro no SQLite). Workers RQ usam claims
+atómicos por job e podem escalar; para múltiplos workers, PostgreSQL é
+preferível. SQLite continua adequado a uma única instância com armazenamento
+partilhado e não é uma base recomendada para escalabilidade horizontal.
+Jobs interrompidos são recuperados após expirar o lease.
+
+### Observabilidade local
+
+`/metrics` publica métricas HTTP Prometheus com rótulos limitados a método,
+template da rota e código HTTP. Pode ser protegido com `PROMETHEUS_TOKEN`.
+Prometheus e Grafana são opcionais:
+
+```bash
+docker compose --profile observability up -d
+```
+
+Define `PROMETHEUS_TOKEN` e um `GRAFANA_ADMIN_PASSWORD` forte no `.env` antes
+de ativar o perfil. As interfaces ficam publicadas apenas em `127.0.0.1`.
 
 ### Comandos
 
@@ -466,7 +536,13 @@ Use `--help` nos scripts com argparse para consultar opções.
 
 ### Migrações
 
-Não existem migrações Alembic ou equivalentes. SQLite cria e inicializa as tabelas em `CatalogRepository` na primeira utilização. PostgreSQL/PostGIS não é escrito pelo repositório atual.
+SQLite inicializa as suas tabelas na primeira utilização. PostgreSQL requer a
+aplicação explícita das revisões Alembic. O migrador SQLite→PostgreSQL valida
+a integridade e referências do catálogo, exige destino sem tabelas da
+aplicação, cria um backup e compara contagens e SHA-256 do catálogo e contas.
+Consulte
+[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md); não use `--execute` sem rever o
+relatório `--dry-run` e confirmar o backup.
 
 ### Logs
 
@@ -494,7 +570,7 @@ python -m pip install -e ".[geospatial,database,dev]"
 - PBF: extrato nacional OSM;
 - GeoTIFF/COG: Sentinel-2, DEM, cobertura do solo e composições;
 - PNG: pré-visualizações e tiles;
-- SQLite: catálogo ativo;
+- SQLite: backend predefinido;
 - JSON/CSV: metadados e inventários.
 
 ### Persistência
@@ -528,7 +604,7 @@ O projeto oferece scripts de download/importação e endpoints de consulta/downl
 - ADM1 é de 2021 e ADM2 é de 2006;
 - OSM é comunitário;
 - a composição mistura datas e não representa uma observação única;
-- PostgreSQL está preparado, mas não substitui o SQLite no código atual;
+- PostgreSQL/PostGIS: backend selecionável, requer driver, URL e migração explícita;
 - serviços externos podem estar indisponíveis ou aplicar limites.
 
 ## 12. Segurança
@@ -538,13 +614,31 @@ O projeto oferece scripts de download/importação e endpoints de consulta/downl
 - use permissões restritas no ficheiro `.env`;
 - não publique URLs assinadas ou credenciais no catálogo ou nos rasters;
 - valide parâmetros de data, bbox, nuvens e IDs;
+- downloads de ativos remotos aceitam apenas HTTPS público, resolvem e fixam o IP validado, e revalidam cada redirect;
+- mantenha Redis apenas na rede interna: RQ usa payloads serializados e não deve aceitar jobs de clientes não confiáveis;
 - mantenha `data/` separado do código-fonte e faça cópias de segurança;
 - execute serviços apenas na rede necessária;
 - atualize Python, pip e dependências regularmente;
 - respeite licenças e atribuições dos dados;
 - não exponha a porta `5432` publicamente em produção.
 
-Em `APP_ENV=production`, a API exige `API_AUTH_TOKEN` em todas as rotas, excepto health e documentação OpenAPI. No modo local, a autenticação fica desligada. O token é credencial entre serviços: não o incluir em variáveis `NEXT_PUBLIC_*` nem no código do navegador. A aplicação GeoUrban usa o proxy server-side do Next para o manter privado. Antes de disponibilizar a interface publicamente, ainda é necessário ligar o login visual existente a autenticação de utilizadores real; o token de serviço não substitui essa autenticação. Use HTTPS e mantenha a porta PostGIS privada.
+Em `APP_ENV=production`, `AUTH_MODE=static` exige `API_AUTH_TOKEN`; `AUTH_MODE=individual` usa contas provisionadas localmente, passwords Argon2id e tokens opacos revogáveis armazenados apenas como hashes. Não há auto-registo público. Os papéis são `admin`, `operator` e `viewer`: viewers não escrevem nem executam pesquisas que persistem dados; operadores acedem às operações da API; administradores têm acesso total. Crie a primeira conta por CLI:
+
+```bash
+python scripts/manage_users.py create-user --username admin --role admin
+```
+
+O CLI solicita a password sem a incluir nos argumentos do processo. `disable-user`,
+`enable-user`, `reset-password`, `set-role` e `list-users` também são suportados;
+a CLI impede desativar ou despromover o último administrador ativo. Contas já
+existentes recebem o papel `viewer` por defeito na atualização do esquema. A API
+individual disponibiliza `POST /api/v1/auth/login`, `GET /api/v1/auth/me` e
+`POST /api/v1/auth/logout`. Os tokens expiram segundo `AUTH_TOKEN_TTL_DAYS`;
+o limite de login é por processo e ainda não é partilhado entre réplicas.
+No modo local predefinido, a autenticação fica desligada quando não existe
+`API_AUTH_TOKEN`. O token estático é uma credencial entre serviços: não o
+inclua em variáveis `NEXT_PUBLIC_*` nem no código do navegador. Use HTTPS e
+mantenha a porta PostGIS privada.
 
 ## 13. Problemas comuns
 

@@ -4,18 +4,36 @@ from datetime import date
 from typing import Any
 
 import requests
+from urllib3.util.retry import Retry
 
+from app.acquisition.network import PinnedHTTPSAdapter, raise_for_no_redirect
 from app.core.config import get_settings
 
 EARTH_SEARCH_URL = get_settings().earth_search_url.rstrip("/")
 COLLECTION = "sentinel-2-c1-l2a"
 SESSION = requests.Session()
+SESSION.trust_env = False
 SESSION.headers.update({"User-Agent": "Luanda-GeoData-Hub/1.0"})
+SESSION.mount(
+    "https://",
+    PinnedHTTPSAdapter(
+        max_retries=Retry(
+            total=3,
+            connect=3,
+            read=3,
+            status=3,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET", "POST"),
+        )
+    ),
+)
 ASSET_ALIASES = {
     "B02": ("blue", "B02"),
     "B03": ("green", "B03"),
     "B04": ("red", "B04"),
     "B08": ("nir", "B08"),
+    "B11": ("swir16", "B11"),
     "SCL": ("scl", "SCL"),
 }
 
@@ -24,10 +42,11 @@ def get_feature(scene_id: str) -> dict[str, Any] | None:
     response = SESSION.get(
         f"{EARTH_SEARCH_URL}/collections/{COLLECTION}/items/{scene_id}",
         timeout=(10, 45),
+        allow_redirects=False,
     )
     if response.status_code == 404:
         return None
-    response.raise_for_status()
+    raise_for_no_redirect(response)
     return response.json()
 
 
@@ -65,8 +84,13 @@ def search_sentinel2(
         "query": {"eo:cloud_cover": {"lt": float(cloud_max) + 0.001}},
         "sortby": [{"field": "properties.datetime", "direction": "desc"}],
     }
-    response = SESSION.post(f"{EARTH_SEARCH_URL}/search", json=payload, timeout=(10, 60))
-    response.raise_for_status()
+    response = SESSION.post(
+        f"{EARTH_SEARCH_URL}/search",
+        json=payload,
+        timeout=(10, 60),
+        allow_redirects=False,
+    )
+    raise_for_no_redirect(response)
     return [normalize_feature(feature) for feature in response.json().get("features", [])]
 
 
@@ -86,6 +110,7 @@ def normalize_feature(
         "B03": usable_assets.get("green") or usable_assets.get("B03"),
         "B04": usable_assets.get("red") or usable_assets.get("B04"),
         "B08": usable_assets.get("nir") or usable_assets.get("B08"),
+        "B11": usable_assets.get("swir16") or usable_assets.get("B11"),
         "SCL": usable_assets.get("scl") or usable_assets.get("SCL"),
     }
     usable_assets.update(

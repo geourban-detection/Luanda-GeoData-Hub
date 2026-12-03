@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field, HttpUrl, model_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 
 class License(BaseModel):
@@ -58,8 +58,10 @@ class SceneMetadata(BaseModel):
 class AcquisitionRecord(BaseModel):
     id: str
     scene_id: str
-    status: Literal["pending", "running", "completed", "failed"]
+    status: Literal["pending", "running", "completed", "failed", "cancelled"]
     source: str
+    operation: Literal["rgb", "ndvi", "ndbi", "composite", "standard"] = "standard"
+    requested_assets: list[str] = Field(default_factory=list)
     raw_directory: str
     prepared_path: str | None = None
     error: str | None = None
@@ -81,6 +83,8 @@ class BandRecord(BaseModel):
 
 
 class CompositeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     scene_ids: list[str] = Field(min_length=1, max_length=12)
     start: date | None = None
     end: date | None = None
@@ -97,7 +101,7 @@ class CompositeRequest(BaseModel):
 
 class CompositeRecord(BaseModel):
     id: str
-    status: Literal["pending", "running", "completed", "failed"]
+    status: Literal["pending", "running", "completed", "failed", "cancelled"]
     scene_ids: list[str]
     start: str | None = None
     end: str | None = None

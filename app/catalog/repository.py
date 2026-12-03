@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -109,11 +109,21 @@ class CatalogRepository:
                 ],
             )
 
-    def list_scenes(self, limit: int = 100) -> list[dict[str, Any]]:
+    def count_scenes(self) -> int:
+        with _LOCK, self._connect() as connection:
+            row = connection.execute("SELECT COUNT(*) AS count FROM scenes").fetchone()
+        return int(row["count"])
+
+    def list_scenes(
+        self,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> list[dict[str, Any]]:
         with _LOCK, self._connect() as connection:
             rows = connection.execute(
-                "SELECT payload_json FROM scenes ORDER BY acquired_at DESC LIMIT ?",
-                (limit,),
+                "SELECT payload_json FROM scenes "
+                "ORDER BY acquired_at DESC LIMIT ? OFFSET ?",
+                (limit, offset),
             ).fetchall()
         scenes = [json.loads(row["payload_json"]) for row in rows]
         for scene in scenes:
@@ -173,13 +183,23 @@ class CatalogRepository:
             )
         return scene
 
-    def create_acquisition(self, scene_id: str, source: str) -> dict[str, Any]:
+    def create_acquisition(
+        self,
+        scene_id: str,
+        source: str,
+        operation: str = "standard",
+        requested_assets: list[str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict[str, Any]:
         now = self._now()
         record = {
             "id": str(uuid4()),
             "scene_id": scene_id,
             "status": "pending",
             "source": source,
+            "operation": operation,
+            "requested_assets": requested_assets or [],
+            "idempotency_key": idempotency_key,
             "raw_directory": "",
             "prepared_path": None,
             "error": None,
@@ -223,6 +243,16 @@ class CatalogRepository:
             ).fetchone()
         return json.loads(row["payload_json"]) if row else None
 
+    def find_acquisition_by_idempotency_key(self, key: str) -> dict[str, Any] | None:
+        with _LOCK, self._connect() as connection:
+            rows = connection.execute(
+                "SELECT payload_json FROM acquisitions "
+                "WHERE json_extract(payload_json, '$.idempotency_key')=? "
+                "ORDER BY updated_at DESC LIMIT 1",
+                (key,),
+            ).fetchall()
+        return json.loads(rows[0]["payload_json"]) if rows else None
+
     def claim_next_job(self, table: str) -> dict[str, Any] | None:
         if table not in {"acquisitions", "composites", "analyses"}:
             raise ValueError(f"Unsupported job table: {table}")
@@ -235,15 +265,76 @@ class CatalogRepository:
             if row is None:
                 connection.commit()
                 return None
-            record = json.loads(row["payload_json"])
-            record["status"] = "running"
-            record["updated_at"] = self._now()
-            connection.execute(
-                f"UPDATE {table} SET payload_json=?, status='running', updated_at=? WHERE id=?",
-                (json.dumps(record), record["updated_at"], row["id"]),
-            )
-            connection.commit()
-            return record
+            return self._claim_selected_job(table, connection, row)
+
+    def claim_job(self, table: str, job_id: str) -> dict[str, Any] | None:
+        if table not in {"acquisitions", "composites", "analyses"}:
+            raise ValueError(f"Unsupported job table: {table}")
+        with _LOCK, self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            row = connection.execute(
+                f"SELECT id, payload_json FROM {table} "
+                "WHERE id=? AND status='pending' LIMIT 1",
+                (job_id,),
+            ).fetchone()
+            if row is None:
+                connection.commit()
+                return None
+            return self._claim_selected_job(table, connection, row)
+
+    def _claim_selected_job(
+        self,
+        table: str,
+        connection: sqlite3.Connection,
+        row: sqlite3.Row,
+    ) -> dict[str, Any]:
+        record = json.loads(row["payload_json"])
+        record["status"] = "running"
+        record["updated_at"] = self._now()
+        record["attempt_count"] = int(record.get("attempt_count") or 0) + 1
+        record["lease_expires_at"] = (
+            datetime.fromisoformat(record["updated_at"].replace("Z", "+00:00"))
+            + timedelta(seconds=300)
+        ).isoformat()
+        connection.execute(
+            f"UPDATE {table} SET payload_json=?, status='running', updated_at=? WHERE id=?",
+            (json.dumps(record), record["updated_at"], row["id"]),
+        )
+        connection.commit()
+        return record
+
+    def list_pending_jobs(self) -> list[tuple[str, str]]:
+        pending = []
+        with _LOCK, self._connect() as connection:
+            for table in ("acquisitions", "composites", "analyses"):
+                rows = connection.execute(
+                    f"SELECT id FROM {table} WHERE status='pending' ORDER BY updated_at, id"
+                ).fetchall()
+                pending.extend((table, row["id"]) for row in rows)
+        return pending
+
+    def touch_job_lease(self, table: str, job_id: str) -> bool:
+        getters = {
+            "acquisitions": self.get_acquisition,
+            "composites": self.get_composite,
+            "analyses": self.get_analysis,
+        }
+        updaters = {
+            "acquisitions": self.update_acquisition,
+            "composites": self.update_composite,
+            "analyses": self.update_analysis,
+        }
+        if table not in getters:
+            raise ValueError(f"Unsupported job table: {table}")
+        record = getters[table](job_id)
+        if record is None or record.get("status") != "running":
+            return False
+        now = self._now()
+        lease_expires_at = (
+            datetime.fromisoformat(now.replace("Z", "+00:00")) + timedelta(seconds=300)
+        ).isoformat()
+        updaters[table](job_id, lease_expires_at=lease_expires_at)
+        return True
 
     def requeue_running_jobs(self) -> int:
         recovered = 0
@@ -267,11 +358,92 @@ class CatalogRepository:
             connection.commit()
         return recovered
 
+    def requeue_expired_running_jobs(self, now: str | None = None) -> int:
+        now = now or self._now()
+        recovered = 0
+        with _LOCK, self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            for table in ("acquisitions", "composites", "analyses"):
+                rows = connection.execute(
+                    f"SELECT id, payload_json FROM {table} WHERE status='running'"
+                ).fetchall()
+                for row in rows:
+                    record = json.loads(row["payload_json"])
+                    lease = record.get("lease_expires_at")
+                    if lease is not None and lease > now:
+                        continue
+                    record["status"] = "pending"
+                    record["attempt_count"] = int(record.get("attempt_count") or 0)
+                    record["lease_expires_at"] = None
+                    record["updated_at"] = now
+                    connection.execute(
+                        f"UPDATE {table} SET payload_json=?, status='pending', updated_at=? "
+                        "WHERE id=?",
+                        (json.dumps(record), now, row["id"]),
+                    )
+                    recovered += 1
+            connection.commit()
+        return recovered
+
+    def record_job_retry(
+        self,
+        table: str,
+        job_id: str,
+        error: str,
+        max_attempts: int = 3,
+    ) -> dict[str, Any] | None:
+        if table not in {"acquisitions", "composites", "analyses"}:
+            raise ValueError(f"Unsupported job table: {table}")
+        getters = {
+            "acquisitions": self.get_acquisition,
+            "composites": self.get_composite,
+            "analyses": self.get_analysis,
+        }
+        record = getters[table](job_id)
+        if record is None:
+            return None
+        attempt = int(record.get("attempt_count") or 0)
+        record["attempt_count"] = attempt
+        record["last_error"] = error
+        record["lease_expires_at"] = None
+        record["status"] = (
+            "pending" if attempt < max_attempts else "failed"
+        )
+        record["updated_at"] = self._now()
+        with _LOCK, self._connect() as connection:
+            connection.execute(
+                f"UPDATE {table} SET payload_json=?, status=?, updated_at=? WHERE id=?",
+                (json.dumps(record), record["status"], record["updated_at"], job_id),
+            )
+        return record
+
+    def cancel_job(self, table: str, job_id: str) -> dict[str, Any] | None:
+        if table not in {"acquisitions", "composites", "analyses"}:
+            raise ValueError(f"Unsupported job table: {table}")
+        getters = {
+            "acquisitions": self.get_acquisition,
+            "composites": self.get_composite,
+            "analyses": self.get_analysis,
+        }
+        record = getters[table](job_id)
+        if record is None or record["status"] in {"completed", "failed", "cancelled"}:
+            return record
+        record["status"] = "cancelled"
+        record["lease_expires_at"] = None
+        record["updated_at"] = self._now()
+        with _LOCK, self._connect() as connection:
+            connection.execute(
+                f"UPDATE {table} SET payload_json=?, status=?, updated_at=? WHERE id=?",
+                (json.dumps(record), record["status"], record["updated_at"], job_id),
+            )
+        return record
+
     def create_composite(
         self,
         scene_ids: list[str],
         start: str | None,
         end: str | None,
+        idempotency_key: str | None = None,
     ) -> dict[str, Any]:
         now = self._now()
         record = {
@@ -283,6 +455,7 @@ class CatalogRepository:
             "path": None,
             "provenance": {},
             "error": None,
+            "idempotency_key": idempotency_key,
             "created_at": now,
             "updated_at": now,
         }
@@ -293,11 +466,22 @@ class CatalogRepository:
             )
         return record
 
+    def find_composite_by_idempotency_key(self, key: str) -> dict[str, Any] | None:
+        with _LOCK, self._connect() as connection:
+            rows = connection.execute(
+                "SELECT payload_json FROM composites "
+                "WHERE json_extract(payload_json, '$.idempotency_key')=? "
+                "ORDER BY updated_at DESC LIMIT 1",
+                (key,),
+            ).fetchall()
+        return json.loads(rows[0]["payload_json"]) if rows else None
+
     def create_analysis(
         self,
         earlier_scene_id: str,
         later_scene_id: str,
         index_name: str,
+        idempotency_key: str | None = None,
     ) -> dict[str, Any]:
         now = self._now()
         record = {
@@ -308,6 +492,7 @@ class CatalogRepository:
             "index": index_name,
             "result": None,
             "error": None,
+            "idempotency_key": idempotency_key,
             "created_at": now,
             "updated_at": now,
         }
@@ -317,6 +502,16 @@ class CatalogRepository:
                 (record["id"], json.dumps(record), record["status"], now),
             )
         return record
+
+    def find_analysis_by_idempotency_key(self, key: str) -> dict[str, Any] | None:
+        with _LOCK, self._connect() as connection:
+            rows = connection.execute(
+                "SELECT payload_json FROM analyses "
+                "WHERE json_extract(payload_json, '$.idempotency_key')=? "
+                "ORDER BY updated_at DESC LIMIT 1",
+                (key,),
+            ).fetchall()
+        return json.loads(rows[0]["payload_json"]) if rows else None
 
     def update_analysis(self, analysis_id: str, **changes: Any) -> dict[str, Any] | None:
         record = self.get_analysis(analysis_id)
@@ -367,3 +562,13 @@ class CatalogRepository:
                 "SELECT payload_json FROM composites WHERE id=?", (composite_id,)
             ).fetchone()
         return json.loads(row["payload_json"]) if row else None
+
+
+def create_catalog_repository(settings):
+    if settings.catalog_backend == "sqlite":
+        return CatalogRepository(settings.catalog_data_dir / "hub_catalog.sqlite3")
+    if settings.catalog_backend == "postgresql":
+        from app.catalog.sqlalchemy_repository import SQLAlchemyCatalogRepository
+
+        return SQLAlchemyCatalogRepository(settings.database_url)
+    raise ValueError(f"Unsupported catalog backend: {settings.catalog_backend}")
