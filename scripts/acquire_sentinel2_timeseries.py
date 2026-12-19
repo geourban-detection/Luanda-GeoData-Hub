@@ -22,11 +22,11 @@ MAX_SCENE_CLOUD = 40
 MIN_AOI_CLEAR_FRACTION = 0.75
 AOI = Polygon(
     [
-        (13.20, -8.95),
-        (13.45, -8.95),
-        (13.45, -8.70),
-        (13.20, -8.70),
-        (13.20, -8.95),
+        (11.66847324400004, -18.039104),
+        (24.087885635000077, -18.039104),
+        (24.087885635000077, -4.388063364999937),
+        (11.66847324400004, -4.388063364999937),
+        (11.66847324400004, -18.039104),
     ]
 )
 BANDS = ("B02", "B03", "B04", "B08")
@@ -304,7 +304,7 @@ def update_dataset_inventory(results: list[dict]) -> None:
                 + result["cloud_masked_spectral"]["size_bytes"]
             ),
             "sha256": result["spectral"]["sha256"],
-            "coverage": "Central Luanda sample area",
+            "coverage": "Angola national AOI",
             "local_path": result["spectral"]["path"],
             "validation_status": "passed-coverage-and-scl-quality",
             "processing_status": "cloud-masked",
@@ -341,7 +341,7 @@ def main() -> None:
         "generated_at": datetime.now(UTC).isoformat(),
         "collection": COLLECTION,
         "study_area": {
-            "name": "Central Luanda sample area",
+            "name": "Angola national AOI",
             "geometry": AOI.__geo_interface__,
             "note": (
                 "This first time series covers a 0.25 by 0.25 degree sample "
