@@ -11,6 +11,7 @@ from app.providers.earth_search import search_sentinel2
 router = APIRouter(prefix="/api", tags=["catalog"])
 settings = get_settings()
 repository = CatalogRepository(settings.catalog_data_dir / "hub_catalog.sqlite3")
+ANGOLA_BBOX = [11.66847324400004, -18.039104, 24.087885635000077, -4.388063364999937]
 
 
 @router.get("/providers")
@@ -44,7 +45,7 @@ def catalog_search(
         search_bbox = (
             [float(value) for value in bbox.split(",")]
             if bbox
-            else [12.9, -9.3, 13.8, -8.7]
+            else ANGOLA_BBOX
         )
     except (AttributeError, ValueError):
         raise HTTPException(status_code=422, detail="bbox must be west,south,east,north")
