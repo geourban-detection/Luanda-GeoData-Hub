@@ -157,7 +157,7 @@ Parâmetros:
 | `end` | Sim | Data final no formato `AAAA-MM-DD` |
 | `cloud_max` | Não | Percentagem máxima, entre 0 e 100; valor predefinido 60 |
 | `limit` | Não | Entre 1 e 200; valor predefinido 100 |
-| `bbox` | Não | `oeste,sul,leste,norte`; usa uma área Luanda por defeito |
+| `bbox` | Não | `oeste,sul,leste,norte`; usa a extensão territorial de Angola por defeito |
 
 Procedimento no Swagger:
 
