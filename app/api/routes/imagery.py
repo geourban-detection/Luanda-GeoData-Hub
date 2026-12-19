@@ -159,12 +159,15 @@ def get_imagery_metadata(scene_id: str) -> dict:
     metadata.setdefault("platform", "Sentinel-2")
     metadata.setdefault("aoi", scene.get("aoi"))
     if not metadata.get("aoi"):
-        aoi_path = settings.data_dir / "geourban" / "aoi-central-luanda-pilot.geojson"
+        aoi_path = (
+            settings.data_dir
+            / "processed"
+            / "administrative"
+            / "angola-provinces-adm1-2021.geojson"
+        )
         if aoi_path.is_file():
             feature_collection = json.loads(aoi_path.read_text(encoding="utf-8"))
-            features = feature_collection.get("features") or []
-            if features:
-                metadata["aoi"] = features[0]
+            metadata["aoi"] = feature_collection
     if not metadata.get("bands") and band_assets:
         metadata["bands"] = {
             band: {
