@@ -17,28 +17,29 @@ from app.core.config import get_settings
 
 router = APIRouter(prefix="/api/acquisitions", tags=["acquisitions"])
 settings = get_settings()
+ANGOLA_BBOX = (11.66847324400004, -18.039104, 24.087885635000077, -4.388063364999937)
 
 
 class DownloadRequest(BaseModel):
     scene_id: str = Field(min_length=1)
 
 
-AUTHORIZED_PILOT_SCENE_IDS = {
-    "S2A_T33LUL_20200719T092922_L2A",
-    "S2A_MSIL2A_20220609T090601_R050_T33LUL_20240619T205636",
-    "earth-search:S2A_T33LUL_20210525T092806_L2A",
-    "earth-search:S2B_T33LUL_20230907T093116_L2A",
-    "earth-search:S2B_T33LUL_20240802T092157_L2A",
-}
+def scene_intersects_angola(scene: dict) -> bool:
+    bbox = scene.get("bbox")
+    if not isinstance(bbox, list) or len(bbox) != 4:
+        return False
+    west, south, east, north = (float(value) for value in bbox)
+    angola_west, angola_south, angola_east, angola_north = ANGOLA_BBOX
+    return (
+        west <= angola_east
+        and east >= angola_west
+        and south <= angola_north
+        and north >= angola_south
+    )
 
 
 @router.post("/preview")
 def preview_acquisition(request: DownloadRequest) -> dict:
-    if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
-        raise HTTPException(
-            status_code=403,
-            detail="Only authorized pilot scenes can be acquired",
-        )
     scene = repository.get_scene(request.scene_id)
     if scene is None:
         return {
@@ -46,6 +47,8 @@ def preview_acquisition(request: DownloadRequest) -> dict:
             "status": "not-in-catalog",
             "download_required": True,
         }
+    if not scene_intersects_angola(scene):
+        raise HTTPException(status_code=403, detail="Scene does not intersect Angola")
     assets = {
         band: {
             "local_available": Path(path).is_file(),
@@ -129,14 +132,11 @@ def run_acquisition(acquisition_id: str, scene_id: str) -> None:
 
 @router.post("/download")
 def start_download(request: DownloadRequest, background_tasks: BackgroundTasks) -> dict:
-    if request.scene_id not in AUTHORIZED_PILOT_SCENE_IDS:
-        raise HTTPException(
-            status_code=403,
-            detail="Only authorized pilot scenes can be acquired",
-        )
     scene = repository.get_scene(request.scene_id)
     if scene is None:
         raise HTTPException(status_code=404, detail="Scene not found")
+    if not scene_intersects_angola(scene):
+        raise HTTPException(status_code=403, detail="Scene does not intersect Angola")
     acquisition = repository.create_acquisition(request.scene_id, scene["source"])
     local_assets = {
         band: str(path)
