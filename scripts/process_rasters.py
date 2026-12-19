@@ -12,7 +12,7 @@ from rasterio.mask import mask
 from rasterio.merge import merge
 
 ROOT = Path(__file__).resolve().parents[1]
-AOI_PATH = ROOT / "data" / "processed" / "administrative" / "luanda-province-adm1-2021.geojson"
+AOI_PATH = ROOT / "data" / "processed" / "administrative" / "angola-provinces-adm1-2021.geojson"
 RAW_TERRAIN = ROOT / "data" / "raw" / "terrain" / "copernicus-dem"
 RAW_SATELLITE = ROOT / "data" / "raw" / "satellite"
 
@@ -82,7 +82,7 @@ def main() -> None:
         / "processed"
         / "terrain"
         / "copernicus-dem"
-        / "luanda-copernicus-dem-glo30.tif"
+        / "angola-copernicus-dem-glo30.tif"
     )
     worldcover_output = ROOT / "data" / "processed" / "satellite" / "esa-worldcover-2021.tif"
 

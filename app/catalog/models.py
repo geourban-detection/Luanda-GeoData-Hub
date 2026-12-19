@@ -34,7 +34,7 @@ class DatasetMetadata(BaseModel):
     acquisition_date: date | None = None
     spatial_resolution_m: float | None = Field(default=None, gt=0)
     crs: str = "EPSG:4326"
-    aoi: str = "Luanda Province, Angola"
+    aoi: str = "Angola"
 
 
 class SceneMetadata(BaseModel):

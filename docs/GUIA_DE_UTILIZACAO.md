@@ -20,7 +20,7 @@
 
 ### 1.1. O que é o GeoData
 
-O **Luanda GeoData Hub** é uma plataforma de API e catálogo para dados geoespaciais de Luanda e da província homónima. Permite pesquisar cenas Sentinel-2, consultar metadados, preparar aquisições restritas, gerar composições raster e disponibilizar bandas e tiles.
+O **Angola GeoData Hub** é uma plataforma de API e catálogo para dados geoespaciais de Angola. Permite pesquisar cenas Sentinel-2, consultar metadados, preparar aquisições restritas, gerar composições raster e disponibilizar bandas e tiles.
 
 O projeto não apresenta atualmente uma página web própria com mapa, painel lateral ou menus. A interface de utilização disponibilizada aos utilizadores é a **Swagger UI**, gerada automaticamente pela API FastAPI em `/docs`.
 
@@ -61,7 +61,7 @@ Quando o serviço estiver a utilizar outra porta, substitua `8000`.
 
 ![Interface Swagger da API GeoData](./images/swagger-api.png)
 
-**Figura 1 — Documentação OpenAPI do Luanda GeoData Hub.**
+**Figura 1 — Documentação OpenAPI do Angola GeoData Hub.**
 
 O Swagger apresenta os grupos de operações da API. A interface não possui uma página inicial separada com navegação ou mapa.
 

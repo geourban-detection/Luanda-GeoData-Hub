@@ -1,2 +1,1 @@
-"""Luanda GeoData Hub application package."""
-
+"""Angola GeoData Hub application package."""

@@ -8,10 +8,10 @@ from app.api.routes.imagery import router as imagery_router
 from app.api.routes.tiles import router as tiles_router
 
 app = FastAPI(
-    title="Luanda GeoData Hub",
+    title="Angola GeoData Hub",
     description=(
         "Aquisição, organização, processamento e disponibilização "
-        "de dados geoespaciais de Luanda."
+        "de dados geoespaciais de Angola."
     ),
     version="0.1.0",
 )

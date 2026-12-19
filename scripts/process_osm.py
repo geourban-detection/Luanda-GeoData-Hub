@@ -11,7 +11,7 @@ from pyogrio import list_layers, read_dataframe
 
 ROOT = Path(__file__).resolve().parents[1]
 PBF = ROOT / "data" / "raw" / "buildings" / "osm" / "angola-latest.osm.pbf"
-BOUNDARY = ROOT / "data" / "processed" / "administrative" / "luanda-province-adm1-2021.geojson"
+BOUNDARY = ROOT / "data" / "processed" / "administrative" / "angola-provinces-adm1-2021.geojson"
 
 
 def sha256(path: Path) -> str:
@@ -125,14 +125,14 @@ def main() -> None:
                 crs="EPSG:4326",
             )
 
-    results.append(save_category("buildings/osm", buildings, "luanda-buildings.gpkg"))
-    results.append(save_category("hydrography/osm", waterways, "luanda-waterways.gpkg"))
-    results.append(save_category("administrative/infrastructure", roads, "luanda-roads.gpkg"))
+    results.append(save_category("buildings/osm", buildings, "angola-buildings.gpkg"))
+    results.append(save_category("hydrography/osm", waterways, "angola-waterways.gpkg"))
+    results.append(save_category("administrative/infrastructure", roads, "angola-roads.gpkg"))
     results.append(
         save_category(
             "administrative/infrastructure",
             amenities,
-            "luanda-amenities.gpkg",
+            "angola-amenities.gpkg",
         )
     )
 

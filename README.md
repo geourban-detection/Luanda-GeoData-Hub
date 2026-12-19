@@ -1,6 +1,6 @@
-# Luanda GeoData Hub
+# Angola GeoData Hub
 
-Plataforma técnica em Python para aquisição, organização, processamento e disponibilização de dados geoespaciais de Luanda e da província homónima, recorrendo a fontes abertas e a dados oficiais ou públicos quando disponíveis.
+Plataforma técnica em Python para aquisição, organização, processamento e disponibilização de dados geoespaciais de Angola, recorrendo a fontes abertas e a dados oficiais ou públicos quando disponíveis.
 
 ## Índice
 
@@ -23,10 +23,10 @@ Plataforma técnica em Python para aquisição, organização, processamento e d
 
 ## 1. Apresentação
 
-**Nome:** Luanda GeoData Hub  
+**Nome:** Angola GeoData Hub  
 **Versão da aplicação:** `0.1.0`
 
-O projeto pretende reunir metadados e dados geoespaciais do território de Luanda para consulta, aquisição controlada, processamento e integração por APIs. Resolve a dispersão de fontes e formatos através de uma estrutura local normalizada, scripts de preparação e uma API FastAPI.
+O projeto pretende reunir metadados e dados geoespaciais de Angola para consulta, aquisição controlada, processamento e integração por APIs. Resolve a dispersão de fontes e formatos através de uma estrutura local normalizada, scripts de preparação e uma API FastAPI.
 
 **Público-alvo:** investigadores, entidades públicas, administradores de sistemas, estudantes e programadores que trabalhem com dados urbanos, ambientais ou geoespaciais.
 
@@ -324,7 +324,7 @@ Crie `.env` a partir de `.env.example`. O ficheiro é ignorado pelo Git.
 
 | Variável | Finalidade | Obrigatoriedade | Exemplo seguro |
 |---|---|---|---|
-| `APP_NAME` | Nome apresentado pela aplicação | Opcional | `Luanda GeoData Hub` |
+| `APP_NAME` | Nome apresentado pela aplicação | Opcional | `Angola GeoData Hub` |
 | `APP_ENV` | Ambiente lógico | Opcional | `development` |
 | `APP_HOST` | Interface de ligação da API | Opcional | `0.0.0.0` |
 | `APP_PORT` | Porta da API | Opcional | `8000` |

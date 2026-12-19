@@ -26,21 +26,12 @@ def main() -> None:
     adm2_path = RAW / "geoBoundaries-AGO-ADM2.geojson"
 
     adm1 = gpd.read_file(adm1_path)
-    luanda = adm1.loc[adm1["shapeName"].eq("Luanda")].copy()
-    if luanda.empty:
-        raise RuntimeError("Luanda province was not found in ADM1 data")
-
     adm2 = gpd.read_file(adm2_path)
-    adm2_projected = adm2.to_crs("EPSG:32733")
-    luanda_projected = luanda.to_crs("EPSG:32733")
-    adm2_luanda = adm2.loc[
-        adm2_projected.centroid.within(luanda_projected.geometry.union_all())
-    ].copy()
 
-    province_out = PROCESSED / "luanda-province-adm1-2021.geojson"
-    municipal_out = PROCESSED / "luanda-municipalities-adm2-2006.geojson"
-    luanda.to_file(province_out, driver="GeoJSON")
-    adm2_luanda.to_file(municipal_out, driver="GeoJSON")
+    province_out = PROCESSED / "angola-provinces-adm1-2021.geojson"
+    municipal_out = PROCESSED / "angola-administrative-divisions-adm2-2006.geojson"
+    adm1.to_file(province_out, driver="GeoJSON")
+    adm2.to_file(municipal_out, driver="GeoJSON")
 
     for path in (province_out, municipal_out):
         print(f"{path.relative_to(ROOT)}\t{path.stat().st_size}\t{sha256(path)}")
@@ -61,9 +52,12 @@ def main() -> None:
             "status": "validated-open-data",
             "limitation": "Historical 2006 division; do not interpret as current 2024 boundaries.",
         },
-        "municipalities": adm2_luanda["shapeName"].tolist(),
+        "province_count": len(adm1),
+        "adm2_count": len(adm2),
+        "provinces": adm1["shapeName"].tolist(),
+        "administrative_divisions": adm2["shapeName"].tolist(),
     }
-    (PROCESSED / "luanda-boundaries-validation.json").write_text(
+    (PROCESSED / "angola-boundaries-validation.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
