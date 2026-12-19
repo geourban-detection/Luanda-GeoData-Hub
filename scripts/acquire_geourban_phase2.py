@@ -69,7 +69,7 @@ def search_earth_search_fallback(year: str) -> dict[str, dict[str, Any]]:
         EARTH_SEARCH,
         json={
             "collections": ["sentinel-2-c1-l2a"],
-            "bbox": [13.20, -8.95, 13.45, -8.70],
+            "bbox": [11.66847324400004, -18.039104, 24.087885635000077, -4.388063364999937],
             "datetime": "2025-05-10T00:00:00Z/2025-06-20T23:59:59Z",
             "limit": 200,
         },
