@@ -269,54 +269,57 @@ docker compose down
 
 ## 7. Instalação no Linux
 
-Os exemplos usam Debian/Ubuntu. Em Fedora/RHEL, substitua `apt` por `dnf` e confirme os nomes dos pacotes.
+Os comandos abaixo usam Debian/Ubuntu. Para a opção Docker, instala primeiro Docker Engine e o plugin Docker Compose seguindo as instruções da tua distribuição. O Docker é a forma recomendada para iniciar a API e o PostGIS juntos, sem instalar GDAL e Rasterio directamente no sistema.
 
-### 7.1. Instalar requisitos
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip git
-python3 --version
-git --version
-```
-
-Para Docker, instale Docker Engine e o plugin Compose da forma recomendada pela distribuição.
-
-### 7.2. Obter e preparar o projeto
+### 7.1. Obter o projecto
 
 ```bash
 git clone https://github.com/system-detection/Luanda-GeoData-Hub.git
 cd Luanda-GeoData-Hub
+```
+
+Se já tens o projecto, entra na pasta em que está o `docker-compose.yml`.
+
+### 7.2. Iniciar com Docker (recomendado)
+
+```bash
+cp .env.example .env
+docker compose up --build -d
+docker compose ps
+curl -fsS http://localhost:8000/health
+```
+
+Abre a documentação da API em <http://localhost:8000/docs>. Para acompanhar os logs ou parar os serviços:
+
+```bash
+docker compose logs -f api
+docker compose down
+```
+
+O Compose lê as credenciais do ficheiro `.env`. Altera `POSTGRES_PASSWORD` para uma palavra-passe tua antes de iniciar o projecto. O ficheiro `.env` não deve ser partilhado nem enviado para o Git. Os dados da aplicação ficam em `data/` e os dados PostgreSQL num volume Docker.
+
+Se `docker compose` indicar falta de permissões, inicia os comandos com `sudo` ou configura o acesso do teu utilizador ao Docker conforme as instruções da distribuição.
+
+### 7.3. Executar localmente com Python (opcional)
+
+Esta opção precisa de Python `>=3.11,<3.15`, `venv`, `pip` e das bibliotecas nativas exigidas pelo GDAL. Em Debian/Ubuntu, instala primeiro os pacotes GDAL de desenvolvimento compatíveis com o GDAL usado pelo sistema; as versões têm de corresponder.
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip python3-dev git gdal-bin libgdal-dev
+python3 --version
+gdal-config --version
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip setuptools
 python -m pip install -e ".[geospatial,database,dev]"
 cp .env.example .env
-nano .env
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-### 7.3. Executar sem Docker
+Confirma o estado com `curl -fsS http://localhost:8000/health` e abre <http://localhost:8000/docs>. Para parar o servidor, carrega em `Ctrl+C` no terminal.
 
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-### 7.4. Executar com Docker
-
-```bash
-docker compose up --build
-curl -fsS http://localhost:8000/health
-xdg-open http://localhost:8000/docs 2>/dev/null || true
-```
-
-Para adicionar o utilizador ao grupo Docker:
-
-```bash
-sudo usermod -aG docker "$USER"
-newgrp docker
-```
-
-Em SELinux, um bind mount pode exigir configuração específica do contexto; isto depende da distribuição.
+Se a instalação local falhar ao compilar GDAL ou Rasterio, usa a opção Docker acima: as dependências geoespaciais já estão preparadas no container.
 
 ## 8. Configuração do ambiente
 

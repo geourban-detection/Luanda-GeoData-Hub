@@ -9,7 +9,7 @@ services:
       - path: .env
         required: false
     volumes:
-      - ./data:/app/data
+      - ./data:/app/data:Z
     depends_on:
       postgis:
         condition: service_healthy
