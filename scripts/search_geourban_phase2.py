@@ -25,7 +25,7 @@ WINDOWS = (
     ("2025", "2025-05-01", "2025-09-30"),
 )
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "Luanda-GeoData-Hub/GeoUrban-Phase2/1.0"})
+SESSION.headers.update({"User-Agent": "Angola-GeoData-Hub/GeoUrban-Phase2/1.0"})
 
 
 def intersection_fraction(feature_geometry: dict | None) -> float:
